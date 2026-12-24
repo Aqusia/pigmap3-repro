@@ -51,7 +51,8 @@ EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch
 | [4](https://github.com/Aqusia/pigmap3-repro/pull/4) | 哪種改結構的指令最好？要搜尋嗎？ | 8 個大電路：固定 8 步比原始結構快 28.9%，貪婪搜尋快 28.1%，搜尋沒有更好。8 步就是在這 8 個電路上挑的，所以偏樂觀；上面那張表的 9 個電路沒有拿來挑 |
 | [7](https://github.com/Aqusia/pigmap3-repro/pull/7) | 照論文做的 PigMap3，跟公開程式比呢？ | 見上表。MCTS 對不搜尋是 −0.1% |
 | [8](https://github.com/Aqusia/pigmap3-repro/pull/8) | 換別的邏輯表示法（XAG、MIG 等）有用嗎？ | 單獨改用 SOP、ESOP、XAG、MIG 或 XMG，都比固定 8 步慢 11～65%（只有估計，沒有繞線）。用 ABC 指令搜尋結構，繞線後比四種已知做法挑最好的快 5.7%，但去掉 `priority` 只剩 1.8% |
-| [9](https://github.com/Aqusia/pigmap3-repro/pull/9) | 算術電路直接換成教科書架構呢？ | 6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
+| [9](https://github.com/Aqusia/pigmap3-repro/pull/9) | 算術電路直接換成教科書架構呢？ | 跟改寫 EPFL 原始電路的四種做法挑最好的比：6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
+| [9](https://github.com/Aqusia/pigmap3-repro/pull/9)，[說明](https://github.com/Aqusia/pigmap3-repro/blob/exp/7-textbook-and-sizing/experiments/docs/8_vs_yosys.md) | 跟 Yosys + OpenROAD-flow-scripts 直接從 RTL 合成比呢？ | 同樣 6 個電路，每個都讓對手挑最好的設定和 RTL 寫法：教科書架構平均快 14.8%，但面積 +51%；`multiplier` 只快 6%，面積 2.4 倍。只換架構、後段流程相同時，比 Yosys 的架構快 9.0%、面積 −9.9% |
 
 另外兩個 PR：[5](https://github.com/Aqusia/pigmap3-repro/pull/5) 是相關論文整理和 BibTeX，[6](https://github.com/Aqusia/pigmap3-repro/pull/6) 修正 `sin`、`voter` 跑不完的問題。
 
@@ -59,7 +60,7 @@ EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch
 
 - 電路都來自 EPFL，都是純組合邏輯，沒有測有暫存器的完整設計。
 - 同一份 netlist 只換擺放種子，延遲的標準差中位數就有 0.8～1.5%，所以 1～2% 的差距不要當真。
-- PR 9 有 10 份 netlist（教科書版的 `square`、`voter`、`multiplier`）沒能證明等價，只用隨機輸入比對過，沒有發現差異。
+- PR 9 有 37 份 netlist 沒能證明等價（10 份教科書版、27 份從 RTL 合成的，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
 
 ## 編譯
 

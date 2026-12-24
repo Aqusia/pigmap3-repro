@@ -46,7 +46,11 @@ class imap_command : public command {
     add_option("--baseline_def, -b", baseline_def_file, "def file for baseline netlist");
     add_option("--baseline_v, -a", baseline_v, "verilog of baseline circuit");
     add_option("--result_dir, -t", result_dir, "directory for saving intermediate file");
-    
+    add_option("--flow, -f", opt.flow, "paper [default]: Algorithm 1/2 of PigMap3; released: phyLS as published");
+    add_option("--critical, -k", opt.critical_ratio, "paper flow: share of paths mapped by MCTS [default 0.1]");
+    add_option("--evaluations, -n", opt.evaluations, "paper flow: states evaluated by MCTS [default 100]");
+    add_option("--length, -L", opt.length, "paper flow: longest recipe [default 10]");
+    add_option("--seed", opt.seed, "paper flow: random seed [default 1]");
   }
 
   rules validity_rules() const {
@@ -65,6 +69,7 @@ class imap_command : public command {
   std::string baseline_def_file = "";
   std::string baseline_v = "";
   std::string result_dir = ".";
+  mockturtle::imap_options opt;
 
   template <typename TT>
   std::string to_hex(const TT& tt) {
@@ -112,6 +117,11 @@ class imap_command : public command {
       phyLS::read_mcts_ps(mcts_ps_file, mcts_ps);
     }
 
+    if (opt.flow != "paper" && opt.flow != "released") {
+      std::cerr << "[e] --flow must be paper or released\n";
+      return;
+    }
+
     mockturtle::map_params ps;
     if (is_set("best_result_file")) {
       ps.best_result_file = best_result_file;
@@ -137,7 +147,7 @@ class imap_command : public command {
         auto aig = store<aig_network>().current();
         std::vector<mockturtle::node_position> np(aig.size() + aig.num_pos());
         phyLS::read_def_file_openroad(def_filename, np, aig.num_pis());
-        mockturtle::map_mcts(aig, library, lib, cri_lib, np, ps, &st);
+        mockturtle::map_mcts(aig, library, lib, cri_lib, np, ps, &st, opt);
         // if (is_set("output")) write_verilog_with_binding(res, filename);
         // std::cout << fmt::format(
         //     "Mapped AIG into #gates = {}, area = {:.2f}, delay = {:.2f}, "

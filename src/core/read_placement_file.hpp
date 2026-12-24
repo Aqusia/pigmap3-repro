@@ -793,6 +793,54 @@ void stime_of_res(std::string lib_file, std::string netlist_file,
 }
 
 
+/* ABC adds wire capacitance only if the library has a wire_load group */
+inline bool has_wire_load(std::string const &lib_file) {
+  return Vec_PtrSize(&load_scl_lib(pabc::Abc_FrameGetGlobalFrame(), lib_file)->vWireLoads) > 0;
+}
+
+/* STA with placement-based net loads, then the slowest path of each of the slowest
+   `ratio` of the primary outputs (at least one). Returns the cells on these paths as
+   indices into `np` (same order as stime_of_res expects). */
+inline std::vector<int> critical_path_objects(std::string lib_file, std::string netlist_file,
+                                              std::vector<mockturtle::node_position> np,
+                                              double ratio) {
+  pabc::Abc_Frame_t *pAbc = pabc::Abc_FrameGetGlobalFrame();
+  SC_Lib *pLib = load_scl_lib(pAbc, lib_file);
+  pabc::glo_fMapped = 1;
+  Abc_Ntk_t *pNtk = Io_Read((char *)(netlist_file.c_str()), IO_FILE_VERILOG, 1, 0);
+  int const np_size = Abc_NtkNodeNum(pNtk) + Abc_NtkPiNum(pNtk) + Abc_NtkPoNum(pNtk);
+  if (np_size != (int)np.size()) {
+    std::cerr << "size of netlist position does not fit\n";
+    return {};
+  }
+  Vec_Int_t **VecNP = ABC_ALLOC(Vec_Int_t *, np_size);
+  for (int i = 0; i < np_size; i++) VecNP[i] = Vec_IntAlloc(2);
+  phyLS::npTrans(np, VecNP);
+  pNtk->vPlace = VecNP;
+
+  SC_Man *p = Abc_SclManStartNew(pLib, pNtk, 1, 1, 0, 0);
+  std::vector<std::pair<float, Abc_Obj_t *>> ends;  // (arrival, driver of a PO)
+  Abc_Obj_t *pObj;
+  int i;
+  Abc_NtkForEachPo(pNtk, pObj, i)
+    ends.emplace_back(Abc_SclObjTimeMax(p, Abc_ObjFanin0(pObj)), Abc_ObjFanin0(pObj));
+  std::stable_sort(ends.begin(), ends.end(), [](auto const &a, auto const &b) { return a.first > b.first; });
+  ends.resize(std::min<size_t>(ends.size(), std::max<size_t>(1, std::ceil(ratio * ends.size()))));
+
+  std::vector<int> objects;
+  std::vector<bool> seen(Abc_NtkObjNumMax(pNtk) + 1, false);
+  for (auto const &e : ends) {
+    int fRise = 0;
+    for (Abc_Obj_t *o = e.second; o && Abc_ObjIsNode(o); o = Abc_SclFindMostCriticalFanin2(p, &fRise, o)) {
+      if (seen[o->Id]) break;  // the rest of this path has been collected
+      seen[o->Id] = true;
+      objects.push_back(o->Id - Abc_NtkPoNum(pNtk) - 1);
+    }
+  }
+  Abc_SclManFree(p);
+  return objects;
+}
+
 void read_deffile(std::string file_path,
                    std::vector<node_position> &Vec_position,
                    int input_size = 0) {

@@ -34,6 +34,7 @@
 
 #include <mockturtle/algorithms/mapper.hpp>
 #include "MCTS.hpp"
+#include "MapUCT.hpp"
 #include "../core/utils/data_structure.hpp"
 
 namespace mockturtle {
@@ -1262,6 +1263,344 @@ public:
 
 #pragma endregion
 
+#pragma region paper flow
+  /* PigMap3 as described in the paper (Algorithm 1 and 2). Used by `imap` by default; the released
+     flow above stays available as `imap --flow released`. Differences: docs/PIGMAP3_REPAIR.md. */
+ private:
+  struct paper_candidate {
+    uint32_t index;                   // AIG node v, root of the cut
+    uint8_t phase;                    // output phase the supergate implements
+    uint32_t cut_index;
+    supergate<NInputs> const* gate;
+    uint8_t pin_phase;                // phases of the cut leaves
+    std::array<double, 4> cost;       // D, A, MW, TW of Definition 1; smaller = higher priority
+  };
+
+  struct paper_fixed {
+    supergate<NInputs> const* gate{nullptr};
+    uint32_t cut_index{0};
+    uint8_t phase{0};
+    uint8_t pin_phase{0};
+  };
+
+  bool is_fixed(uint32_t index) const { return !fixed.empty() && fixed[index].gate != nullptr; }
+
+  /* AIG nodes covered by a cut (root included). search_pins() only records nodes that touch a leaf. */
+  std::vector<uint32_t> cut_cone(uint32_t root, cut_t const& cut) const {
+    std::vector<uint32_t> cone{root};
+    for (size_t i = 0; i < cone.size(); ++i) {
+      ntk.foreach_fanin(ntk.index_to_node(cone[i]), [&](auto const& f) {
+        uint32_t const c = ntk.node_to_index(ntk.get_node(f));
+        if (ntk.is_constant(ntk.get_node(f)) || std::find(cut.begin(), cut.end(), c) != cut.end()) return;
+        if (std::find(cone.begin(), cone.end(), c) == cone.end()) cone.push_back(c);
+      });
+    }
+    return cone;
+  }
+
+  /* number of AIG levels between the root and the leaves of a cut (count_level() always returns 1) */
+  uint32_t cut_level(uint32_t root, cut_t const& cut) const {
+    uint32_t level = 0;
+    ntk.foreach_fanin(ntk.index_to_node(root), [&](auto const& f) {
+      uint32_t const c = ntk.node_to_index(ntk.get_node(f));
+      if (ntk.is_constant(ntk.get_node(f)) || std::find(cut.begin(), cut.end(), c) != cut.end()) return;
+      level = std::max(level, cut_level(c, cut));
+    });
+    return level + 1;
+  }
+
+  static double manhattan(node_position const& a, node_position const& b) {
+    return std::abs(a.x_coordinate - b.x_coordinate) + std::abs(a.y_coordinate - b.y_coordinate);
+  }
+
+  /* MW and TW of Definition 1 with the current positions P */
+  void update_wire_costs(paper_candidate& c) const {
+    cut_t const& cut = cuts.cuts(c.index)[c.cut_index];
+    node_position g(0, 0);
+    for (auto const& p : cut.pins) {
+      g.x_coordinate += position[p].x_coordinate / cut.pins.size();
+      g.y_coordinate += position[p].y_coordinate / cut.pins.size();
+    }
+    auto const eref = [&](uint32_t n) { return std::max<double>(1.0, ntk.fanout_size(ntk.index_to_node(n))); };
+    double mwi = 0, mwo = 0, twi = 0, two = 0;
+    for (auto const& l : cut) {
+      double const d = manhattan(g, position[l]);
+      mwi = std::max(mwi, d);
+      twi += d / eref(l);
+    }
+    for (auto const& o : fanouts[c.index]) {
+      double const d = manhattan(g, position[o]);
+      mwo = std::max(mwo, d);
+      two += d / eref(c.index);
+    }
+    c.cost[2] = (mwi + mwo) / cut_level(c.index, cut);
+    c.cost[3] = (twi + two) / cut.pins.size();
+  }
+
+  void collect_candidates() {
+    initial_candidates.clear();
+    ntk.foreach_gate([&](auto const& n) {
+      uint32_t const index = ntk.node_to_index(n);
+      if (!critical[index]) return;
+      uint32_t cut_index = 0;
+      for (auto& cut : cuts.cuts(index)) {
+        if (!(*cut)->data.ignore) {
+          auto const& match = matches[index][(*cut)->data.match_index];
+          for (uint8_t phase = 0; phase < 2; ++phase) {
+            if (match.supergates[phase] == nullptr) continue;
+            for (auto const& gate : *match.supergates[phase]) {
+              double delay = 0;
+              for (auto i = 0u; i < cut->size(); ++i) delay = std::max<double>(delay, gate.tdelay[i]);
+              paper_candidate c{index, phase, cut_index, &gate,
+                                static_cast<uint8_t>(gate.polarity ^ match.negations[phase]), {}};
+              c.cost[0] = delay / cut_level(index, *cut);
+              c.cost[1] = gate.area / cut->pins.size();
+              update_wire_costs(c);
+              initial_candidates.push_back(c);
+            }
+          }
+        }
+        ++cut_index;
+      }
+    });
+  }
+
+  /* arrival, area and flow of a node whose supergate has been chosen by the search */
+  void refresh_fixed(node<Ntk> const& n) {
+    uint32_t const index = ntk.node_to_index(n);
+    auto const& f = fixed[index];
+    auto& nd = node_match[index];
+    set_match(n, f.phase, *f.gate, f.cut_index, f.pin_phase);
+    nd.best_supergate[f.phase ^ 1] = nullptr;
+  }
+
+  void set_match(node<Ntk> const& n, uint8_t phase, supergate<NInputs> const& gate, uint32_t cut_index,
+                 uint8_t pin_phase) {
+    uint32_t const index = ntk.node_to_index(n);
+    auto& nd = node_match[index];
+    auto const& cut = cuts.cuts(index)[cut_index];
+    nd.best_supergate[phase] = &gate;
+    nd.best_cut[phase] = cut_index;
+    nd.phase[phase] = pin_phase;
+    nd.area[phase] = gate.area;
+    nd.arrival[phase] = 0;
+    auto ctr = 0u;
+    for (auto l : cut) {
+      nd.arrival[phase] = std::max<double>(
+          nd.arrival[phase], node_match[l].arrival[(pin_phase >> ctr) & 1] + gate.tdelay[ctr]);
+      ++ctr;
+    }
+    nd.flows[phase] = gate.area + cut_leaves_flow(cut, n, phase);
+  }
+
+  /* Algorithm 2, lines 4-12: an unmapped AIG node becomes AND2; where its complement is needed,
+     NAND2 or AND2 + INV, whichever is faster. */
+  void map_unmapped_node(node<Ntk> const& n) {
+    uint32_t const index = ntk.node_to_index(n);
+    std::vector<uint32_t> fanins;
+    ntk.foreach_fanin(n, [&](auto const& f) { fanins.push_back(ntk.node_to_index(ntk.get_node(f))); });
+    std::sort(fanins.begin(), fanins.end());
+
+    auto const find_gate = [](auto const* gates, uint64_t function) -> supergate<NInputs> const* {
+      if (gates == nullptr) return nullptr;
+      for (auto const& g : *gates)
+        if (!g.root->is_super && g.root->num_vars == 2 && *g.root->function.begin() == function) return &g;
+      return nullptr;
+    };
+
+    uint32_t cut_index = 0;
+    for (auto& cut : cuts.cuts(index)) {
+      if (!(*cut)->data.ignore && cut->size() == fanins.size() &&
+          std::equal(cut->begin(), cut->end(), fanins.begin())) {
+        auto const& match = matches[index][(*cut)->data.match_index];
+        auto const* and2 = find_gate(match.supergates[0], 0x8);
+        auto const* nand2 = find_gate(match.supergates[1], 0x7);
+        if (and2 && nand2) {
+          set_match(n, 0, *and2, cut_index, and2->polarity ^ match.negations[0]);
+          set_match(n, 1, *nand2, cut_index, nand2->polarity ^ match.negations[1]);
+          auto& nd = node_match[index];
+          double const and_inv = nd.arrival[0] + lib_inv_delay;
+          if (and_inv < nd.arrival[1])
+            set_match_complemented_phase(index, 0, and_inv);
+          else
+            nd.same_match = false;
+          return;
+        }
+      }
+      ++cut_index;
+    }
+    /* no such cell (or no direct-fanin cut): fall back to the fastest match */
+    match_phase<false>(n, 0u);
+    match_phase<false>(n, 1u);
+    match_drop_phase<false, false>(n, 0);
+  }
+
+  void clear_cover() {
+    node_match.assign(ntk.size(), node_match_tech<NInputs>());
+    iteration = 0;
+    init_nodes();
+  }
+
+  /* Algorithm 2: complete M with temporary cells */
+  void complete_with_temporary_cells() {
+    clear_cover();
+    for (auto const& n : top_order) {
+      if (ntk.is_constant(n) || ntk.is_ci(n)) continue;
+      if (is_fixed(ntk.node_to_index(n))) {
+        refresh_fixed(n);
+        match_drop_phase<false, false>(n, 0);
+      } else {
+        map_unmapped_node(n);
+      }
+    }
+    set_mapping_refs<false>();
+  }
+
+  std::string build_netlist() {
+    auto [res, old2new] = initialize_map_network();
+    insert_buffers();
+    finalize_cover<map_ntk_t>(res, old2new);
+    eventual_res = res;
+    std::string const filename = ps.result_dir + "/temp.v";
+    write_verilog_with_binding(res, filename);
+    return filename;
+  }
+
+  /* Interconnect(M, L): STA whose net loads include the wire length at the Poracle positions */
+  double placed_delay(std::string const& netlist) {
+    double d = 0, a = 0;
+    phyLS::stime_of_res(lib_file, netlist, get_written_netlist_position(eventual_res), d, a);
+    mapped_area = a;
+    return d;
+  }
+
+ public:
+  /* Algorithm 1, lines 2-11. Returns D_0, the delay of the all-temporary mapping M_0. */
+  double paper_initialize(double critical_ratio) {
+    top_order.reserve(ntk.size());
+    topo_view<Ntk>(ntk).foreach_node([this](auto n) { top_order.push_back(n); });
+    compute_matches();
+    ntk.foreach_gate([&](auto const& n) {
+      for (auto& cut : cuts.cuts(ntk.node_to_index(n)))
+        if (!(*cut)->data.ignore) cut->pins = cut_cone(ntk.node_to_index(n), *cut);
+    });
+    fanouts.assign(ntk.size(), {});
+    ntk.foreach_gate([&](auto const& n) {
+      ntk.foreach_fanin(n, [&](auto const& f) {
+        fanouts[ntk.node_to_index(ntk.get_node(f))].push_back(ntk.node_to_index(n));
+      });
+    });
+    ntk.foreach_po([&](auto const& f, auto i) {
+      fanouts[ntk.node_to_index(ntk.get_node(f))].push_back(ntk.size() + i);
+    });
+
+    /* cp <- STA(L, P): the slowest paths of the circuit made of temporary cells */
+    critical.assign(ntk.size(), 0);
+    initial_candidates.clear();
+    paper_reset();
+    double const d0 = paper_evaluate();
+    if (!phyLS::has_wire_load(lib_file))
+      std::cerr << "[w] " << lib_file << " has no wire_load group: wires are ignored. "
+                << "Use scripts/add_wire_load.py.\n";
+    std::vector<uint32_t> aig_node;
+    auto const pos = get_written_netlist_position(eventual_res, &aig_node);
+    for (int i : phyLS::critical_path_objects(lib_file, ps.result_dir + "/temp.v", pos, critical_ratio))
+      if (aig_node[i] && !ntk.is_ci(ntk.index_to_node(aig_node[i]))) critical[aig_node[i]] = 1;
+
+    collect_candidates();
+    paper_reset();
+    std::cout << "PAPER nodes=" << ntk.num_gates()
+              << " critical=" << std::count(critical.begin(), critical.end(), 1)
+              << " candidates=" << initial_candidates.size() << " initial_delay=" << d0 << "\n";
+    return d0;
+  }
+
+  /* back to M_0 */
+  void paper_reset() {
+    fixed.assign(ntk.size(), paper_fixed{});
+    covered.assign(ntk.size(), 0);
+    position = np;
+    candidates = initial_candidates;
+  }
+
+  /* Algorithm 1, lines 12-16: map the top supergates of set S_action. As in the released code one
+     action takes 10% of the set, in priority order. Sequential deletion: a supergate that overlaps
+     a mapped one is dropped, from all four sets. */
+  uint32_t paper_commit(int action) {
+    auto const before = [action](paper_candidate const& a, paper_candidate const& b) {
+      return std::tie(a.cost[action], a.cost[action == 1 ? 0 : 1], a.index, a.phase, a.cut_index, a.gate) <
+             std::tie(b.cost[action], b.cost[action == 1 ? 0 : 1], b.index, b.phase, b.cut_index, b.gate);
+    };
+    size_t const take =
+        std::min(candidates.size(), std::max<size_t>(1, initial_candidates.size() / 10));
+    std::partial_sort(candidates.begin(), candidates.begin() + take, candidates.end(), before);
+    auto const overlaps = [&](paper_candidate const& c) {
+      auto const& cone = cuts.cuts(c.index)[c.cut_index].pins;
+      return std::any_of(cone.begin(), cone.end(), [&](auto p) { return covered[p] != 0; });
+    };
+    uint32_t mapped = 0;
+    for (size_t i = 0; i < take; ++i) {
+      auto const& c = candidates[i];
+      if (overlaps(c)) continue;
+      fixed[c.index] = paper_fixed{c.gate, c.cut_index, c.phase, c.pin_phase};
+      node_position centroid(0, 0);
+      auto const& cone = cuts.cuts(c.index)[c.cut_index].pins;
+      for (auto p : cone) {
+        covered[p] = 1;
+        centroid.x_coordinate += np[p].x_coordinate / cone.size();
+        centroid.y_coordinate += np[p].y_coordinate / cone.size();
+      }
+      for (auto p : cone) position[p] = centroid;  // Update_Constraint: the cell sits at the centroid
+      ++mapped;
+    }
+    candidates.erase(std::remove_if(candidates.begin(), candidates.end(), overlaps), candidates.end());
+    for (auto& c : candidates) update_wire_costs(c);
+    return mapped;
+  }
+
+  /* all nodes of cp are mapped, or nothing is left to map them with */
+  bool paper_done() const { return candidates.empty(); }
+
+  double paper_evaluate() {
+    complete_with_temporary_cells();
+    return placed_delay(build_netlist());
+  }
+
+  /* Algorithm 1, lines 17-18: map everything the search did not fix with the usual area-oriented
+     mapping under timing constraints (delay round for the required time, area flow, exact area). */
+  double paper_complete() {
+    clear_cover();
+    if (!execute_mapping()) std::cerr << "area-oriented mapping failed\n";
+    return placed_delay(build_netlist());
+  }
+
+  /* replay the best recipe and write the netlist */
+  double paper_finish(std::vector<int> const& recipe) {
+    paper_reset();
+    for (int a : recipe) paper_commit(a);
+    double const d = paper_complete();
+    if (!ps.best_result_file.empty()) write_verilog_with_binding(eventual_res, ps.best_result_file);
+    uint32_t cells = 0;
+    for (auto const& f : fixed) cells += f.gate != nullptr;
+    std::cout << "PAPER final recipe=";
+    for (int a : recipe) std::cout << "dawt"[a];
+    std::cout << " fixed_supergates=" << cells << " delay=" << d << " area=" << mapped_area << "\n";
+    return d;
+  }
+
+ private:
+  std::vector<uint8_t> critical;                     // cp of Algorithm 1
+  std::vector<uint8_t> covered;                      // AIG nodes inside a mapped supergate
+  std::vector<paper_fixed> fixed;                    // M: supergates chosen by the search, by root node
+  std::vector<std::vector<uint32_t>> fanouts;        // indices into np (POs follow the nodes)
+  std::vector<node_position> position;               // P, updated as supergates are mapped
+  std::vector<paper_candidate> initial_candidates;   // S_d, S_a, S_w, S_t hold the same supergates in
+  std::vector<paper_candidate> candidates;           // four orders; one list, sorted when an action picks
+  double mapped_area{0};
+
+ public:
+#pragma endregion
+
 #pragma region savingResult region
   void record_bestResult()
   {
@@ -1296,13 +1635,16 @@ public:
         continue;
       }
 
-      /* match positive phase */
-      // std::cout << "match phase1\n";
-      match_phase<DO_AREA>(n, 0u);
+      if (is_fixed(ntk.node_to_index(n))) {
+        /* chosen by the search (paper flow only) */
+        refresh_fixed(n);
+      } else {
+        /* match positive phase */
+        match_phase<DO_AREA>(n, 0u);
 
-      /* match negative phase */
-      // std::cout << "match phase2\n";
-      match_phase<DO_AREA>(n, 1u);
+        /* match negative phase */
+        match_phase<DO_AREA>(n, 1u);
+      }
 
       /* try to drop one phase */
       // std::cout << "match drop phase1\n";
@@ -1353,11 +1695,16 @@ public:
                                     1u);
       }
 
-      /* match positive phase */
-      match_phase_exact<SwitchActivity>(n, 0u);
+      if (is_fixed(index)) {
+        /* chosen by the search (paper flow only) */
+        refresh_fixed(n);
+      } else {
+        /* match positive phase */
+        match_phase_exact<SwitchActivity>(n, 0u);
 
-      /* match negative phase */
-      match_phase_exact<SwitchActivity>(n, 1u);
+        /* match negative phase */
+        match_phase_exact<SwitchActivity>(n, 1u);
+      }
 
       /* try to drop one phase */
       match_drop_phase<true, true>(n, 0);
@@ -3315,7 +3662,7 @@ void map_mcts(
     tech_library<NInputs, Configuration> const& library,
     tech_library<NInputs, Configuration> const& cri_lib,
     std::vector<node_position> const& np, map_params const& ps = {},
-    map_stats* pst = nullptr) {
+    map_stats* pst = nullptr, imap_options const& opt = {}) {
   static_assert(is_network_type_v<Ntk>, "Ntk is not a network type");
   static_assert(has_size_v<Ntk>, "Ntk does not implement the size method");
   static_assert(has_is_ci_v<Ntk>, "Ntk does not implement the is_ci method");
@@ -3341,6 +3688,20 @@ void map_mcts(
   detail::tech_incre_map_impl<Ntk, CutSize, CutData, NInputs, Configuration> p(
       ntk, lib_file, library, cri_lib, np, ps, st);
   // auto res = p.run();
+
+  if (opt.flow == "paper") {
+    double const d0 = p.paper_initialize(opt.critical_ratio);
+    MCTS::MapUCT_params uct;
+    uct.evaluations = opt.evaluations;
+    uct.length = opt.length;
+    uct.seed = opt.seed;
+    MCTS::MapUCT search(p, uct);
+    auto const recipe = search.run(d0);
+    p.paper_finish(recipe);
+    st.time_total = st.time_mapping + st.cut_enumeration_st.time_total;
+    if (pst) *pst = st;
+    return;
+  }
 
   MCTS_params mcts_param;
   MCTS_impl mct(p, mcts_param);

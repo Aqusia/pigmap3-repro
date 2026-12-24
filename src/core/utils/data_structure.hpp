@@ -1,9 +1,21 @@
 #pragma once
 
+#include <array>
+#include <cstdint>
+#include <string>
 #include <vector>
 #include <unordered_map>
 
 namespace mockturtle {
+/* options of `imap` */
+struct imap_options {
+  std::string flow{"paper"};    // "paper" (Algorithm 1/2 of PigMap3) or "released" (phyLS as published)
+  double critical_ratio{0.1};   // paper: MCTS maps the top 10% most timing-critical paths
+  uint32_t evaluations{100};    // states evaluated by the search
+  uint32_t length{10};          // L, longest recipe
+  uint32_t seed{1};
+};
+
 struct index_phase_pair {
   index_phase_pair() = default;
   index_phase_pair(uint32_t index, uint32_t phase) : node_index(index), node_phase(phase){}

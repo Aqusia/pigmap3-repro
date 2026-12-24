@@ -855,6 +855,24 @@ public:
     init_nodes();
   }
 
+  /* Added for the experiment: delay of the starting state M0 (no supergate
+     committed yet, every node on a temporary cell), measured exactly like
+     forward() measures every other state. Call reinit() afterwards. */
+  double evaluate_initial(bool with_repair = false)
+  {
+    if (!compute_mapping<false>()) std::cerr << "delay mapping flow failed\n";
+    terminated();
+    compute_rest_mapping<false>();
+    // same whole-network exact-area pass that forward() runs once >60% is committed
+    if (with_repair && repair()) std::cout << "netlist repaired\n";
+    auto [res, old2new] = initialize_map_network();
+    insert_buffers();
+    finalize_cover<map_ntk_t>(res, old2new);
+    auto [d, a] = compute_reward(res);
+    _terminal = false;
+    return d;
+  }
+
   double take_action(int choice, int const& depth = 0)
   {
     if ( choice < 0 ) 
@@ -1255,6 +1273,34 @@ public:
     // double reward_delay, reward_area;
     // phyLS::stime_of_res(lib_file, filename, get_written_netlist_position(res), reward_delay, reward_area);
     auto [reward_delay, reward_area] = phyLS::stime(lib_file, filename);
+    // experiment switch: PIGMAP_WIRE_LIB = liberty with a wire_load model -> use the
+    // (released but commented-out) placement-aware STA: per net, cap += wire_cap * max HPWL
+    // between driver and fanout at Poracle coordinates. Prints both; the wire delay drives search.
+    if (const char* wl = std::getenv("PIGMAP_WIRE_LIB"); wl && *wl) {
+      double wd = 0, wa = 0;
+      phyLS::stime_of_res(wl, filename, get_written_netlist_position(res), wd, wa);
+      std::cout << "WIRE_STA nowire=" << reward_delay << " wire=" << wd << "\n";
+      if (wd < 1e100) reward_delay = wd;
+      else std::cerr << "WIRE_STA size mismatch, falling back to no-wire delay\n";
+    }
+    // experiment switch: PIGMAP_REWARD_CMD = external scorer, called as `<cmd> <netlist>`; its last stdout
+    // line is the delay used as reward (e.g. Poracle positions + OpenROAD repair_design/repair_timing STA).
+    if (const char* rc = std::getenv("PIGMAP_REWARD_CMD"); rc && *rc) {
+      std::string cmd = std::string(rc) + " " + filename;
+      double ext = -1;
+      if (FILE* pp = popen(cmd.c_str(), "r")) {
+        char buf[512];
+        while (fgets(buf, sizeof buf, pp)) {
+          char* end = nullptr;
+          double v = std::strtod(buf, &end);
+          if (end != buf) ext = v;
+        }
+        pclose(pp);
+      }
+      std::cout << "EXT_STA nowire=" << reward_delay << " ext=" << ext << "\n";
+      if (ext > 0) reward_delay = ext;
+      else std::cerr << "EXT_STA failed, falling back to no-wire delay\n";
+    }
     std::stringstream state;
     state << fmt::format("Delay reward = {:>12.2f}  Area reward = {:>12.2f}\n", reward_delay, reward_area);
     std::cout<<state.str();

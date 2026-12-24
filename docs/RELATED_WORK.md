@@ -42,7 +42,7 @@ BibTeX 在 [references.bib](references.bib)。數字都是各論文對自己的�
 | [LevelSyn](https://github.com/zhoujy22/PhysicalAwareSynthesis) | ABC 部分（`pfmap`、`pwmap`）能編能跑。GNN 沒附訓練好的模型。沒有授權條款 |
 | PCR `github.com/jzj3021/PCR` | 論文寫的連結打開是 404 |
 
-兩個能跑的都沒有授權條款，所以我們沒有把它們的程式碼放進來，只放執行步驟和結果（見公開程式比較的 PR）。
+兩個能跑的都沒有授權條款，所以我們沒有把它們的程式碼放進來，只放執行步驟和結果（見[報告 5](../experiments/docs/5_paper_flow_and_public_code.md) 第 4 節）。
 
 ## 看論文時要注意
 

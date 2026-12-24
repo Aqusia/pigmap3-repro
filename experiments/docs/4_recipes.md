@@ -2,6 +2,14 @@
 
 接續 [3_structure_sizing.md](3_structure_sizing.md)。
 
+## 結論
+
+- **固定 8 步 ABC 指令，不搜尋，route 後比原始結構快 28.9%**（8 個較大的電路，面積 +3%）。貪婪搜尋是 28.1%，沒有更好。
+- **這 8 步是看同樣 8 個電路挑的，所以上面的數字偏樂觀。** 在 11 個沒看過的電路上，估計延遲的中位數是快 25.6%，面積 +13.4%。其中 9 個後來有 route，見 [5_paper_flow_and_public_code.md](5_paper_flow_and_public_code.md)。
+- 改善集中在很深的電路（`adder`、`priority`）；`cavlc`、`dec`、`int2float` 幾乎沒差。
+
+固定 8 步是 `if -g -K 6; if -x -K 6; refactor; refactor -z; balance; rewrite; rewrite -z; balance`，做兩輪。
+
 ## 搜尋整條 ABC 改寫指令
 
 狀態是 AIG，動作是 15 種 ABC 改寫指令之一，分數是 `dch; map`＋調大小後的 STA（不含線延遲）。隨機、貪婪、MCTS 各 3 個 seed、各評分 100 次（`runs9b/`，[results_s9/summary.md](../results_s9/summary.md)）。估計延遲跟原始結構比：隨機 −32.3%、MCTS −34.5%、貪婪 −36.6%；不搜尋的固定指令：一次 `if -g` −25.6%、固定 8 步 −31.9%。

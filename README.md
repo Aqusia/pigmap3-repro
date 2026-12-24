@@ -1,27 +1,40 @@
 # pigmap3-repro
 
-把 PigMap3（*A Physically Aware Incremental Mapping Framework with On-the-fly Post-Layout Critical
-Path Tracking*，ASP-DAC 2026）公開的程式修到能跑，並且改成照論文寫的方法做。
+重現 PigMap3（*A Physically Aware Incremental Mapping Framework with On-the-fly Post-Layout Critical
+Path Tracking*，ASP-DAC 2026），並測試還有什麼方法能讓電路更快。
 
-- 原始程式：[panhomyoung/phyLS](https://github.com/panhomyoung/phyLS) commit `fc47bf1`，MIT License
-  （見 [LICENSE](LICENSE)，原 README 在 [README.phyLS.md](README.phyLS.md)）。git 歷史從原作者的 commit 接下來。
-- 不是作者的官方版本。論文沒寫清楚的地方是我們推測的，都列在文件裡。
-- **改了什麼、為什麼、哪些是推測**：[docs/PIGMAP3_REPAIR.md](docs/PIGMAP3_REPAIR.md)
-- 相關論文整理：[docs/RELATED_WORK.md](docs/RELATED_WORK.md)
-- 我們做過的實驗在各個 PR。
+**PigMap3 在做什麼**：把邏輯電路換成標準元件（technology mapping）時，先估計每個節點會擺在哪裡，
+再用 MCTS 搜尋最慢的那幾條路徑要選哪些 cell。
 
-結果總表在下面的[實驗結果](#實驗結果)。
+## 結論
+
+延遲都是擺放、繞線完（post-route）的結果，負的代表比較快。
+
+1. **PigMap3 的 MCTS 搜尋，繞線後跟不搜尋一樣**（−0.1%）。剛選完 cell 時看起來快 8.3%，調完 cell 大小就幾乎不見了。
+2. **先換電路結構有用得多。** 固定 8 步 ABC 指令、不搜尋，比 ABC 的 `dch; map` 快 37.3%（去掉 `adder` 是 25.9%）。
+3. **算術電路直接用教科書架構更快。** 比四種 ABC 改寫做法裡挑最好的再快 25.5%，面積 +23%（6 個電路平均）。
+4. **但第 3 點大多是因為 EPFL 的原始電路慢。** 跟 Yosys + OpenROAD-flow-scripts 從 RTL 合成最好的設定比，平均只快 14.8%，面積還多 51%。
+
+這四點的電路和對照組不同，百分比不能互相加減。
+
+## 從哪裡看起
+
+| 想知道 | 看 |
+|---|---|
+| 數字和比較 | 下面的[實驗結果](#實驗結果) |
+| 每個實驗怎麼做、程式和數據在哪 | [experiments/README.md](experiments/README.md) |
+| 公開的 PigMap3 程式壞在哪、我們怎麼修、哪些是推測 | [docs/PIGMAP3_REPAIR.md](docs/PIGMAP3_REPAIR.md) |
+| 相關論文 | [docs/RELATED_WORK.md](docs/RELATED_WORK.md)、[references.bib](docs/references.bib) |
+| 自己跑跑看 | 下面的[編譯](#編譯)和[跑](#跑) |
 
 ## 實驗結果
 
-**先換電路結構，比在選 cell 時搜尋有用得多。PigMap3 的 MCTS 搜尋，繞線後跟不搜尋差不多。**
-
-延遲都是擺放、繞線完（post-route）的結果，用 OpenROAD-flow-scripts 和 ASAP7 跑，取各電路的幾何平均。
-**負的代表比較快（面積則是比較小）。** 沒註明的都是 3 個擺放種子的平均。
+用 OpenROAD-flow-scripts 和 ASAP7 跑，取各電路的幾何平均，負的代表比較快（面積則是比較小）。
+沒註明的都是 3 個擺放種子的平均。
 
 ### 同條件比較
 
-EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch; map`（[PR 7](https://github.com/Aqusia/pigmap3-repro/pull/7)）：
+EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch; map`（[報告 5](experiments/docs/5_paper_flow_and_public_code.md)）：
 
 | 做法 | 延遲 | 延遲，不含 `adder` | 面積 |
 |---|---:|---:|---:|
@@ -42,26 +55,24 @@ EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch
 
 ### 各個實驗
 
-每一列的電路、對照組和時脈都不同，**不能互相比大小**。PR 都還沒合併，程式、原始數據和詳細說明在各自的分支。
+每一列的電路、對照組和時脈都不同，**不能互相比大小**。
 
-| PR | 問題 | 結果 |
+| 報告 | 問題 | 結果 |
 |---|---|---|
-| [1](https://github.com/Aqusia/pigmap3-repro/pull/1) | 公開版的 MCTS 有比不搜尋好嗎？ | 剛選完 cell 時，小電路快 10.3%、大電路快 16.7%；繞線後只剩 −0.8% 和 +1.6%（1 個種子）。跟隨機搜尋也差不多 |
-| [2](https://github.com/Aqusia/pigmap3-repro/pull/2) | 哪種估計最接近繞線後的延遲？ | 便宜的估計裡，用 Poracle 座標再修 buffer 和 cell 大小最準（排名相關 0.47，原本 0.18）。拿它引導 MCTS，繞線後沒有變快 |
-| [3](https://github.com/Aqusia/pigmap3-repro/pull/3) | 換結構、調 cell 大小有用嗎？ | 8 個大電路：ABC `dch; map` 加調大小，比 PigMap 不搜尋快 10.1%；PigMap 只加調大小快 3.8%（時脈較鬆） |
-| [4](https://github.com/Aqusia/pigmap3-repro/pull/4) | 哪種改結構的指令最好？要搜尋嗎？ | 8 個大電路：固定 8 步比原始結構快 28.9%，貪婪搜尋快 28.1%，搜尋沒有更好。8 步就是在這 8 個電路上挑的，所以偏樂觀；上面那張表的 9 個電路沒有拿來挑 |
-| [7](https://github.com/Aqusia/pigmap3-repro/pull/7) | 照論文做的 PigMap3，跟公開程式比呢？ | 見上表。MCTS 對不搜尋是 −0.1% |
-| [8](https://github.com/Aqusia/pigmap3-repro/pull/8) | 換別的邏輯表示法（XAG、MIG 等）有用嗎？ | 單獨改用 SOP、ESOP、XAG、MIG 或 XMG，都比固定 8 步慢 11～65%（只有估計，沒有繞線）。用 ABC 指令搜尋結構，繞線後比四種已知做法挑最好的快 5.7%，但去掉 `priority` 只剩 1.8% |
-| [9](https://github.com/Aqusia/pigmap3-repro/pull/9) | 算術電路直接換成教科書架構呢？ | 跟改寫 EPFL 原始電路的四種做法挑最好的比：6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
-| [9](https://github.com/Aqusia/pigmap3-repro/pull/9)，[說明](https://github.com/Aqusia/pigmap3-repro/blob/exp/7-textbook-and-sizing/experiments/docs/8_vs_yosys.md) | 跟 Yosys + OpenROAD-flow-scripts 直接從 RTL 合成比呢？ | 同樣 6 個電路，每個都讓對手挑最好的設定和 RTL 寫法：教科書架構平均快 14.8%，但面積 +51%；`multiplier` 只快 6%，面積 2.4 倍。只換架構、後段流程相同時，比 Yosys 的架構快 9.0%、面積 −9.9% |
-
-另外兩個 PR：[5](https://github.com/Aqusia/pigmap3-repro/pull/5) 是相關論文整理和 BibTeX，[6](https://github.com/Aqusia/pigmap3-repro/pull/6) 修正 `sin`、`voter` 跑不完的問題。
+| [1](experiments/docs/1_search.md) | 公開版的 MCTS 有比不搜尋好嗎？ | 剛選完 cell 時，小電路快 10.3%、大電路快 16.7%；繞線後只剩 −0.8% 和 +1.6%（1 個種子）。跟隨機搜尋也差不多 |
+| [2](experiments/docs/2_estimators.md) | 哪種估計最接近繞線後的延遲？ | 便宜的估計裡，用 Poracle 座標再修 buffer 和 cell 大小最準（排名相關 0.47，原本 0.18）。拿它引導 MCTS，繞線後沒有變快 |
+| [3](experiments/docs/3_structure_sizing.md) | 換結構、調 cell 大小有用嗎？ | 8 個大電路：ABC `dch; map` 加調大小，比 PigMap 不搜尋快 10.1%；PigMap 只加調大小快 3.8%（時脈較鬆） |
+| [4](experiments/docs/4_recipes.md) | 哪種改結構的指令最好？要搜尋嗎？ | 8 個大電路：固定 8 步比原始結構快 28.9%，貪婪搜尋快 28.1%，搜尋沒有更好。8 步就是在這 8 個電路上挑的，所以偏樂觀；上面那張表的 9 個電路沒有拿來挑 |
+| [5](experiments/docs/5_paper_flow_and_public_code.md) | 照論文做的 PigMap3，跟公開程式比呢？ | 見上表。MCTS 對不搜尋是 −0.1% |
+| [6](experiments/docs/6_other_representations.md) | 換別的邏輯表示法（XAG、MIG 等）有用嗎？ | 單獨改用 SOP、ESOP、XAG、MIG 或 XMG，都比固定 8 步慢 11～65%（只有估計，沒有繞線）。用 ABC 指令搜尋結構，14 個電路繞線後比四種已知做法挑最好的快 4.5%，去掉 `priority` 只剩 1.7% |
+| [7](experiments/docs/7_textbook_and_sizing.md) | 算術電路直接換成教科書架構呢？ | 跟改寫 EPFL 原始電路的四種做法挑最好的比：6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
+| [8](experiments/docs/8_vs_yosys.md) | 跟 Yosys + OpenROAD-flow-scripts 直接從 RTL 合成比呢？ | 同樣 6 個電路，每個都讓對手挑最好的設定和 RTL 寫法：教科書架構平均快 14.8%，但面積 +51%；`multiplier` 只快 6%，面積 2.4 倍。只換架構、後段流程相同時，比 Yosys 的架構快 9.0%、面積 −9.9% |
 
 ### 看數字時要注意
 
-- 電路都來自 EPFL，都是純組合邏輯，沒有測有暫存器的完整設計。
+- 電路的功能都來自 EPFL benchmark，都是純組合邏輯，沒有測有暫存器的完整設計。
 - 同一份 netlist 只換擺放種子，延遲的標準差中位數就有 0.8～1.5%，所以 1～2% 的差距不要當真。
-- PR 9 有 37 份 netlist 沒能證明等價（10 份教科書版、27 份從 RTL 合成的，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
+- 報告 7、8 有 37 份 netlist 沒能證明等價（10 份教科書版、27 份從 RTL 合成的，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
 
 ## 編譯
 
@@ -110,3 +121,19 @@ scripts/place.sh my.aig runs/my
 | `--length 10` | 一個 recipe 最多幾步 | 10（公開版） |
 | `--evaluations 100` | 最多評估幾個狀態；0 = 不搜尋 | 100 |
 | `--seed 1` | 亂數種子 | 1 |
+
+## repo 裡有什麼
+
+| 資料夾 | 內容 | 誰寫的 |
+|---|---|---|
+| `src/` | phyLS；`imap` 指令就是 PigMap3，主要在 `src/core/` 的 `MCTS.hpp`、`MapUCT.hpp`、`mapper_MCTS.hpp` | 原作者，我們修過 |
+| `scripts/`、`patches/`、`examples/` | 編譯、準備元件庫、跑一個電路 | 我們 |
+| `experiments/` | 所有實驗的報告、程式、數據，見 [experiments/README.md](experiments/README.md) | 我們 |
+| `docs/*.md`、`docs/references.bib` | 修改說明、相關論文 | 我們 |
+| `docs/*.rst`、`benchmarks/`、`lib/` | phyLS 原本的文件、測試電路、用到的函式庫 | 原作者 |
+
+## 來源和授權
+
+- 原始程式是 [panhomyoung/phyLS](https://github.com/panhomyoung/phyLS) commit `fc47bf1`，MIT License
+  （見 [LICENSE](LICENSE)，原 README 在 [README.phyLS.md](README.phyLS.md)）。git 歷史從原作者的 commit 接下來。
+- 這不是作者的官方版本。論文沒寫清楚的地方是我們推測的，都列在 [docs/PIGMAP3_REPAIR.md](docs/PIGMAP3_REPAIR.md)。

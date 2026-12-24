@@ -2,6 +2,17 @@
 
 接續 [2_estimators.md](2_estimators.md)。
 
+## 結論
+
+全部是 8 個較大的電路，route 後的結果。
+
+- **不搜尋的 ABC（`dch; map` 加調大小）比 PigMap 不搜尋快 10.1%**，也比 PigMap 所有搜尋裡最好的快 8.5%。
+- **影響最大的是電路結構**：讓 ABC 從 10 種結構挑一種，比只用原始結構快 12.4%。這不是 PigMap 的功勞，兩邊都能挑時 PigMap 慢 3.9%（時脈調緊後）。
+- **PigMap 選堆的搜尋，上限只比現在的 MCTS 快 0.9～2.5%。** 要進步得換動作，不是換搜尋策略。
+- **調大小有沒有做差約 4～5%，換參數差很少**：這裡試的 `abc_wide` 換一批 netlist 就沒有效果。後來用分三輪調的參數，15 個電路平均快 2.7%，見 [7_textbook_and_sizing.md](7_textbook_and_sizing.md)。
+
+下面依照做實驗的順序寫，後面的節會修正前面的說法。最後一節「時脈調緊後重測」修正了「選電路結構」那一節。
+
 ## Stage 0：換 mapping 的做法（不搜尋），route 後會變好嗎？
 
 前兩節的結論是：瓶頸在「從 4 堆選一堆」這個動作本身做不出更好的 netlist。這一節改成每種做法只 map 一次、不搜尋，直接 route 3 個 seed，看看哪些做法有空間。
@@ -123,7 +134,7 @@ Stage 0 發現有效的是「結構選擇」和「route 前先調 cell 大小」
 - `scripts/run_exp2.py`：PigMap 搜尋，`RUNS=runs5`。
 - `scripts/s1_gen.py jobs`：調大小、cec、寫 `stage1/prjobs.lst`。
 - `scripts/s1_gen.py report`：輸出 `results_s1/summary.md`。
-- `scripts/s1_drive.sh`：在 工作站 上把以上步驟串起來。
+- `scripts/s1_drive.sh`：在工作站上把以上步驟串起來。
 
 ## Stage 1b：搜尋變有用，是因為換結構還是因為先調大小？
 
@@ -148,7 +159,7 @@ MCTS vs 隨機在四格分別是 −1.0%、−0.1%、−0.7%、+0.3%。
 
 注意：P&R 雜訊每個電路約 0.8%，1～2 個百分點的差別接近雜訊；3 個百分點的差別比較可信。
 
-做法：`scripts/s2_gen.py jobs` 產生 `stage2/`（會共用 `s1_gen.make`），`scripts/s2_drive.sh` 在 工作站 上跑 P&R，`scripts/s2_gen.py report` 輸出 `results_s2/summary.md`。
+做法：`scripts/s2_gen.py jobs` 產生 `stage2/`（會共用 `s1_gen.make`），`scripts/s2_drive.sh` 在工作站上跑 P&R，`scripts/s2_gen.py report` 輸出 `results_s2/summary.md`。
 
 ## 選堆這種動作的上限：再怎麼改 MCTS 最多能快多少？
 
@@ -192,7 +203,7 @@ MCTS vs 隨機在四格分別是 −1.0%、−0.1%、−0.7%、+0.3%。
 - **route 雜訊很重要。** 只 route 1 次就挑最好的，會讓它看起來多快 2.6%，跟上限和 MCTS 的差距一樣大。只用一次 route 比較搜尋方法，很容易看錯。
 - 要再進步，得改動作本身（例如搜尋時就能選 cell 大小，或讓 PigMap 直接在 `dch` 的多個候選結構裡選），不是改搜尋策略。
 
-做法：`scripts/s3_gen.py`（`jobs` 抽樣、調大小、cec、寫 seed 0 的工作；`topk` 寫前 5 名的 seed 2、3；`report`），`scripts/s3_drive.sh` 和 `scripts/s3_drive_b.sh` 在 工作站 上串起來（後者每次 P&R 最多 12 小時）。`run_exp2.py` 加了 `SEEDS` 環境變數。
+做法：`scripts/s3_gen.py`（`jobs` 抽樣、調大小、cec、寫 seed 0 的工作；`topk` 寫前 5 名的 seed 2、3；`report`），`scripts/s3_drive.sh` 和 `scripts/s3_drive_b.sh` 在工作站上串起來（後者每次 P&R 最多 12 小時）。`run_exp2.py` 加了 `SEEDS` 環境變數。
 
 ## 選 cell 大小這種動作有沒有空間？
 
@@ -244,7 +255,7 @@ MCTS vs 隨機在四格分別是 −1.0%、−0.1%、−0.7%、+0.3%。
 - **考慮位置的 OpenROAD 調大小（or_rsz）反而慢 2.5%**，8 個電路有 6 個變慢。Poracle 的位置跟最後 placement 的位置差太多，照它算出來的線延遲調大小，會調錯地方。這也跟之前「coord_rsz 當 reward 排名不準」的結果一致。
 - 調大小的差距（約 1～2%）比結構的差距小。換了大小以後，PigMap 不搜尋還是比 ABC dch+map+調大小慢 3.5～4.3%，主要差在 square、mem_ctrl。
 
-做法：`scripts/s4_gen.py`（`jobs` 產生各種調大小的 netlist、cec、寫 P&R 工作；`report`），`scripts/s4_drive.sh` 在 工作站 上串起來（每次 P&R 最多 12 小時）。or_rsz 的 cec 要照名字對 port（OpenROAD 會把 port 排序），而且要先把 TIEHI/TIELO 換回 assign。
+做法：`scripts/s4_gen.py`（`jobs` 產生各種調大小的 netlist、cec、寫 P&R 工作；`report`），`scripts/s4_drive.sh` 在工作站上串起來（每次 P&R 最多 12 小時）。or_rsz 的 cec 要照名字對 port（OpenROAD 會把 port 排序），而且要先把 TIEHI/TIELO 換回 assign。
 
 ## 換成 abc_wide 調大小，搜尋的結果會變快嗎？
 

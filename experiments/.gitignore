@@ -6,3 +6,11 @@ postroute*/*
 !postroute*/summary.md
 !postroute*/
 *.log
+cmp/
+cmp21/
+cmp22*/
+route22/
+cmp24/
+cmp25/
+cmp28/
+route26/

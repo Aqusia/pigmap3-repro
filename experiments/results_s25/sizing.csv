@@ -1,0 +1,921 @@
+netlist,set,delay,area,commands
+adder-f8-dch,0,244.83,82.99,topo; buffer -p; topo; upsize; dnsize
+adder-f8-dch,1,210.15,85.79,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+adder-f8-dch,2,246.37,82.99,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+adder-f8-dch,3,239.26,82.99,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+adder-f8-dch,4,244.83,82.99,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+adder-f8-dch,7,234.91,92.95,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+adder-f8-dch,8,232.37,93.27,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+adder-f8-dch,9,232.45,93.44,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+adder-f8-dch,11,240.93,83.25,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+adder-f8-dch,12,250.61,82.67,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+adder-f8-dch,13,221.72,83.12,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+adder-f8-dch,14,243.35,83.09,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+adder-f8-dch,15,213.12,84.75,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+adder-f8-dch,16,240.77,83.38,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+adder-f8-dch,18,209.54,85.34,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+adder-f8-dch,19,251.53,82.67,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+adder-f8-dch,20,209.11,85.03,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+adder-f8-dch,21,240.87,83.72,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+adder-f8-dch,22,260.78,82.64,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+adder-f8-dch,23,240.87,83.76,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+adder-f8-dch,24,208.88,85.82,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+adder-f8-dch,25,245.88,82.84,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+adder-f8-dch,26,244.83,82.99,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+adder-f8-dch,27,244.83,82.99,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+adder-f8-dch,28,255.92,82.67,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+adder-f8-dch,31,240.74,83.92,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+adder-f8-dch,32,246.37,82.99,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+adder-f8-dch,36,207.59,85.4,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+adder-f8-dch,38,208.57,85.31,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+adder-f8-dch,39,210.88,85.0,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+adder-f8-dch,40,246.37,82.99,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+adder-f8-dch,41,215.05,84.61,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+adder-f8-dch,42,255.1,82.67,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+adder-f8-dch,43,246.14,82.99,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+adder-f8-dch,44,211.57,85.38,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+adder-f8-dch,45,250.08,82.67,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+adder-f8-dch,46,240.87,83.25,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+adder-f8-dch,47,248.51,82.8,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+adder-f8-dch,49,240.74,83.91,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+adder-f8-dch,50,209.18,85.1,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+adder-f8-dch,51,243.47,83.16,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+adder-f8-dch,52,241.91,83.59,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+adder-f8-dch,54,240.87,83.63,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+adder-f8-dch,55,246.37,82.99,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+adder-f8-dch,57,244.49,83.63,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+adder-f8-dch,59,252.02,82.67,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+adder-orig-dch,0,1678.06,77.1,topo; buffer -p; topo; upsize; dnsize
+adder-orig-dch,1,1678.02,78.02,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+adder-orig-dch,2,1678.06,76.91,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+adder-orig-dch,3,1685.63,76.88,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+adder-orig-dch,4,1674.12,76.94,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+adder-orig-dch,7,1860.22,94.78,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+adder-orig-dch,8,1892.7,94.19,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+adder-orig-dch,9,1864.33,89.91,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+adder-orig-dch,11,1681.46,77.03,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+adder-orig-dch,12,1675.08,77.06,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+adder-orig-dch,13,1685.63,76.91,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+adder-orig-dch,14,1675.58,76.97,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+adder-orig-dch,15,1674.58,78.56,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+adder-orig-dch,16,1681.82,76.97,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+adder-orig-dch,18,1672.94,77.04,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+adder-orig-dch,19,1672.41,77.0,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+adder-orig-dch,20,1675.59,78.05,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+adder-orig-dch,21,1673.14,76.94,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+adder-orig-dch,22,1685.63,76.91,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+adder-orig-dch,23,1673.14,76.94,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+adder-orig-dch,24,1668.4,77.52,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+adder-orig-dch,25,1685.63,76.91,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+adder-orig-dch,26,1678.2,76.92,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+adder-orig-dch,27,1674.12,76.94,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+adder-orig-dch,28,1675.34,85.18,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+adder-orig-dch,31,1673.14,76.94,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+adder-orig-dch,32,1678.06,77.1,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+adder-orig-dch,36,1670.48,78.08,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+adder-orig-dch,38,1675.59,78.05,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+adder-orig-dch,39,1678.82,78.08,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+adder-orig-dch,40,1672.74,77.06,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+adder-orig-dch,41,1667.11,77.3,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+adder-orig-dch,42,1688.81,76.91,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+adder-orig-dch,43,1669.78,77.08,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+adder-orig-dch,44,1674.62,78.02,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+adder-orig-dch,45,1684.52,76.88,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+adder-orig-dch,46,1684.35,76.88,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+adder-orig-dch,47,1675.94,76.97,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+adder-orig-dch,49,1675.08,77.06,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+adder-orig-dch,50,1673.76,77.43,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+adder-orig-dch,51,1672.08,76.97,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+adder-orig-dch,52,1678.99,77.0,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+adder-orig-dch,54,1668.95,77.08,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+adder-orig-dch,55,1678.06,76.91,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+adder-orig-dch,57,1675.34,77.06,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+adder-orig-dch,59,1668.69,77.08,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+bar-f8-dch,0,133.62,192.94,topo; buffer -p; topo; upsize; dnsize
+bar-f8-dch,1,138.85,233.64,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+bar-f8-dch,2,213.96,169.97,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+bar-f8-dch,3,141.27,200.02,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+bar-f8-dch,4,135.72,180.18,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+bar-f8-dch,7,181.46,223.77,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+bar-f8-dch,8,173.78,221.44,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+bar-f8-dch,9,177.29,229.23,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+bar-f8-dch,11,136.94,185.09,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+bar-f8-dch,12,138.41,180.59,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+bar-f8-dch,13,144.55,199.82,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+bar-f8-dch,14,243.87,169.9,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+bar-f8-dch,15,138.42,233.45,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+bar-f8-dch,16,137.55,189.99,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+bar-f8-dch,18,136.11,194.96,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+bar-f8-dch,19,219.69,169.9,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+bar-f8-dch,20,137.1,240.91,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+bar-f8-dch,21,131.71,180.84,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+bar-f8-dch,22,141.0,175.95,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+bar-f8-dch,23,131.38,200.97,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+bar-f8-dch,24,139.59,198.29,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+bar-f8-dch,25,136.61,187.19,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+bar-f8-dch,26,134.36,180.24,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+bar-f8-dch,27,133.87,191.76,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+bar-f8-dch,28,229.28,170.18,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+bar-f8-dch,31,208.99,170.67,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+bar-f8-dch,32,213.47,170.05,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+bar-f8-dch,36,147.01,222.53,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+bar-f8-dch,38,138.58,239.75,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+bar-f8-dch,39,141.73,229.24,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+bar-f8-dch,40,140.47,177.38,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+bar-f8-dch,41,135.36,202.88,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+bar-f8-dch,42,650.98,168.02,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+bar-f8-dch,43,211.02,170.5,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+bar-f8-dch,44,137.28,239.49,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+bar-f8-dch,45,144.77,186.19,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+bar-f8-dch,46,213.92,170.82,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+bar-f8-dch,47,135.37,195.81,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+bar-f8-dch,49,213.8,172.16,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+bar-f8-dch,50,132.58,206.44,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+bar-f8-dch,51,133.72,196.9,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+bar-f8-dch,52,137.47,181.59,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+bar-f8-dch,54,132.6,191.03,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+bar-f8-dch,55,213.96,169.97,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+bar-f8-dch,57,229.28,170.18,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+bar-f8-dch,59,139.22,177.73,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+bar-orig-dch,0,148.2,166.58,topo; buffer -p; topo; upsize; dnsize
+bar-orig-dch,1,145.9,190.09,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+bar-orig-dch,2,202.12,142.68,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+bar-orig-dch,3,152.71,174.71,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+bar-orig-dch,4,146.3,164.1,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+bar-orig-dch,7,160.22,198.45,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+bar-orig-dch,8,160.09,197.38,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+bar-orig-dch,9,158.86,238.05,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+bar-orig-dch,11,140.36,169.07,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+bar-orig-dch,12,136.55,154.64,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+bar-orig-dch,13,141.76,177.76,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+bar-orig-dch,14,204.21,142.42,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+bar-orig-dch,15,148.91,191.48,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+bar-orig-dch,16,138.68,174.0,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+bar-orig-dch,18,138.44,167.86,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+bar-orig-dch,19,201.79,142.43,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+bar-orig-dch,20,159.33,192.66,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+bar-orig-dch,21,145.89,164.75,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+bar-orig-dch,22,131.03,163.31,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+bar-orig-dch,23,135.76,170.13,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+bar-orig-dch,24,149.52,157.58,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+bar-orig-dch,25,143.4,168.18,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+bar-orig-dch,26,146.75,164.54,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+bar-orig-dch,27,150.62,161.15,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+bar-orig-dch,28,201.79,142.43,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+bar-orig-dch,31,195.75,142.8,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+bar-orig-dch,32,202.12,142.68,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+bar-orig-dch,36,149.21,192.5,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+bar-orig-dch,38,159.33,192.66,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+bar-orig-dch,39,162.64,190.44,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+bar-orig-dch,40,131.92,162.63,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+bar-orig-dch,41,149.53,176.36,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+bar-orig-dch,42,799.0,141.79,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+bar-orig-dch,43,197.01,142.81,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+bar-orig-dch,44,161.44,189.61,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+bar-orig-dch,45,140.84,171.48,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+bar-orig-dch,46,197.01,142.71,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+bar-orig-dch,47,132.4,162.98,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+bar-orig-dch,49,197.55,142.62,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+bar-orig-dch,50,135.78,172.42,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+bar-orig-dch,51,151.03,163.33,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+bar-orig-dch,52,131.87,163.09,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+bar-orig-dch,54,137.82,172.61,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+bar-orig-dch,55,202.12,142.68,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+bar-orig-dch,57,201.79,142.43,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+bar-orig-dch,59,152.28,161.82,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+cavlc-f8-dch,0,80.34,31.1,topo; buffer -p; topo; upsize; dnsize
+cavlc-f8-dch,1,70.09,34.9,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+cavlc-f8-dch,2,68.51,32.37,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+cavlc-f8-dch,3,73.89,32.38,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+cavlc-f8-dch,4,76.3,31.55,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+cavlc-f8-dch,7,79.34,32.92,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+cavlc-f8-dch,8,78.91,32.66,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+cavlc-f8-dch,9,76.55,35.08,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+cavlc-f8-dch,11,69.34,33.97,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+cavlc-f8-dch,12,68.94,32.48,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+cavlc-f8-dch,13,69.62,35.18,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+cavlc-f8-dch,14,69.35,31.7,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+cavlc-f8-dch,15,69.62,36.96,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+cavlc-f8-dch,16,68.2,35.76,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+cavlc-f8-dch,18,69.3,33.58,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+cavlc-f8-dch,19,69.86,31.45,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+cavlc-f8-dch,20,84.1,36.14,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+cavlc-f8-dch,21,75.96,32.25,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+cavlc-f8-dch,22,100.82,28.29,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+cavlc-f8-dch,23,69.3,33.65,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+cavlc-f8-dch,24,78.31,31.3,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+cavlc-f8-dch,25,69.3,36.11,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+cavlc-f8-dch,26,75.9,32.22,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+cavlc-f8-dch,27,80.99,30.68,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+cavlc-f8-dch,28,70.89,30.87,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+cavlc-f8-dch,31,68.97,31.83,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+cavlc-f8-dch,32,68.51,32.4,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+cavlc-f8-dch,36,72.15,37.28,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+cavlc-f8-dch,38,83.55,36.2,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+cavlc-f8-dch,39,84.52,35.39,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+cavlc-f8-dch,40,68.5,32.18,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+cavlc-f8-dch,41,84.67,32.78,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+cavlc-f8-dch,42,189.31,28.12,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+cavlc-f8-dch,43,69.35,31.49,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+cavlc-f8-dch,44,84.57,36.23,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+cavlc-f8-dch,45,71.01,35.53,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+cavlc-f8-dch,46,68.97,32.47,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+cavlc-f8-dch,47,69.33,32.43,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+cavlc-f8-dch,49,69.32,32.69,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+cavlc-f8-dch,50,67.36,34.35,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+cavlc-f8-dch,51,79.82,31.06,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+cavlc-f8-dch,52,67.68,31.68,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+cavlc-f8-dch,54,81.02,32.4,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+cavlc-f8-dch,55,68.51,32.37,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+cavlc-f8-dch,57,67.48,32.54,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+cavlc-f8-dch,59,77.78,32.6,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+cavlc-orig-dch,0,83.43,30.6,topo; buffer -p; topo; upsize; dnsize
+cavlc-orig-dch,1,70.69,34.66,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+cavlc-orig-dch,2,70.23,32.85,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+cavlc-orig-dch,3,78.22,32.54,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+cavlc-orig-dch,4,79.15,32.85,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+cavlc-orig-dch,7,80.86,32.29,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+cavlc-orig-dch,8,78.87,32.85,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+cavlc-orig-dch,9,85.89,32.12,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+cavlc-orig-dch,11,70.23,34.15,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+cavlc-orig-dch,12,71.32,33.43,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+cavlc-orig-dch,13,70.06,32.88,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+cavlc-orig-dch,14,70.23,33.21,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+cavlc-orig-dch,15,72.76,38.7,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+cavlc-orig-dch,16,70.23,33.34,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+cavlc-orig-dch,18,70.49,33.36,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+cavlc-orig-dch,19,71.32,32.85,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+cavlc-orig-dch,20,87.99,36.58,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+cavlc-orig-dch,21,79.29,31.86,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+cavlc-orig-dch,22,104.57,27.82,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+cavlc-orig-dch,23,70.23,33.17,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+cavlc-orig-dch,24,78.65,33.15,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+cavlc-orig-dch,25,70.23,34.99,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+cavlc-orig-dch,26,79.3,31.38,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+cavlc-orig-dch,27,84.0,30.57,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+cavlc-orig-dch,28,71.32,34.04,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+cavlc-orig-dch,31,70.23,32.46,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+cavlc-orig-dch,32,70.23,32.86,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+cavlc-orig-dch,36,73.77,39.53,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+cavlc-orig-dch,38,88.05,36.3,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+cavlc-orig-dch,39,89.22,35.31,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+cavlc-orig-dch,40,70.23,33.29,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+cavlc-orig-dch,41,89.57,32.25,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+cavlc-orig-dch,42,187.11,27.63,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+cavlc-orig-dch,43,70.23,32.64,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+cavlc-orig-dch,44,87.63,36.84,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+cavlc-orig-dch,45,71.1,33.84,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+cavlc-orig-dch,46,70.23,33.99,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+cavlc-orig-dch,47,70.23,32.62,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+cavlc-orig-dch,49,70.23,33.5,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+cavlc-orig-dch,50,70.23,32.85,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+cavlc-orig-dch,51,84.82,30.37,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+cavlc-orig-dch,52,70.23,33.05,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+cavlc-orig-dch,54,84.43,31.58,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+cavlc-orig-dch,55,70.23,32.85,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+cavlc-orig-dch,57,70.23,33.52,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+cavlc-orig-dch,59,79.96,30.98,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+ctrl-f8-dch,0,32.15,6.52,topo; buffer -p; topo; upsize; dnsize
+ctrl-f8-dch,1,31.82,7.0,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+ctrl-f8-dch,2,31.82,6.18,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+ctrl-f8-dch,3,31.82,6.68,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+ctrl-f8-dch,4,41.43,5.79,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+ctrl-f8-dch,7,35.98,6.08,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+ctrl-f8-dch,8,35.98,6.43,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+ctrl-f8-dch,9,39.97,5.95,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+ctrl-f8-dch,11,31.82,6.49,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+ctrl-f8-dch,12,31.82,6.5,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+ctrl-f8-dch,13,31.82,6.37,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+ctrl-f8-dch,14,31.82,6.3,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+ctrl-f8-dch,15,33.95,8.11,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+ctrl-f8-dch,16,31.82,6.2,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+ctrl-f8-dch,18,34.28,6.65,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+ctrl-f8-dch,19,31.82,6.47,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+ctrl-f8-dch,20,38.91,7.73,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+ctrl-f8-dch,21,41.22,5.9,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+ctrl-f8-dch,22,47.69,5.07,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+ctrl-f8-dch,23,31.82,6.47,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+ctrl-f8-dch,24,32.15,6.49,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+ctrl-f8-dch,25,31.83,6.11,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+ctrl-f8-dch,26,41.43,5.8,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+ctrl-f8-dch,27,32.17,6.49,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+ctrl-f8-dch,28,31.82,6.52,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+ctrl-f8-dch,31,31.82,6.55,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+ctrl-f8-dch,32,31.82,6.27,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+ctrl-f8-dch,36,34.79,8.31,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+ctrl-f8-dch,38,39.02,7.55,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+ctrl-f8-dch,39,39.21,7.28,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+ctrl-f8-dch,40,31.82,6.27,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+ctrl-f8-dch,41,39.86,6.59,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+ctrl-f8-dch,42,51.41,5.26,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+ctrl-f8-dch,43,31.82,6.55,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+ctrl-f8-dch,44,39.21,7.45,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+ctrl-f8-dch,45,31.82,6.2,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+ctrl-f8-dch,46,31.82,6.15,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+ctrl-f8-dch,47,31.82,6.5,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+ctrl-f8-dch,49,31.82,6.5,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+ctrl-f8-dch,50,31.82,6.2,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+ctrl-f8-dch,51,32.17,6.4,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+ctrl-f8-dch,52,31.82,6.58,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+ctrl-f8-dch,54,39.79,5.83,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+ctrl-f8-dch,55,31.82,6.18,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+ctrl-f8-dch,57,31.82,6.52,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+ctrl-f8-dch,59,41.87,5.47,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+ctrl-orig-dch,0,43.22,6.11,topo; buffer -p; topo; upsize; dnsize
+ctrl-orig-dch,1,42.54,7.42,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+ctrl-orig-dch,2,44.38,5.41,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+ctrl-orig-dch,3,43.37,6.14,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+ctrl-orig-dch,4,44.38,5.48,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+ctrl-orig-dch,7,43.17,6.2,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+ctrl-orig-dch,8,43.55,5.96,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+ctrl-orig-dch,9,41.74,6.24,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+ctrl-orig-dch,11,43.32,6.14,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+ctrl-orig-dch,12,44.38,5.41,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+ctrl-orig-dch,13,42.81,6.36,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+ctrl-orig-dch,14,44.38,5.41,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+ctrl-orig-dch,15,42.54,7.03,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+ctrl-orig-dch,16,42.33,5.67,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+ctrl-orig-dch,18,44.38,5.44,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+ctrl-orig-dch,19,44.68,5.47,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+ctrl-orig-dch,20,45.02,7.67,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+ctrl-orig-dch,21,44.38,5.48,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+ctrl-orig-dch,22,58.41,4.91,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+ctrl-orig-dch,23,43.45,5.95,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+ctrl-orig-dch,24,43.23,6.15,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+ctrl-orig-dch,25,43.02,6.23,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+ctrl-orig-dch,26,44.38,5.55,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+ctrl-orig-dch,27,43.22,6.04,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+ctrl-orig-dch,28,44.81,5.37,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+ctrl-orig-dch,31,44.38,5.41,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+ctrl-orig-dch,32,44.38,5.53,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+ctrl-orig-dch,36,42.45,7.0,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+ctrl-orig-dch,38,44.83,7.39,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+ctrl-orig-dch,39,44.87,6.98,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+ctrl-orig-dch,40,44.65,5.39,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+ctrl-orig-dch,41,43.08,6.65,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+ctrl-orig-dch,42,91.5,4.78,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+ctrl-orig-dch,43,44.38,5.41,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+ctrl-orig-dch,44,45.43,7.6,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+ctrl-orig-dch,45,42.43,5.58,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+ctrl-orig-dch,46,44.42,5.41,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+ctrl-orig-dch,47,44.42,5.39,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+ctrl-orig-dch,49,44.44,5.41,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+ctrl-orig-dch,50,43.15,5.83,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+ctrl-orig-dch,51,43.29,6.12,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+ctrl-orig-dch,52,44.38,5.41,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+ctrl-orig-dch,54,54.22,5.76,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+ctrl-orig-dch,55,44.38,5.41,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+ctrl-orig-dch,57,44.51,5.37,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+ctrl-orig-dch,59,44.68,5.39,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+dec-f8-dch,0,56.64,24.67,topo; buffer -p; topo; upsize; dnsize
+dec-f8-dch,1,55.47,33.04,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+dec-f8-dch,2,47.43,22.07,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+dec-f8-dch,3,58.21,27.66,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+dec-f8-dch,4,48.72,22.25,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+dec-f8-dch,7,59.2,27.72,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+dec-f8-dch,8,48.72,24.8,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+dec-f8-dch,9,57.28,28.96,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+dec-f8-dch,11,56.64,24.58,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+dec-f8-dch,12,48.72,22.6,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+dec-f8-dch,13,57.23,28.58,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+dec-f8-dch,14,47.43,22.07,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+dec-f8-dch,15,54.34,35.59,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+dec-f8-dch,16,49.45,28.01,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+dec-f8-dch,18,48.72,22.26,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+dec-f8-dch,19,47.43,22.07,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+dec-f8-dch,20,54.37,35.91,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+dec-f8-dch,21,48.72,22.22,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+dec-f8-dch,22,49.39,22.02,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+dec-f8-dch,23,56.64,24.79,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+dec-f8-dch,24,59.2,24.73,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+dec-f8-dch,25,56.64,24.67,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+dec-f8-dch,26,49.39,22.02,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+dec-f8-dch,27,56.64,24.67,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+dec-f8-dch,28,47.43,22.07,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+dec-f8-dch,31,47.43,22.07,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+dec-f8-dch,32,47.43,22.07,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+dec-f8-dch,36,55.72,31.8,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+dec-f8-dch,38,54.37,35.98,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+dec-f8-dch,39,54.35,34.86,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+dec-f8-dch,40,47.43,22.07,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+dec-f8-dch,41,57.46,30.24,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+dec-f8-dch,42,118.33,18.12,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+dec-f8-dch,43,47.43,22.07,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+dec-f8-dch,44,54.37,36.45,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+dec-f8-dch,45,49.45,26.01,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+dec-f8-dch,46,47.43,22.07,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+dec-f8-dch,47,48.72,22.26,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+dec-f8-dch,49,47.43,22.07,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+dec-f8-dch,50,49.83,26.14,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+dec-f8-dch,51,56.64,24.67,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+dec-f8-dch,52,48.72,22.6,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+dec-f8-dch,54,49.45,26.71,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+dec-f8-dch,55,47.43,22.07,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+dec-f8-dch,57,47.43,22.07,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+dec-f8-dch,59,47.43,22.07,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+dec-orig-dch,0,56.64,24.67,topo; buffer -p; topo; upsize; dnsize
+dec-orig-dch,1,55.47,33.04,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+dec-orig-dch,2,47.43,22.07,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+dec-orig-dch,3,58.21,27.66,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+dec-orig-dch,4,48.72,22.25,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+dec-orig-dch,7,59.2,27.72,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+dec-orig-dch,8,48.72,24.8,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+dec-orig-dch,9,57.28,28.96,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+dec-orig-dch,11,56.64,24.58,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+dec-orig-dch,12,48.72,22.6,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+dec-orig-dch,13,57.23,28.58,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+dec-orig-dch,14,47.43,22.07,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+dec-orig-dch,15,54.34,35.59,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+dec-orig-dch,16,49.45,28.01,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+dec-orig-dch,18,48.72,22.26,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+dec-orig-dch,19,47.43,22.07,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+dec-orig-dch,20,54.37,35.91,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+dec-orig-dch,21,48.72,22.22,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+dec-orig-dch,22,49.39,22.02,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+dec-orig-dch,23,56.64,24.79,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+dec-orig-dch,24,59.2,24.73,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+dec-orig-dch,25,56.64,24.67,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+dec-orig-dch,26,49.39,22.02,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+dec-orig-dch,27,56.64,24.67,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+dec-orig-dch,28,47.43,22.07,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+dec-orig-dch,31,47.43,22.07,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+dec-orig-dch,32,47.43,22.07,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+dec-orig-dch,36,55.72,31.8,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+dec-orig-dch,38,54.37,35.98,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+dec-orig-dch,39,54.35,34.86,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+dec-orig-dch,40,47.43,22.07,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+dec-orig-dch,41,57.46,30.24,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+dec-orig-dch,42,118.33,18.12,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+dec-orig-dch,43,47.43,22.07,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+dec-orig-dch,44,54.37,36.45,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+dec-orig-dch,45,49.45,26.01,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+dec-orig-dch,46,47.43,22.07,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+dec-orig-dch,47,48.72,22.26,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+dec-orig-dch,49,47.43,22.07,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+dec-orig-dch,50,49.83,26.14,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+dec-orig-dch,51,56.64,24.67,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+dec-orig-dch,52,48.72,22.6,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+dec-orig-dch,54,49.45,26.71,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+dec-orig-dch,55,47.43,22.07,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+dec-orig-dch,57,47.43,22.07,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+dec-orig-dch,59,47.43,22.07,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+i2c-f8-dch,0,88.96,52.02,topo; buffer -p; topo; upsize; dnsize
+i2c-f8-dch,1,80.51,58.36,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+i2c-f8-dch,2,91.69,51.34,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+i2c-f8-dch,3,82.14,54.57,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+i2c-f8-dch,4,95.88,50.94,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+i2c-f8-dch,7,90.54,55.21,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+i2c-f8-dch,8,89.9,55.52,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+i2c-f8-dch,9,89.59,56.4,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+i2c-f8-dch,11,88.28,52.39,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+i2c-f8-dch,12,92.39,51.29,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+i2c-f8-dch,13,77.95,55.33,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+i2c-f8-dch,14,95.88,50.71,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+i2c-f8-dch,15,81.23,57.8,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+i2c-f8-dch,16,76.83,54.53,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+i2c-f8-dch,18,88.82,51.73,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+i2c-f8-dch,19,91.69,51.5,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+i2c-f8-dch,20,78.48,58.07,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+i2c-f8-dch,21,92.33,51.48,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+i2c-f8-dch,22,95.88,50.58,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+i2c-f8-dch,23,88.82,52.36,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+i2c-f8-dch,24,88.96,52.85,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+i2c-f8-dch,25,88.96,52.02,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+i2c-f8-dch,26,92.97,51.53,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+i2c-f8-dch,27,88.96,51.96,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+i2c-f8-dch,28,91.69,51.45,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+i2c-f8-dch,31,91.69,51.32,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+i2c-f8-dch,32,91.69,51.55,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+i2c-f8-dch,36,78.48,58.04,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+i2c-f8-dch,38,78.6,58.15,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+i2c-f8-dch,39,80.61,57.61,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+i2c-f8-dch,40,96.44,51.5,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+i2c-f8-dch,41,78.05,55.21,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+i2c-f8-dch,42,168.29,48.99,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+i2c-f8-dch,43,91.69,51.32,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+i2c-f8-dch,44,81.23,58.01,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+i2c-f8-dch,45,81.59,52.95,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+i2c-f8-dch,46,88.96,50.83,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+i2c-f8-dch,47,91.59,51.18,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+i2c-f8-dch,49,92.33,51.35,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+i2c-f8-dch,50,88.82,52.53,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+i2c-f8-dch,51,89.84,52.33,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+i2c-f8-dch,52,91.69,51.73,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+i2c-f8-dch,54,80.42,53.36,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+i2c-f8-dch,55,91.69,51.34,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+i2c-f8-dch,57,91.69,51.45,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+i2c-f8-dch,59,87.79,51.48,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+i2c-orig-dch,0,82.78,53.39,topo; buffer -p; topo; upsize; dnsize
+i2c-orig-dch,1,80.21,58.16,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+i2c-orig-dch,2,81.56,52.37,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+i2c-orig-dch,3,82.04,55.2,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+i2c-orig-dch,4,81.56,52.75,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+i2c-orig-dch,7,94.55,55.07,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+i2c-orig-dch,8,93.98,55.45,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+i2c-orig-dch,9,93.15,55.54,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+i2c-orig-dch,11,81.58,53.45,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+i2c-orig-dch,12,81.77,52.42,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+i2c-orig-dch,13,81.56,54.95,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+i2c-orig-dch,14,81.56,52.21,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+i2c-orig-dch,15,81.17,58.29,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+i2c-orig-dch,16,81.56,53.8,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+i2c-orig-dch,18,81.19,53.3,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+i2c-orig-dch,19,84.36,52.5,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+i2c-orig-dch,20,79.97,58.29,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+i2c-orig-dch,21,81.56,52.43,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+i2c-orig-dch,22,110.98,49.88,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+i2c-orig-dch,23,81.57,53.58,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+i2c-orig-dch,24,84.76,53.26,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+i2c-orig-dch,25,81.68,53.64,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+i2c-orig-dch,26,81.56,52.52,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+i2c-orig-dch,27,82.78,53.25,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+i2c-orig-dch,28,81.77,52.46,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+i2c-orig-dch,31,81.57,52.37,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+i2c-orig-dch,32,81.56,52.58,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+i2c-orig-dch,36,80.54,58.6,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+i2c-orig-dch,38,79.97,58.0,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+i2c-orig-dch,39,81.97,57.85,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+i2c-orig-dch,40,81.56,52.63,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+i2c-orig-dch,41,81.58,54.79,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+i2c-orig-dch,42,165.28,49.21,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+i2c-orig-dch,43,81.31,52.44,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+i2c-orig-dch,44,81.17,57.81,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+i2c-orig-dch,45,81.56,53.67,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+i2c-orig-dch,46,81.56,52.53,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+i2c-orig-dch,47,81.27,52.53,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+i2c-orig-dch,49,81.26,52.37,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+i2c-orig-dch,50,81.58,53.46,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+i2c-orig-dch,51,82.12,53.49,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+i2c-orig-dch,52,81.77,52.43,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+i2c-orig-dch,54,81.58,53.76,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+i2c-orig-dch,55,81.56,52.37,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+i2c-orig-dch,57,81.77,52.46,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+i2c-orig-dch,59,82.55,52.55,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+int2float-f8-dch,0,58.22,10.41,topo; buffer -p; topo; upsize; dnsize
+int2float-f8-dch,1,47.62,12.64,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+int2float-f8-dch,2,47.63,11.4,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+int2float-f8-dch,3,48.35,11.8,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+int2float-f8-dch,4,47.65,12.23,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+int2float-f8-dch,7,59.87,10.15,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+int2float-f8-dch,8,47.64,11.62,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+int2float-f8-dch,9,58.67,10.82,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+int2float-f8-dch,11,47.75,12.17,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+int2float-f8-dch,12,47.64,11.84,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+int2float-f8-dch,13,47.75,11.97,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+int2float-f8-dch,14,47.62,11.94,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+int2float-f8-dch,15,48.57,14.45,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+int2float-f8-dch,16,47.63,12.33,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+int2float-f8-dch,18,47.65,11.91,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+int2float-f8-dch,19,47.72,11.93,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+int2float-f8-dch,20,57.18,12.09,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+int2float-f8-dch,21,47.64,11.55,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+int2float-f8-dch,22,73.02,9.56,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+int2float-f8-dch,23,47.65,12.12,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+int2float-f8-dch,24,58.1,10.26,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+int2float-f8-dch,25,53.89,11.59,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+int2float-f8-dch,26,47.62,12.66,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+int2float-f8-dch,27,58.22,10.29,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+int2float-f8-dch,28,47.62,11.74,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+int2float-f8-dch,31,47.64,11.02,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+int2float-f8-dch,32,47.63,11.46,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+int2float-f8-dch,36,48.33,13.09,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+int2float-f8-dch,38,56.8,11.94,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+int2float-f8-dch,39,56.79,11.98,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+int2float-f8-dch,40,47.64,11.3,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+int2float-f8-dch,41,57.05,11.55,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+int2float-f8-dch,42,95.75,9.16,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+int2float-f8-dch,43,47.64,11.24,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+int2float-f8-dch,44,56.8,12.68,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+int2float-f8-dch,45,47.65,12.07,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+int2float-f8-dch,46,47.64,11.56,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+int2float-f8-dch,47,47.64,11.34,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+int2float-f8-dch,49,47.62,12.12,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+int2float-f8-dch,50,48.89,11.55,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+int2float-f8-dch,51,58.5,10.0,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+int2float-f8-dch,52,47.74,11.9,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+int2float-f8-dch,54,57.86,11.23,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+int2float-f8-dch,55,47.63,11.4,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+int2float-f8-dch,57,47.64,11.43,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+int2float-f8-dch,59,47.74,11.88,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+int2float-orig-dch,0,60.84,11.11,topo; buffer -p; topo; upsize; dnsize
+int2float-orig-dch,1,51.59,11.97,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+int2float-orig-dch,2,51.58,11.77,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+int2float-orig-dch,3,58.22,11.14,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+int2float-orig-dch,4,62.81,10.37,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+int2float-orig-dch,7,60.84,11.2,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+int2float-orig-dch,8,61.28,10.59,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+int2float-orig-dch,9,60.53,11.63,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+int2float-orig-dch,11,51.58,11.96,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+int2float-orig-dch,12,51.91,11.05,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+int2float-orig-dch,13,51.91,11.21,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+int2float-orig-dch,14,51.59,11.37,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+int2float-orig-dch,15,51.58,13.37,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+int2float-orig-dch,16,51.59,11.37,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+int2float-orig-dch,18,61.83,10.42,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+int2float-orig-dch,19,52.01,11.1,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+int2float-orig-dch,20,69.85,11.46,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+int2float-orig-dch,21,62.32,10.41,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+int2float-orig-dch,22,76.37,9.52,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+int2float-orig-dch,23,51.9,11.5,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+int2float-orig-dch,24,61.35,10.73,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+int2float-orig-dch,25,59.49,11.37,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+int2float-orig-dch,26,62.53,10.34,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+int2float-orig-dch,27,60.84,10.83,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+int2float-orig-dch,28,51.92,11.71,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+int2float-orig-dch,31,51.58,11.75,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+int2float-orig-dch,32,51.58,11.85,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+int2float-orig-dch,36,56.42,13.84,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+int2float-orig-dch,38,69.74,11.82,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+int2float-orig-dch,39,69.74,11.66,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+int2float-orig-dch,40,51.91,11.12,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+int2float-orig-dch,41,60.16,12.58,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+int2float-orig-dch,42,107.63,9.43,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+int2float-orig-dch,43,51.58,11.75,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+int2float-orig-dch,44,69.55,11.87,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+int2float-orig-dch,45,51.59,11.45,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+int2float-orig-dch,46,51.58,11.69,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+int2float-orig-dch,47,51.58,11.71,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+int2float-orig-dch,49,51.58,12.07,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+int2float-orig-dch,50,51.59,11.5,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+int2float-orig-dch,51,60.84,10.83,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+int2float-orig-dch,52,51.91,11.31,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+int2float-orig-dch,54,60.54,11.69,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+int2float-orig-dch,55,51.58,11.77,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+int2float-orig-dch,57,51.91,11.01,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+int2float-orig-dch,59,62.44,10.02,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+max-f8-dch,0,389.64,234.08,topo; buffer -p; topo; upsize; dnsize
+max-f8-dch,1,369.23,264.8,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+max-f8-dch,2,1666.22,219.18,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+max-f8-dch,3,398.93,242.23,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+max-f8-dch,4,382.54,229.97,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+max-f8-dch,7,427.42,265.56,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+max-f8-dch,8,411.19,265.02,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+max-f8-dch,9,424.08,264.93,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+max-f8-dch,11,380.53,234.59,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+max-f8-dch,12,388.1,226.34,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+max-f8-dch,13,391.58,241.2,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+max-f8-dch,14,1674.68,219.53,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+max-f8-dch,15,379.17,260.46,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+max-f8-dch,16,375.21,237.33,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+max-f8-dch,18,363.94,238.85,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+max-f8-dch,19,1755.36,218.98,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+max-f8-dch,20,369.44,262.45,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+max-f8-dch,21,373.19,234.9,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+max-f8-dch,22,371.71,229.53,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+max-f8-dch,23,403.77,231.66,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+max-f8-dch,24,376.47,237.74,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+max-f8-dch,25,383.58,235.34,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+max-f8-dch,26,384.3,231.78,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+max-f8-dch,27,384.64,233.7,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+max-f8-dch,28,1756.64,218.98,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+max-f8-dch,31,1643.3,220.14,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+max-f8-dch,32,1666.22,219.41,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+max-f8-dch,36,382.2,258.15,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+max-f8-dch,38,370.9,261.01,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+max-f8-dch,39,378.16,261.94,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+max-f8-dch,40,464.44,225.25,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+max-f8-dch,41,372.34,244.81,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+max-f8-dch,42,1798.52,219.56,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+max-f8-dch,43,1666.22,219.18,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+max-f8-dch,44,375.4,267.19,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+max-f8-dch,45,384.66,235.48,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+max-f8-dch,46,1646.74,220.0,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+max-f8-dch,47,383.1,227.45,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+max-f8-dch,49,1659.25,219.46,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+max-f8-dch,50,364.22,241.9,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+max-f8-dch,51,385.57,233.82,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+max-f8-dch,52,378.71,227.35,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+max-f8-dch,54,380.66,235.57,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+max-f8-dch,55,1666.22,219.18,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+max-f8-dch,57,1722.98,219.01,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+max-f8-dch,59,440.28,226.15,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+max-orig-dch,0,850.71,160.38,topo; buffer -p; topo; upsize; dnsize
+max-orig-dch,1,841.39,177.0,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+max-orig-dch,2,2120.23,152.89,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+max-orig-dch,3,862.39,167.84,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+max-orig-dch,4,849.74,172.44,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+max-orig-dch,7,863.83,179.84,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+max-orig-dch,8,854.55,172.16,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+max-orig-dch,9,859.15,175.92,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+max-orig-dch,11,850.07,161.63,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+max-orig-dch,12,839.95,162.64,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+max-orig-dch,13,851.26,165.67,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+max-orig-dch,14,2121.83,152.9,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+max-orig-dch,15,842.88,174.65,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+max-orig-dch,16,836.29,163.12,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+max-orig-dch,18,828.4,159.94,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+max-orig-dch,19,2136.43,152.9,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+max-orig-dch,20,843.0,175.47,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+max-orig-dch,21,847.06,161.11,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+max-orig-dch,22,835.25,171.18,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+max-orig-dch,23,847.13,160.31,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+max-orig-dch,24,832.81,173.01,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+max-orig-dch,25,850.71,160.38,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+max-orig-dch,26,851.58,172.12,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+max-orig-dch,27,849.58,160.02,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+max-orig-dch,28,2128.92,152.9,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+max-orig-dch,31,2094.01,153.05,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+max-orig-dch,32,2117.23,152.93,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+max-orig-dch,36,844.08,177.73,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+max-orig-dch,38,843.0,175.05,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+max-orig-dch,39,845.93,176.0,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+max-orig-dch,40,890.09,168.47,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+max-orig-dch,41,848.87,166.05,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+max-orig-dch,42,2120.58,152.9,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+max-orig-dch,43,2111.83,152.9,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+max-orig-dch,44,841.29,177.91,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+max-orig-dch,45,845.09,162.41,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+max-orig-dch,46,2096.24,152.96,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+max-orig-dch,47,837.82,166.12,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+max-orig-dch,49,2110.88,152.9,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+max-orig-dch,50,833.37,162.38,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+max-orig-dch,51,848.42,160.09,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+max-orig-dch,52,837.87,166.1,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+max-orig-dch,54,840.64,162.57,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+max-orig-dch,55,2120.23,152.89,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+max-orig-dch,57,2128.92,152.9,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+max-orig-dch,59,890.4,157.14,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+priority-f8-dch,0,244.21,33.4,topo; buffer -p; topo; upsize; dnsize
+priority-f8-dch,1,243.51,33.8,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+priority-f8-dch,2,244.21,33.29,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+priority-f8-dch,3,262.45,33.1,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+priority-f8-dch,4,244.21,33.24,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+priority-f8-dch,7,247.2,36.28,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+priority-f8-dch,8,244.77,35.88,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+priority-f8-dch,9,244.47,36.96,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+priority-f8-dch,11,243.98,33.14,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+priority-f8-dch,12,244.14,33.85,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+priority-f8-dch,13,263.54,32.94,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+priority-f8-dch,14,244.01,33.2,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+priority-f8-dch,15,245.04,33.53,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+priority-f8-dch,16,244.21,33.27,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+priority-f8-dch,18,237.68,34.1,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+priority-f8-dch,19,243.93,33.83,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+priority-f8-dch,20,242.18,33.74,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+priority-f8-dch,21,244.21,33.26,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+priority-f8-dch,22,254.74,32.98,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+priority-f8-dch,23,243.65,33.36,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+priority-f8-dch,24,236.74,34.22,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+priority-f8-dch,25,244.87,33.2,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+priority-f8-dch,26,244.6,33.32,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+priority-f8-dch,27,244.21,33.24,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+priority-f8-dch,28,245.77,33.58,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+priority-f8-dch,31,244.21,33.26,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+priority-f8-dch,32,244.21,33.4,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+priority-f8-dch,36,245.49,33.36,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+priority-f8-dch,38,242.18,33.77,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+priority-f8-dch,39,244.82,33.71,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+priority-f8-dch,40,244.21,33.29,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+priority-f8-dch,41,243.65,33.37,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+priority-f8-dch,42,253.89,33.21,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+priority-f8-dch,43,243.93,33.96,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+priority-f8-dch,44,238.45,33.77,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+priority-f8-dch,45,253.82,32.98,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+priority-f8-dch,46,243.71,33.3,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+priority-f8-dch,47,243.93,33.36,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+priority-f8-dch,49,243.86,33.81,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+priority-f8-dch,50,236.53,34.6,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+priority-f8-dch,51,244.21,33.29,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+priority-f8-dch,52,243.98,33.11,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+priority-f8-dch,54,243.65,33.34,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+priority-f8-dch,55,244.21,33.29,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+priority-f8-dch,57,243.89,33.14,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+priority-f8-dch,59,243.93,33.87,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+priority-orig-dch,0,1460.45,50.75,topo; buffer -p; topo; upsize; dnsize
+priority-orig-dch,1,1460.45,51.04,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+priority-orig-dch,2,1460.45,50.75,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+priority-orig-dch,3,1460.45,50.75,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+priority-orig-dch,4,1435.29,51.03,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+priority-orig-dch,7,1550.24,60.97,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+priority-orig-dch,8,1544.32,61.19,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+priority-orig-dch,9,1563.37,61.19,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+priority-orig-dch,11,1460.45,50.75,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+priority-orig-dch,12,1460.45,50.75,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+priority-orig-dch,13,1450.57,51.06,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+priority-orig-dch,14,1460.45,50.75,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+priority-orig-dch,15,1466.92,52.05,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+priority-orig-dch,16,1450.57,51.06,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+priority-orig-dch,18,1466.95,51.6,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+priority-orig-dch,19,1460.45,50.75,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+priority-orig-dch,20,1460.45,51.04,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+priority-orig-dch,21,1435.29,51.03,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+priority-orig-dch,22,1460.45,50.75,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+priority-orig-dch,23,1435.29,51.03,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+priority-orig-dch,24,1466.95,51.23,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+priority-orig-dch,25,1460.45,50.75,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+priority-orig-dch,26,1460.45,50.75,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+priority-orig-dch,27,1435.29,51.03,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+priority-orig-dch,28,1460.45,50.75,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+priority-orig-dch,31,1435.29,51.03,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+priority-orig-dch,32,1460.45,50.75,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+priority-orig-dch,36,1435.29,51.32,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+priority-orig-dch,38,1460.45,51.04,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+priority-orig-dch,39,1460.45,51.04,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+priority-orig-dch,40,1460.45,50.75,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+priority-orig-dch,41,1435.29,51.07,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+priority-orig-dch,42,1460.45,50.75,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+priority-orig-dch,43,1460.45,50.75,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+priority-orig-dch,44,1466.92,52.05,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+priority-orig-dch,45,1460.45,50.75,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+priority-orig-dch,46,1450.57,51.06,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+priority-orig-dch,47,1460.45,50.75,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+priority-orig-dch,49,1460.45,50.75,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+priority-orig-dch,50,1466.92,51.79,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+priority-orig-dch,51,1460.45,50.75,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+priority-orig-dch,52,1460.45,50.75,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+priority-orig-dch,54,1450.57,51.06,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+priority-orig-dch,55,1460.45,50.75,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+priority-orig-dch,57,1460.45,50.75,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+priority-orig-dch,59,1460.45,50.75,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+router-f8-dch,0,98.46,12.15,topo; buffer -p; topo; upsize; dnsize
+router-f8-dch,1,98.46,12.04,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+router-f8-dch,2,98.46,11.97,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+router-f8-dch,3,116.21,11.07,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+router-f8-dch,4,98.46,11.53,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+router-f8-dch,7,110.35,11.97,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+router-f8-dch,8,109.54,12.13,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+router-f8-dch,9,109.54,12.13,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+router-f8-dch,11,98.46,12.31,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+router-f8-dch,12,98.46,12.03,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+router-f8-dch,13,111.34,11.14,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+router-f8-dch,14,98.46,11.97,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+router-f8-dch,15,98.46,11.75,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+router-f8-dch,16,98.46,11.56,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+router-f8-dch,18,98.46,11.62,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+router-f8-dch,19,98.46,11.47,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+router-f8-dch,20,100.86,12.12,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+router-f8-dch,21,98.46,11.53,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+router-f8-dch,22,111.34,11.14,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+router-f8-dch,23,98.46,11.5,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+router-f8-dch,24,98.8,11.39,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+router-f8-dch,25,108.1,11.15,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+router-f8-dch,26,98.46,12.04,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+router-f8-dch,27,98.46,11.53,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+router-f8-dch,28,100.31,11.81,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+router-f8-dch,31,98.46,11.5,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+router-f8-dch,32,98.46,12.15,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+router-f8-dch,36,98.8,11.59,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+router-f8-dch,38,100.83,12.23,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+router-f8-dch,39,100.86,12.03,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+router-f8-dch,40,98.46,11.97,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+router-f8-dch,41,98.46,11.84,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+router-f8-dch,42,111.34,11.14,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+router-f8-dch,43,98.46,12.23,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+router-f8-dch,44,100.86,12.12,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+router-f8-dch,45,108.87,11.1,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+router-f8-dch,46,98.46,12.12,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+router-f8-dch,47,98.46,11.53,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+router-f8-dch,49,98.46,11.87,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+router-f8-dch,50,98.46,12.19,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+router-f8-dch,51,98.46,12.0,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+router-f8-dch,52,98.46,11.5,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+router-f8-dch,54,98.8,11.39,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+router-f8-dch,55,98.46,11.97,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+router-f8-dch,57,98.46,11.53,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+router-f8-dch,59,99.78,11.33,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20
+router-orig-dch,0,241.33,15.91,topo; buffer -p; topo; upsize; dnsize
+router-orig-dch,1,167.96,17.28,topo; buffer -N 4 -G 600; topo; upsize -W 10 -R 20 -J 50 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 20; upsize -W 1 -R 50 -J 50; dnsize -I 5
+router-orig-dch,2,269.08,15.91,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+router-orig-dch,3,248.12,15.98,topo; buffer -N 6 -G 600; topo; upsize -W 20 -R 2 -J 200 -B 5; dnsize -I 5
+router-orig-dch,4,241.33,15.91,topo; buffer -N 16; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+router-orig-dch,7,195.55,17.29,topo; buffer -p -G 150; topo; upsize -W 20 -R 2 -J 200; dnsize -I 5
+router-orig-dch,8,194.79,17.51,topo; buffer -N 16 -G 150; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5
+router-orig-dch,9,194.93,17.57,topo; buffer -p -N 8 -G 150; topo; upsize -W 20 -R 20 -J 50; dnsize -I 5; upsize -W 10 -R 5 -J 200; dnsize -I 20
+router-orig-dch,11,241.97,15.99,topo; buffer -p; topo; upsize -W 10 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 50 -J 50; dnsize -I 5
+router-orig-dch,12,242.69,15.94,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 200; dnsize -I 20
+router-orig-dch,13,240.78,16.08,topo; buffer -p -N 6; topo; upsize -W 1 -R 5 -J 50 -B 5; dnsize -I 20
+router-orig-dch,14,272.41,15.85,topo; upsize -W 5 -R 10 -J 200; dnsize -I 20
+router-orig-dch,15,176.39,17.39,topo; buffer -N 4 -G 200; topo; upsize -W 1 -R 5 -J 200 -B 20; dnsize -I 20
+router-orig-dch,16,222.93,16.11,topo; buffer -p -N 8; topo; upsize -W 1 -R 20 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 10 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 200 -B 5; dnsize -I 5
+router-orig-dch,18,190.79,16.94,topo; buffer -N 16 -G 200; topo; upsize -W 10 -R 5 -J 200 -B 20; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 5 -J 50 -B 20; dnsize -I 5
+router-orig-dch,19,281.4,15.75,topo; upsize -W 20 -R 5 -J 200; dnsize -I 20
+router-orig-dch,20,174.22,16.78,topo; buffer -N 4; topo; upsize -W 1 -R 20 -J 200; dnsize -I 5
+router-orig-dch,21,241.97,15.97,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 5
+router-orig-dch,22,250.21,15.85,topo; buffer -N 30; topo; upsize -W 1 -R 10 -J 50 -B 5; dnsize -I 20
+router-orig-dch,23,268.98,15.91,topo; buffer -p -G 400; topo; upsize -W 10 -R 50 -J 200 -B 5; dnsize -I 20; upsize -W 10 -R 2 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 20
+router-orig-dch,24,200.79,16.97,topo; buffer -p -G 200; topo; upsize -W 1 -R 2 -J 50; dnsize -I 20
+router-orig-dch,25,241.33,15.91,topo; buffer -p; topo; upsize -W 1 -R 10 -J 200 -B 20; dnsize -I 5
+router-orig-dch,26,241.97,15.97,topo; buffer -N 16; topo; upsize -W 1 -R 20 -J 50; dnsize -I 5
+router-orig-dch,27,241.33,15.91,topo; buffer -p; topo; upsize -W 1 -R 2 -J 200; dnsize -I 20
+router-orig-dch,28,283.25,15.66,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20
+router-orig-dch,31,268.98,15.91,topo; upsize -W 1 -R 20 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20
+router-orig-dch,32,269.08,15.91,topo; upsize -W 1 -R 10 -J 50; dnsize -I 5
+router-orig-dch,36,169.5,17.23,topo; buffer -p -N 4; topo; upsize -W 1 -R 2 -J 50 -B 20; dnsize -I 20; upsize -W 20 -R 10 -J 50; dnsize -I 20
+router-orig-dch,38,176.36,16.91,topo; buffer -p -N 4 -G 600; topo; upsize -W 1 -R 50 -J 50; dnsize -I 20; upsize -W 5 -R 10 -J 200; dnsize -I 20
+router-orig-dch,39,171.77,16.96,topo; buffer -N 4 -G 600; topo; upsize -W 5 -R 10 -J 50; dnsize -I 5
+router-orig-dch,40,268.98,15.91,topo; buffer -p -N 30 -G 400; topo; upsize -W 1 -R 10 -J 200; dnsize -I 20
+router-orig-dch,41,237.99,16.55,topo; buffer -p -N 6; topo; upsize -W 20 -R 10 -J 200; dnsize -I 5; upsize -W 1 -R 2 -J 200; dnsize -I 5; upsize -W 5 -R 5 -J 200; dnsize -I 5
+router-orig-dch,42,283.94,15.8,topo; upsize -W 5 -R 5 -J 50 -B 5; dnsize -I 5
+router-orig-dch,43,268.98,15.91,topo; upsize -W 1 -R 20 -J 200; dnsize -I 5; upsize -W 10 -R 50 -J 200; dnsize -I 20
+router-orig-dch,44,172.73,17.57,topo; buffer -p -N 4 -G 200; topo; upsize -W 1 -R 5 -J 50; dnsize -I 5; upsize -W 1 -R 50 -J 200; dnsize -I 20
+router-orig-dch,45,224.49,15.98,topo; buffer -p -N 8 -G 400; topo; upsize -W 1 -R 20 -J 50 -B 5; dnsize -I 20
+router-orig-dch,46,268.98,15.91,topo; upsize -W 1 -R 50 -J 50; dnsize -I 5; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 5; upsize -W 1 -R 5 -J 200; dnsize -I 5
+router-orig-dch,47,242.69,15.94,topo; buffer -p -N 30; topo; upsize -W 5 -R 50 -J 200; dnsize -I 5; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5
+router-orig-dch,49,269.08,15.91,topo; upsize -W 10 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 50; dnsize -I 5
+router-orig-dch,50,190.79,16.8,topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5
+router-orig-dch,51,241.97,15.97,topo; buffer; topo; upsize -W 1 -R 50 -J 200; dnsize -I 20
+router-orig-dch,52,242.71,15.94,topo; buffer -p -N 30; topo; upsize -W 10 -R 2 -J 50 -B 20; dnsize -I 5; upsize -W 5 -R 20 -J 50 -B 20; dnsize -I 20
+router-orig-dch,54,224.03,16.07,topo; buffer -N 8; topo; upsize -W 10 -R 5 -J 200; dnsize -I 20; upsize -W 1 -R 5 -J 50; dnsize -I 20; upsize -W 20 -R 2 -J 200; dnsize -I 20
+router-orig-dch,55,269.08,15.91,topo; upsize -W 1 -R 10 -J 50; dnsize -I 20
+router-orig-dch,57,273.19,15.85,topo; upsize -W 20 -R 50 -J 50 -B 20; dnsize -I 20; upsize -W 5 -R 20 -J 200 -B 5; dnsize -I 20
+router-orig-dch,59,278.6,15.72,topo; buffer -N 16 -G 400; topo; upsize -W 20 -R 2 -J 200; dnsize -I 20

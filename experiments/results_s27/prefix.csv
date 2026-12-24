@@ -1,0 +1,17 @@
+circuit,method,seeds,route_delay,route_area
+square,r4,3,690.29,2170.42
+square,r4z,3,672.18,2189.18
+square,v_sklansky-map,3,640.33,2396.35
+square,v_brentkung-emo2,3,658.05,2541.36
+square,v_hancarlson-emo2,3,637.45,2931.49
+square,text,3,642.89,2616.73
+voter,r4,3,744.17,1688.19
+voter,r4z,3,723.94,1718.39
+voter,v_sklansky-dch,3,698.62,1285.75
+voter,v_brentkung-f8,3,710.13,1199.29
+voter,text,3,701.82,1162.46
+voter,v_koggestone-f8,3,708.99,1217.09
+multiplier,r4,3,1581.97,2471.85
+multiplier,r4z,3,1552.78,2485.67
+multiplier,v_sklansky-map,3,762.95,4861.31
+multiplier,text,3,777.80,5070.81

@@ -51,6 +51,9 @@ class imap_command : public command {
     add_option("--evaluations, -n", opt.evaluations, "paper flow: states evaluated by MCTS [default 100]");
     add_option("--length, -L", opt.length, "paper flow: longest recipe [default 10]");
     add_option("--seed", opt.seed, "paper flow: random seed [default 1]");
+    add_option("--policy", opt.policy, "paper flow: mcts [default] or random (experiment)");
+    add_option("--reward", opt.reward, "paper flow: partial [default, as the paper] or completed (experiment)");
+    add_option("--refine", opt.refine, "paper flow: evaluations of single-cell hill climbing after the search [default 0] (experiment)");
   }
 
   rules validity_rules() const {
@@ -119,6 +122,10 @@ class imap_command : public command {
 
     if (opt.flow != "paper" && opt.flow != "released") {
       std::cerr << "[e] --flow must be paper or released\n";
+      return;
+    }
+    if ((opt.policy != "mcts" && opt.policy != "random") || (opt.reward != "partial" && opt.reward != "completed")) {
+      std::cerr << "[e] --policy must be mcts or random, --reward must be partial or completed\n";
       return;
     }
 

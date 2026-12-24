@@ -68,6 +68,10 @@ submodule 是別人的 repo，所以改動放在 `patches/`，由 `scripts/setup
 
 ### 還是跟論文不同的
 
+- 有些 cut 不進搜尋。mockturtle 會把函數用不到的輸入從 cut 裡刪掉，剩下的輸入圍不住一塊邏輯，「這個 cell 蓋住哪些節點」
+  就沒有定義。論文沒提到這種情況，我們只讓一般的 mapping 用它。log 裡的 `open_cuts` 是數量。
+  第一版沒處理，`sin`、`voter` 會一路走到電路輸入而跑不完；現在不搜尋約 1.3 秒和 3.8 秒。
+  EPFL 9 個小電路用新舊版各跑一次，輸出的 netlist 完全相同。
 - Definition 3 的線延遲含線電阻。作者加進 ABC 的 STA 只算線電容，取 driver 到最遠 fanout 的距離，我們沿用。
 - ASAP7 liberty 沒有線的模型。`scripts/add_wire_load.py` 加上 0.166 fF/µm（ORFS 的 ASAP7 設定）。
 - 論文輸入是先最佳化過的 AIG，`imap` 不做這一步，給什麼就 map 什麼。

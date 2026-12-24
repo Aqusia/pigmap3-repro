@@ -32,6 +32,7 @@
 
 #pragma once
 
+#include <set>
 #include <mockturtle/algorithms/mapper.hpp>
 #include "MCTS.hpp"
 #include "MapUCT.hpp"
@@ -1285,16 +1286,26 @@ public:
 
   bool is_fixed(uint32_t index) const { return !fixed.empty() && fixed[index].gate != nullptr; }
 
-  /* AIG nodes covered by a cut (root included). search_pins() only records nodes that touch a leaf. */
+  /* AIG nodes covered by a cut (root included). search_pins() only records nodes that touch a leaf.
+     Empty if the leaves do not separate the root from the inputs: cut enumeration drops leaves the function
+     does not depend on, and what such a cell covers is undefined (a walk would run down to the inputs). */
   std::vector<uint32_t> cut_cone(uint32_t root, cut_t const& cut) const {
-    std::vector<uint32_t> cone{root};
-    for (size_t i = 0; i < cone.size(); ++i) {
-      ntk.foreach_fanin(ntk.index_to_node(cone[i]), [&](auto const& f) {
-        uint32_t const c = ntk.node_to_index(ntk.get_node(f));
-        if (ntk.is_constant(ntk.get_node(f)) || std::find(cut.begin(), cut.end(), c) != cut.end()) return;
-        if (std::find(cone.begin(), cone.end(), c) == cone.end()) cone.push_back(c);
+    std::vector<uint32_t> cone{root}, stack{root};
+    bool closed = true;
+    while (closed && !stack.empty()) {
+      uint32_t const top = stack.back();
+      stack.pop_back();
+      ntk.foreach_fanin(ntk.index_to_node(top), [&](auto const& f) {
+        auto const child = ntk.get_node(f);
+        uint32_t const c = ntk.node_to_index(child);
+        if (ntk.is_constant(child) || std::find(cut.begin(), cut.end(), c) != cut.end()) return;
+        if (ntk.is_ci(child)) closed = false;
+        if (std::find(cone.begin(), cone.end(), c) != cone.end()) return;
+        cone.push_back(c);
+        stack.push_back(c);
       });
     }
+    if (!closed) cone.clear();
     return cone;
   }
 
@@ -1344,7 +1355,7 @@ public:
       if (!critical[index]) return;
       uint32_t cut_index = 0;
       for (auto& cut : cuts.cuts(index)) {
-        if (!(*cut)->data.ignore) {
+        if (!(*cut)->data.ignore && !open_cuts.count(cut)) {
           auto const& match = matches[index][(*cut)->data.match_index];
           for (uint8_t phase = 0; phase < 2; ++phase) {
             if (match.supergates[phase] == nullptr) continue;
@@ -1482,7 +1493,13 @@ public:
     compute_matches();
     ntk.foreach_gate([&](auto const& n) {
       for (auto& cut : cuts.cuts(ntk.node_to_index(n)))
-        if (!(*cut)->data.ignore) cut->pins = cut_cone(ntk.node_to_index(n), *cut);
+        if (!(*cut)->data.ignore) {
+          cut->pins = cut_cone(ntk.node_to_index(n), *cut);
+          if (cut->pins.empty()) {
+            open_cuts.insert(cut);
+            cut->pins = {static_cast<uint32_t>(ntk.node_to_index(n))};
+          }
+        }
     });
     fanouts.assign(ntk.size(), {});
     ntk.foreach_gate([&](auto const& n) {
@@ -1511,7 +1528,7 @@ public:
     paper_reset();
     std::cout << "PAPER nodes=" << ntk.num_gates()
               << " critical=" << std::count(critical.begin(), critical.end(), 1)
-              << " candidates=" << initial_candidates.size() << " initial_delay=" << d0 << "\n";
+              << " candidates=" << initial_candidates.size() << " open_cuts=" << open_cuts.size() << " initial_delay=" << d0 << "\n";
     return d0;
   }
 
@@ -1590,6 +1607,7 @@ public:
 
  private:
   std::vector<uint8_t> critical;                     // cp of Algorithm 1
+  std::set<cut_t const*> open_cuts;                  // cuts without a well-defined cone, not used by the search
   std::vector<uint8_t> covered;                      // AIG nodes inside a mapped supergate
   std::vector<paper_fixed> fixed;                    // M: supergates chosen by the search, by root node
   std::vector<std::vector<uint32_t>> fanouts;        // indices into np (POs follow the nodes)

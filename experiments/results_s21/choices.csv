@@ -1,0 +1,81 @@
+circuit,structures,mapper,sized_delay,sized_area
+ctrl,original + 4 steps + 8 steps,map,38.23,5.73
+int2float,original + 4 steps + 8 steps,map,58.1,11.2
+router,original + 4 steps + 8 steps,map,143.88,16.21
+cavlc,original + 4 steps + 8 steps,map,77.37,32.63
+dec,original + 4 steps + 8 steps,map,56.64,24.67
+priority,original + 4 steps + 8 steps,map,265.99,42.95
+i2c,original + 4 steps + 8 steps,map,114.88,54.0
+adder,original + 4 steps + 8 steps,map,216.9,86.77
+max,original + 4 steps + 8 steps,map,395.38,231.38
+bar,original + 4 steps + 8 steps,map,136.06,212.42
+ctrl,original + 4 steps + 8 steps,dch; map,38.85,5.66
+int2float,original + 4 steps + 8 steps,dch; map,58.64,9.42
+router,original + 4 steps + 8 steps,dch; map,159.3,12.13
+cavlc,original + 4 steps + 8 steps,dch; map,81.69,31.26
+dec,original + 4 steps + 8 steps,dch; map,56.64,24.67
+priority,original + 4 steps + 8 steps,dch; map,1477.29,50.84
+i2c,original + 4 steps + 8 steps,dch; map,81.86,52.34
+adder,original + 4 steps + 8 steps,dch; map,1574.32,69.84
+max,original + 4 steps + 8 steps,dch; map,876.99,154.07
+bar,original + 4 steps + 8 steps,dch; map,131.44,167.25
+ctrl,8 steps + its XAG,map,36.6,5.92
+int2float,8 steps + its XAG,map,58.87,12.52
+router,8 steps + its XAG,map,145.17,15.62
+cavlc,8 steps + its XAG,map,76.82,34.22
+dec,8 steps + its XAG,map,56.64,24.67
+priority,8 steps + its XAG,map,247.93,40.12
+i2c,8 steps + its XAG,map,132.32,53.73
+adder,8 steps + its XAG,map,188.38,112.76
+max,8 steps + its XAG,map,401.17,290.04
+bar,8 steps + its XAG,map,131.95,164.07
+ctrl,8 steps + its XAG,dch; map,32.15,6.52
+int2float,8 steps + its XAG,dch; map,58.4,11.39
+router,8 steps + its XAG,dch; map,112.05,12.01
+cavlc,8 steps + its XAG,dch; map,82.33,31.64
+dec,8 steps + its XAG,dch; map,56.64,24.67
+priority,8 steps + its XAG,dch; map,232.28,30.94
+i2c,8 steps + its XAG,dch; map,132.35,50.4
+adder,8 steps + its XAG,dch; map,237.07,84.97
+max,8 steps + its XAG,dch; map,378.74,224.55
+bar,8 steps + its XAG,dch; map,133.62,192.94
+ctrl,8 steps + 2 others,map,30.08,6.78
+int2float,8 steps + 2 others,map,60.2,10.96
+router,8 steps + 2 others,map,143.68,15.41
+cavlc,8 steps + 2 others,map,76.74,34.1
+dec,8 steps + 2 others,map,56.64,24.67
+priority,8 steps + 2 others,map,239.4,41.35
+i2c,8 steps + 2 others,map,81.04,56.69
+adder,8 steps + 2 others,map,193.46,114.13
+max,8 steps + 2 others,map,427.33,283.8
+bar,8 steps + 2 others,map,127.3,165.88
+ctrl,8 steps + 2 others,dch; map,35.37,6.21
+int2float,8 steps + 2 others,dch; map,58.19,11.11
+router,8 steps + 2 others,dch; map,101.71,15.37
+cavlc,8 steps + 2 others,dch; map,84.72,30.9
+dec,8 steps + 2 others,dch; map,56.64,24.67
+priority,8 steps + 2 others,dch; map,247.96,34.54
+i2c,8 steps + 2 others,dch; map,96.06,52.3
+adder,8 steps + 2 others,dch; map,242.69,130.83
+max,8 steps + 2 others,dch; map,418.06,329.64
+bar,8 steps + 2 others,dch; map,128.08,170.94
+ctrl,8 steps + 4 others,map,31.7,6.56
+int2float,8 steps + 4 others,map,60.68,10.64
+router,8 steps + 4 others,map,121.27,15.34
+cavlc,8 steps + 4 others,map,79.14,33.14
+dec,8 steps + 4 others,map,56.64,24.67
+priority,8 steps + 4 others,map,256.11,49.67
+i2c,8 steps + 4 others,map,101.35,54.98
+adder,8 steps + 4 others,map,209.62,146.11
+max,8 steps + 4 others,map,417.22,329.57
+bar,8 steps + 4 others,map,130.31,164.52
+ctrl,8 steps + 4 others,dch; map,33.76,5.66
+int2float,8 steps + 4 others,dch; map,61.61,11.11
+router,8 steps + 4 others,dch; map,115.31,16.75
+cavlc,8 steps + 4 others,dch; map,74.87,33.81
+dec,8 steps + 4 others,dch; map,56.64,24.67
+priority,8 steps + 4 others,dch; map,521.52,55.4
+i2c,8 steps + 4 others,dch; map,129.07,49.6
+adder,8 steps + 4 others,dch; map,214.03,117.7
+max,8 steps + 4 others,dch; map,489.54,358.19
+bar,8 steps + 4 others,dch; map,133.67,194.48

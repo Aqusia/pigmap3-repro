@@ -7,3 +7,6 @@ postroute*/*
 !postroute*/
 *.log
 cmp/
+cmp21/
+cmp22/
+route22/

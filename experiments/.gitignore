@@ -8,5 +8,8 @@ postroute*/*
 *.log
 cmp/
 cmp21/
-cmp22/
+cmp22*/
 route22/
+cmp24/
+cmp25/
+route26/

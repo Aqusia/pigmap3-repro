@@ -14,6 +14,8 @@ ABC, TOOL, GEN, LIB = f"{R}/build/lib/abc/abc", f"{R}/build/bin/restructure", f"
 SEEN = ["bar", "sin", "arbiter", "voter", "square", "multiplier", "log2", "mem_ctrl"]        # the 8 steps were chosen on these
 HELD = ["adder", "max", "cavlc", "ctrl", "dec", "i2c", "int2float", "priority", "router", "sqrt", "div"]
 SIZE = "topo; buffer -p; topo; upsize; dnsize"
+SIZE3 = "topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize -W 5 -R 2 -J 200; dnsize -I 5; upsize -W 1 -R 10 -J 200; dnsize -I 5"     # set 50 of s25_sizing.py
+if os.environ.get("SIZING") == "3": SIZE = SIZE3
 R1 = "if -g -K 6; strash; if -x -K 6; strash; refactor; refactor -z; balance; rewrite; rewrite -z; balance"
 AB = {"f8": f"{R1}; {R1}; strash", "r1": f"{R1}; strash"}                                       # ABC structure steps
 MAP = {"map": "strash; map", "dch": "strash; dch; map", "emo": "; ".join(["st; if -g -K 6 -C 8; st; dch; map"] * 4),

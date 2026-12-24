@@ -5,16 +5,19 @@
 Start: the four known recipes (counted in the budget). Step: take the best state (70%) or one of the best five, apply a random move not
 tried on it yet, map + size, keep it in the pool. Cost = delay of the sized netlist (ABC STA, no wires).
   run <budget> <seeds, e.g. 1,2,3> [circuit...]   -> cmp22/<circuit>/<set>_<seed>/{log.json,best.v,best.aig}
+  OUT = other output folder, SIZING=3 = better sizing script, TEXTBOOK=1 = textbook architectures as extra starts, MOVES = only these sets
   table                                           -> results_s22/search.{csv,md}
 """
 import csv, hashlib, json, math, os, random, re, shutil, statistics as st, sys, time
 from concurrent.futures import ThreadPoolExecutor
 import s21_represent as g
-C, O = f"{g.E}/cmp22", f"{g.E}/results_s22"
+C, O = f"{g.E}/{os.environ.get('OUT', 'cmp22')}", f"{g.E}/results_s22"
 AIG = {"ifg": "if -g -K 6; strash", "ifg8": "if -g -K 6 -C 8; strash", "ifx": "if -x -K 6; strash", "bal": "balance", "rw": "rewrite", "rwz": "rewrite -z", "rf": "refactor", "rfz": "refactor -z",
        "rs": "resub -K 8 -N 2", "dc2": "dc2", "dm": "dch; map; strash", "dma": "dch; map -a; strash", "dchif": "dch; if -g -K 6; strash", "syn2": "&get -n; &syn2; &put", "syn4": "&get -n; &syn4; &put", "speed": "if -K 6; speedup; if -K 6; strash"}
 HET = g.MT + ["mix"]
 SETS = {"aig": list(AIG), "mixed": list(AIG) + HET}
+TEXTBOOK = {"adder": "sklansky koggestone brentkung hancarlson", "max": "onehot2 onehot3 onehot4 tournament4", "priority": "tree sklansky koggestone brentkung",
+            **{b: "sklansky koggestone brentkung hancarlson" for b in ("square", "multiplier", "voter")}} if os.environ.get("TEXTBOOK") else {}      # extra starts from s24_arith.py gen
 START = {"orig": ("", "dch"), "emo": ("", "emo"), "orfs": ("", "orfs"), "f8": ("f8", "dch")}
 
 
@@ -70,6 +73,7 @@ def run(t):
         if best is None or c < best: best = c; shutil.copy(f"{d}/sized.v", f"{d}/best.v"); shutil.copy(f"{d}/raw.v", f"{d}/best_raw.v"); shutil.copy(a, f"{d}/best.aig")
     for n, (s, m) in START.items():
         a = f"{d}/s_{n}.aig"; shutil.copy(g.structure(b, [s] if s else []), a); add(a, n, m, True)
+    for n in TEXTBOOK.get(b, "").split(): a = f"{d}/s_{n}.aig"; shutil.copy(f"{g.E}/cmp24/{b}/{n}.aig", a); add(a, n, start=True)
     k = 0; tries = 0
     while len(hist) < budget and tries < budget * 6:
         tries += 1; top = sorted(pool, key=lambda p: p[:2])[:5]; top = [p for p in top if len(p[4]) < len(SETS[S])]
@@ -122,6 +126,6 @@ if __name__ == "__main__":
     if sys.argv[1] == "table": table(); sys.exit()
     n, seeds, B = int(sys.argv[2]), sys.argv[3].split(","), sys.argv[4:] or g.HELD[:9] + ["bar"]
     with ThreadPoolExecutor(int(os.environ.get("JOBS", 6))) as ex:
-        for f in [ex.submit(run, (b, S, s, n)) for s in seeds for b in B for S in SETS]:
+        for f in [ex.submit(run, (b, S, s, n)) for s in seeds for b in B for S in os.environ.get('MOVES', 'aig mixed').split()]:
             try: b, S, s, j = f.result(); print(b, S, s, j["best"], "start", min(j["hist"][:4])[0], len(j["hist"]), j["cec"], j["seconds"], j["path"], flush=True)
             except Exception as e: print("FAILED", type(e).__name__, str(e)[-300:], flush=True)

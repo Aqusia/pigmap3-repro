@@ -30,3 +30,9 @@
 *.exe
 *.out
 *.app
+
+# Local builds and run outputs
+build*/
+runs*/
+abc.history
+*.pdf

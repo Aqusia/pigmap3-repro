@@ -23,6 +23,8 @@
  * OTHER DEALINGS IN THE SOFTWARE.
  */
 
+#include <sys/resource.h>
+#include <sys/time.h>
 #include "store.hpp"
 #include "commands/balance.hpp"
 #include "commands/exprsim.hpp"

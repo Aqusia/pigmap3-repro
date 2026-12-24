@@ -1,0 +1,23 @@
+diff --git a/include/CMakeLists.txt b/include/CMakeLists.txt
+index add7dda..6999976 100644
+--- a/include/CMakeLists.txt
++++ b/include/CMakeLists.txt
+@@ -9,7 +9,7 @@ target_link_libraries(alice INTERFACE json)
+ add_library(alice_python INTERFACE)
+ target_link_libraries(alice_python INTERFACE alice)
+ target_compile_definitions(alice_python INTERFACE ALICE_PYTHON)
+-target_link_libraries(alice_python INTERFACE pybind11::module)
++# target_link_libraries(alice_python INTERFACE pybind11::module)
+ 
+ # library for C interface
+ add_library(alice_cinterface INTERFACE)
+diff --git a/lib/CMakeLists.txt b/lib/CMakeLists.txt
+index 380baf5..4823835 100644
+--- a/lib/CMakeLists.txt
++++ b/lib/CMakeLists.txt
+@@ -1,4 +1,4 @@
+-add_subdirectory(pybind11 EXCLUDE_FROM_ALL)
++# disabled (no distutils): add_subdirectory(pybind11 EXCLUDE_FROM_ALL)
+ 
+ add_library(alice_cli11 INTERFACE) # v1.3
+ target_include_directories(alice_cli11 SYSTEM INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/cli11)

@@ -7,7 +7,57 @@ Path Tracking*，ASP-DAC 2026）公開的程式修到能跑，並且改成照論
   （見 [LICENSE](LICENSE)，原 README 在 [README.phyLS.md](README.phyLS.md)）。git 歷史從原作者的 commit 接下來。
 - 不是作者的官方版本。論文沒寫清楚的地方是我們推測的，都列在文件裡。
 - **改了什麼、為什麼、哪些是推測**：[docs/PIGMAP3_REPAIR.md](docs/PIGMAP3_REPAIR.md)
-- 我們做過的實驗在各個 PR。
+- **做了哪些實驗、結果如何**：[實驗結果](#實驗結果)
+
+## 實驗結果
+
+**先換電路結構，比在選 cell 時搜尋有用得多。PigMap3 的 MCTS 搜尋，繞線後跟不搜尋差不多。**
+
+延遲都是擺放、繞線完（post-route）的結果，用 OpenROAD-flow-scripts 和 ASAP7 跑，取各電路的幾何平均。
+**負的代表比較快（面積則是比較小）。** 沒註明的都是 3 個擺放種子的平均。
+
+### 同條件比較
+
+EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch; map`（[PR 7](https://github.com/Aqusia/pigmap3-repro/pull/7)）：
+
+| 做法 | 延遲 | 延遲，不含 `adder` | 面積 |
+|---|---:|---:|---:|
+| **ABC 固定 8 步改結構，不搜尋** | **−37.3%** | −25.9% | −2.5% |
+| 固定 8 步 → PigMap3，不搜尋 | −36.2% | −24.6% | +1.5% |
+| ABC 4 ×（`if -g; dch; map`），E-morphic 論文的比較基準 | −34.6% | −21.8% | +4.4% |
+| 固定 8 步 → PigMap3，MCTS | −34.4% | −21.9% | +3.9% |
+| CRISTAL（只有 7 個電路） | −34.0% | −21.9% | +5.1% |
+| PigMap3 公開版流程 | +9.8% | +12.3% | +22.7% |
+| PigMap3 照論文，MCTS | +14.8% | +16.3% | +6.9% |
+| PigMap3 照論文，不搜尋 | +14.9% | +14.9% | +6.1% |
+| LevelSyn `pfmap`（不是完整方法，見下） | +37.8% | +31.3% | +16.1% |
+
+- 改善集中在 `priority`、`adder`、`router`、`max`；`cavlc`、`dec` 幾乎沒差。
+- 論文的輸入是先最佳化過的電路。「照論文」那兩列吃的是原始 EPFL 電路，「固定 8 步 → PigMap3」則先改過結構。
+- CRISTAL 那 7 個電路上，固定 8 步是 −44.4%。
+- LevelSyn 沒有公開訓練好的模型，位置改用 Poracle 的座標。
+
+### 各個實驗
+
+每一列的電路、對照組和時脈都不同，**不能互相比大小**。PR 都還沒合併，程式、原始數據和詳細說明在各自的分支。
+
+| PR | 問題 | 結果 |
+|---|---|---|
+| [1](https://github.com/Aqusia/pigmap3-repro/pull/1) | 公開版的 MCTS 有比不搜尋好嗎？ | 剛選完 cell 時，小電路快 10.3%、大電路快 16.7%；繞線後只剩 −0.8% 和 +1.6%（1 個種子）。跟隨機搜尋也差不多 |
+| [2](https://github.com/Aqusia/pigmap3-repro/pull/2) | 哪種估計最接近繞線後的延遲？ | 便宜的估計裡，用 Poracle 座標再修 buffer 和 cell 大小最準（排名相關 0.47，原本 0.18）。拿它引導 MCTS，繞線後沒有變快 |
+| [3](https://github.com/Aqusia/pigmap3-repro/pull/3) | 換結構、調 cell 大小有用嗎？ | 8 個大電路：ABC `dch; map` 加調大小，比 PigMap 不搜尋快 10.1%；PigMap 只加調大小快 3.8%（時脈較鬆） |
+| [4](https://github.com/Aqusia/pigmap3-repro/pull/4) | 哪種改結構的指令最好？要搜尋嗎？ | 8 個大電路：固定 8 步比原始結構快 28.9%，貪婪搜尋快 28.1%，搜尋沒有更好。8 步就是在這 8 個電路上挑的，所以偏樂觀；上面那張表的 9 個電路沒有拿來挑 |
+| [7](https://github.com/Aqusia/pigmap3-repro/pull/7) | 照論文做的 PigMap3，跟公開程式比呢？ | 見上表。MCTS 對不搜尋是 −0.1% |
+| [8](https://github.com/Aqusia/pigmap3-repro/pull/8) | 換別的邏輯表示法（XAG、MIG 等）有用嗎？ | 單獨改用 SOP、ESOP、XAG、MIG 或 XMG，都比固定 8 步慢 11～65%（只有估計，沒有繞線）。用 ABC 指令搜尋結構，繞線後比四種已知做法挑最好的快 5.7%，但去掉 `priority` 只剩 1.8% |
+| [9](https://github.com/Aqusia/pigmap3-repro/pull/9) | 算術電路直接換成教科書架構呢？ | 6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
+
+另外兩個 PR：[5](https://github.com/Aqusia/pigmap3-repro/pull/5) 是相關論文整理和 BibTeX，[6](https://github.com/Aqusia/pigmap3-repro/pull/6) 修正 `sin`、`voter` 跑不完的問題。
+
+### 看數字時要注意
+
+- 電路都來自 EPFL，都是純組合邏輯，沒有測有暫存器的完整設計。
+- 同一份 netlist 只換擺放種子，延遲的標準差中位數就有 0.8～1.5%，所以 1～2% 的差距不要當真。
+- PR 9 有 10 份 netlist（教科書版的 `square`、`voter`、`multiplier`）沒能證明等價，只用隨機輸入比對過，沒有發現差異。
 
 ## 編譯
 

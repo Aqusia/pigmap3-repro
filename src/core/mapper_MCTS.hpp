@@ -32,6 +32,7 @@
 
 #pragma once
 
+#include <random>
 #include <set>
 #include <mockturtle/algorithms/mapper.hpp>
 #include "MCTS.hpp"
@@ -1485,6 +1486,27 @@ public:
     return d;
   }
 
+  /* cp of Algorithm 1: AIG nodes on the slowest paths of the netlist evaluated last */
+  void track_critical_nodes(double critical_ratio) {
+    critical.assign(ntk.size(), 0);
+    std::vector<uint32_t> aig_node;
+    auto const pos = get_written_netlist_position(eventual_res, &aig_node);
+    for (int i : phyLS::critical_path_objects(lib_file, ps.result_dir + "/temp.v", pos, critical_ratio))
+      if (aig_node[i] && !ntk.is_ci(ntk.index_to_node(aig_node[i]))) critical[aig_node[i]] = 1;
+  }
+
+  uint32_t cone_overlap(paper_candidate const& c, std::vector<uint32_t>& roots) const {
+    roots.clear();
+    auto const& cone = cuts.cuts(c.index)[c.cut_index].pins;
+    for (uint32_t i = 0; i < fixed.size(); ++i) {
+      if (fixed[i].gate == nullptr) continue;
+      auto const& other = cuts.cuts(i)[fixed[i].cut_index].pins;
+      if (std::any_of(cone.begin(), cone.end(), [&](auto p) { return std::find(other.begin(), other.end(), p) != other.end(); }))
+        roots.push_back(i);
+    }
+    return roots.size();
+  }
+
  public:
   /* Algorithm 1, lines 2-11. Returns D_0, the delay of the all-temporary mapping M_0. */
   double paper_initialize(double critical_ratio) {
@@ -1519,10 +1541,7 @@ public:
     if (!phyLS::has_wire_load(lib_file))
       std::cerr << "[w] " << lib_file << " has no wire_load group: wires are ignored. "
                 << "Use scripts/add_wire_load.py.\n";
-    std::vector<uint32_t> aig_node;
-    auto const pos = get_written_netlist_position(eventual_res, &aig_node);
-    for (int i : phyLS::critical_path_objects(lib_file, ps.result_dir + "/temp.v", pos, critical_ratio))
-      if (aig_node[i] && !ntk.is_ci(ntk.index_to_node(aig_node[i]))) critical[aig_node[i]] = 1;
+    track_critical_nodes(critical_ratio);
 
     collect_candidates();
     paper_reset();
@@ -1591,10 +1610,46 @@ public:
     return placed_delay(build_netlist());
   }
 
-  /* replay the best recipe and write the netlist */
-  double paper_finish(std::vector<int> const& recipe) {
+  /* Experiment, not in the paper: hill climbing on single supergates, starting from `recipe`. A move
+     fixes one candidate of a currently critical node (cells it overlaps are released) and is kept if the
+     completed netlist gets faster, or stays as fast without growing. Critical nodes follow the netlist. */
+  void paper_refine(std::vector<int> const& recipe, uint32_t evaluations, double critical_ratio, uint32_t seed) {
     paper_reset();
     for (int a : recipe) paper_commit(a);
+    double best = paper_complete(), best_area = mapped_area;
+    std::mt19937 rng(seed);
+    std::vector<uint32_t> roots;
+    bool moved = true;
+    for (uint32_t e = 1; e <= evaluations; ++e) {
+      if (moved) {
+        track_critical_nodes(critical_ratio);
+        collect_candidates();
+      }
+      if (initial_candidates.empty()) break;
+      auto const& c = initial_candidates[std::uniform_int_distribution<size_t>(0, initial_candidates.size() - 1)(rng)];
+      auto const saved = fixed;
+      cone_overlap(c, roots);
+      for (auto r : roots) fixed[r] = paper_fixed{};
+      fixed[c.index] = paper_fixed{c.gate, c.cut_index, c.phase, c.pin_phase};
+      double const d = paper_complete();
+      moved = d < best - 1e-6 || (d < best + 1e-6 && mapped_area <= best_area + 1e-6);
+      if (moved) {
+        if (d < best - 1e-6) std::cout << "REFINE " << e << " delay=" << d << " area=" << mapped_area << "\n";
+        best = d;
+        best_area = mapped_area;
+      } else {
+        fixed = saved;
+      }
+    }
+    refined = true;
+  }
+
+  /* replay the best recipe and write the netlist */
+  double paper_finish(std::vector<int> const& recipe) {
+    if (!refined) {
+      paper_reset();
+      for (int a : recipe) paper_commit(a);
+    }
     double const d = paper_complete();
     if (!ps.best_result_file.empty()) write_verilog_with_binding(eventual_res, ps.best_result_file);
     uint32_t cells = 0;
@@ -1615,6 +1670,7 @@ public:
   std::vector<paper_candidate> initial_candidates;   // S_d, S_a, S_w, S_t hold the same supergates in
   std::vector<paper_candidate> candidates;           // four orders; one list, sorted when an action picks
   double mapped_area{0};
+  bool refined{false};                               // paper_refine() has set `fixed`
 
  public:
 #pragma endregion
@@ -3713,8 +3769,11 @@ void map_mcts(
     uct.evaluations = opt.evaluations;
     uct.length = opt.length;
     uct.seed = opt.seed;
+    uct.random = opt.policy == "random";
+    uct.completed_reward = opt.reward == "completed";
     MCTS::MapUCT search(p, uct);
     auto const recipe = search.run(d0);
+    if (opt.refine > 0) p.paper_refine(recipe, opt.refine, opt.critical_ratio, opt.seed);
     p.paper_finish(recipe);
     st.time_total = st.time_mapping + st.cut_enumeration_st.time_total;
     if (pst) *pst = st;

@@ -35,6 +35,8 @@ struct MapUCT_params {
   uint32_t length{10};        // L, longest recipe
   double k{0.5};              // discount factor of eq. (3)
   uint32_t seed{1};
+  bool random{false};            // experiment: pick any open action instead of argmax (Q + R)
+  bool completed_reward{false};  // experiment: D_t = delay after completing the netlist, not Algorithm 2
 };
 
 /* Implement: paper_reset(), paper_commit(action) -> #supergates, paper_evaluate() -> delay D_t,
@@ -61,6 +63,7 @@ class MapUCT {
     tree[0].delay = initial_delay;
     best_delay = imple.paper_complete();
     std::cout << "EVAL 0 recipe= delay=" << initial_delay << " completed=" << best_delay << "\n";
+    if (ps.completed_reward) tree[0].delay = initial_delay = best_delay;
     tree[0].terminal = tree[0].exhausted = imple.paper_done();
     uint32_t evals = 0;
     while (evals < ps.evaluations && !tree[0].exhausted) {
@@ -81,16 +84,17 @@ class MapUCT {
         leaf.delay = imple.paper_evaluate();
         leaf.terminal = leaf.exhausted = imple.paper_done() || path.size() >= ps.length;
         double const completed = imple.paper_complete();
+        std::cout << "EVAL " << evals + 1 << " recipe=";
+        for (auto const& s : path) std::cout << "dawt"[s.second];
+        std::cout << " delay=" << leaf.delay << " completed=" << completed
+                  << (imple.paper_done() ? " (all critical nodes mapped)" : "")
+                  << "\n";
+        if (ps.completed_reward) leaf.delay = completed;
         ++evals;
         gain_sum += std::max(0.0, initial_delay - leaf.delay);
         ++gain_count;
         tree[t].child[a] = static_cast<int>(tree.size());
         tree.push_back(leaf);
-        std::cout << "EVAL " << evals << " recipe=";
-        for (auto const& s : path) std::cout << "dawt"[s.second];
-        std::cout << " delay=" << leaf.delay << " completed=" << completed
-                  << (imple.paper_done() ? " (all critical nodes mapped)" : "")
-                  << "\n";
         if (completed < best_delay) {
           best_delay = completed;
           best_recipe.clear();
@@ -120,7 +124,13 @@ class MapUCT {
     return open[std::uniform_int_distribution<size_t>(0, open.size() - 1)(rng)];
   }
 
-  int select(int t) const {
+  int select(int t) {
+    if (ps.random) {
+      std::vector<int> open;
+      for (int a = 0; a < num_actions; ++a)
+        if (!tree[tree[t].child[a]].exhausted) open.push_back(a);
+      return open[std::uniform_int_distribution<size_t>(0, open.size() - 1)(rng)];
+    }
     int best = -1;
     double best_value = 0;
     for (int a = 0; a < num_actions; ++a) {

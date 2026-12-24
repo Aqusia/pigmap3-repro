@@ -14,6 +14,9 @@ struct imap_options {
   uint32_t evaluations{100};    // states evaluated by the search
   uint32_t length{10};          // L, longest recipe
   uint32_t seed{1};
+  std::string policy{"mcts"};     // experiment: "mcts" (MapUCT) or "random" (same tree, random choice)
+  std::string reward{"partial"};  // experiment: "partial" (Algorithm 2, as the paper) or "completed"
+  uint32_t refine{0};            // experiment: evaluations of single-supergate hill climbing after the search
 };
 
 struct index_phase_pair {

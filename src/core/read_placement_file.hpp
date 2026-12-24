@@ -18,6 +18,8 @@
 #include "base/main/mainFrame.c"
 #include "map/scl/scl.c"
 #include "map/scl/sclSize.c"
+// Io_Read only links cell instances to the library when this ABC flag is set.
+namespace pabc { extern int glo_fMapped; }
 
 using namespace pabc;
 
@@ -243,7 +245,7 @@ void read_def_file_openroad(
               found_b++;
             }
             index = std::stoi(res);
-            cell_size = index;
+            cell_size = std::max(cell_size, index);  // DEF order is not numeric
             std::string position;
             std::string::size_type found_1 = line.find_first_of("(");
             std::string::size_type found_2 = line.find_first_of(")");
@@ -598,10 +600,13 @@ void npTrans(std::vector<mockturtle::node_position> np, Vec_Int_t **VecNP) {
   }
 }
 
-std::pair<double, double> stime(std::string lib_file,
-                                std::string netlist_file) {
-  Abc_Ntk_t *pNtk;
-  pabc::Abc_Frame_t *pAbc = pabc::Abc_FrameGetGlobalFrame();
+/* Load a liberty file into ABC and make it the current library. The file is read again only
+   when the path changes: the released code re-read it (tens of MB) for every evaluation. */
+inline SC_Lib *load_scl_lib(pabc::Abc_Frame_t *pAbc, std::string const &lib_file) {
+  static std::string loaded_file;
+  static void *loaded_lib = nullptr;
+  if (pAbc->pLibScl && pAbc->pLibScl == loaded_lib && lib_file == loaded_file)
+    return (SC_Lib *)pAbc->pLibScl;
   SC_DontUse dont_use = {0};
   SC_Lib *pLib =
       Scl_ReadLibraryFile(pAbc, (char *)(lib_file.c_str()), 1, 0, dont_use);
@@ -611,6 +616,16 @@ std::pair<double, double> stime(std::string lib_file,
     Abc_SclInstallGenlib(pAbc->pLibScl, 0, 0, 0);
     Mio_LibraryTransferCellIds();
   }
+  loaded_file = lib_file;
+  loaded_lib = pAbc->pLibScl;
+  return pLib;
+}
+
+std::pair<double, double> stime(std::string lib_file,
+                                std::string netlist_file) {
+  Abc_Ntk_t *pNtk;
+  pabc::Abc_Frame_t *pAbc = pabc::Abc_FrameGetGlobalFrame();
+  SC_Lib *pLib = load_scl_lib(pAbc, lib_file);
 
   if (Abc_FrameReadLibGen() == NULL) {
     Abc_Print(-1, "Cannot read mapped design when the library is not given.\n");
@@ -618,6 +633,7 @@ std::pair<double, double> stime(std::string lib_file,
   for (auto &x : netlist_file) {
     if (x == '>' || x == '\\') x = '/';
   }
+  pabc::glo_fMapped = 1;
   pNtk = Io_Read((char *)(netlist_file.c_str()), IO_FILE_VERILOG, 1, 0);
 
   // set defaults
@@ -635,15 +651,7 @@ std::pair<double, double> _stime(std::string lib_file, std::string netlist_file,
                                  std::string def_file) {
   Abc_Ntk_t *pNtk;
   pabc::Abc_Frame_t *pAbc = pabc::Abc_FrameGetGlobalFrame();
-  SC_DontUse dont_use = {0};
-  SC_Lib *pLib =
-      Scl_ReadLibraryFile(pAbc, (char *)(lib_file.c_str()), 1, 0, dont_use);
-  ABC_FREE(dont_use.dont_use_list);
-  Abc_SclLoad(pLib, (SC_Lib **)&pAbc->pLibScl);
-  if (pAbc->pLibScl) {
-    Abc_SclInstallGenlib(pAbc->pLibScl, 0, 0, 0);
-    Mio_LibraryTransferCellIds();
-  }
+  SC_Lib *pLib = load_scl_lib(pAbc, lib_file);
 
   if (Abc_FrameReadLibGen() == NULL) {
     Abc_Print(-1, "Cannot read mapped design when the library is not given.\n");
@@ -651,6 +659,7 @@ std::pair<double, double> _stime(std::string lib_file, std::string netlist_file,
   for (auto &x : netlist_file) {
     if (x == '>' || x == '\\') x = '/';
   }
+  pabc::glo_fMapped = 1;
   pNtk = Io_Read((char *)(netlist_file.c_str()), IO_FILE_VERILOG, 1, 0);
   int np_size = Abc_NtkNodeNum(pNtk) + Abc_NtkPiNum(pNtk) + Abc_NtkPoNum(pNtk);
 
@@ -707,15 +716,7 @@ void stime_of_res(std::string lib_file, std::string netlist_file,
 
   Abc_Ntk_t *pNtk;
   pabc::Abc_Frame_t *pAbc = pabc::Abc_FrameGetGlobalFrame();
-  SC_DontUse dont_use = {0};
-  SC_Lib *pLib =
-      Scl_ReadLibraryFile(pAbc, (char *)(lib_file.c_str()), 1, 0, dont_use);
-  ABC_FREE(dont_use.dont_use_list);
-  Abc_SclLoad(pLib, (SC_Lib **)&pAbc->pLibScl);
-  if (pAbc->pLibScl) {
-    Abc_SclInstallGenlib(pAbc->pLibScl, 0, 0, 0);
-    Mio_LibraryTransferCellIds();
-  }
+  SC_Lib *pLib = load_scl_lib(pAbc, lib_file);
 
   if (Abc_FrameReadLibGen() == NULL) {
     Abc_Print(-1, "Cannot read mapped design when the library is not given.\n");
@@ -724,6 +725,7 @@ void stime_of_res(std::string lib_file, std::string netlist_file,
     if (x == '>' || x == '\\') x = '/';
   }
   std::cout << "reading netlist : " << netlist_file << "\n";
+  pabc::glo_fMapped = 1;
   pNtk = Io_Read((char *)(netlist_file.c_str()), IO_FILE_VERILOG, 1, 0);
   std::cout << "STA intermediate netlist from \"" << netlist_file << "\"\n";
   int np_size = Abc_NtkNodeNum(pNtk) + Abc_NtkPiNum(pNtk) + Abc_NtkPoNum(pNtk);

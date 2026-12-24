@@ -1202,13 +1202,57 @@ public:
     return netlist_position;
   }
 
+  /* Positions in the order ABC numbers the objects of the netlist written by
+     write_verilog_with_binding: PIs, then one entry per written instance (topo_view order,
+     bound constants included, a cell driving k POs written k times), then POs in index order.
+     Replaces get_mappedNtk_position() for timing: that one uses node-index order, which does not
+     match. `aig_node`, if given, receives the AIG node behind every entry. */
+  std::vector<node_position> get_written_netlist_position(map_ntk_t const& res,
+                                                          std::vector<uint32_t>* aig_node = nullptr)
+  {
+    std::vector<node_position> pos;
+    std::unordered_map<uint32_t, std::vector<uint32_t>> po_of;
+    res.foreach_po([&](auto const& f, auto i) { po_of[res.node_to_index(res.get_node(f))].push_back(i); });
+    res.foreach_pi([&](auto const& n) { pos.push_back(np[res2ntk[n].node_index]); });
+    if (aig_node) res.foreach_pi([&](auto const& n) { aig_node->push_back(res2ntk[n].node_index); });
+    topo_view<map_ntk_t> topo{res};
+    topo.foreach_node([&](auto const& n) {
+      if (res.is_pi(n) || !res.has_binding(n)) return true;
+      node_position p(0, 0);  // bound constant: no timing arcs, position irrelevant
+      if (!res.is_constant(n)) {
+        index_phase_pair const& ipp = res2ntk[n];
+        if (res.get_binding_index(n) == lib_inv_id)
+          // released rule averages np[pins[0..1]], but pins hold mapped-netlist node ids, not AIG
+          // ids (wrong points, out of range on big circuits). Use the inverted AIG node's position.
+          p = np[ipp.node_index];
+        else {
+          auto const& cut = cuts.cuts(ipp.node_index)[node_match[ipp.node_index].best_cut[ipp.node_phase]];
+          p = compute_gate_position(cut);
+          // a cut with no leaves gives 0/0 = NaN; use the root AIG node's position instead
+          if (!std::isfinite(p.x_coordinate) || !std::isfinite(p.y_coordinate)) p = np[ipp.node_index];
+        }
+      }
+      auto it = po_of.find(res.node_to_index(n));
+      size_t copies = (it == po_of.end()) ? 1 : it->second.size();
+      for (size_t k = 0; k < copies; ++k) {
+        pos.push_back(p);
+        if (aig_node) aig_node->push_back(res.is_constant(n) ? 0u : res2ntk[n].node_index);
+      }
+      return true;
+    });
+    for (uint32_t i = 0; i < res.num_pos(); ++i) {
+      pos.push_back(np[ntk.size() + i]);
+      if (aig_node) aig_node->push_back(0u);
+    }
+    return pos;
+  }
+
   std::pair<double, double> compute_reward(map_ntk_t const& res) 
   {
     std::string filename = ps.result_dir + "/" + "temp.v";
     write_verilog_with_binding(res, filename);
-    auto netlist_position = get_mappedNtk_position(res);
     // double reward_delay, reward_area;
-    // phyLS::stime_of_res(lib_file, filename, netlist_position, reward_delay, reward_area);
+    // phyLS::stime_of_res(lib_file, filename, get_written_netlist_position(res), reward_delay, reward_area);
     auto [reward_delay, reward_area] = phyLS::stime(lib_file, filename);
     std::stringstream state;
     state << fmt::format("Delay reward = {:>12.2f}  Area reward = {:>12.2f}\n", reward_delay, reward_area);

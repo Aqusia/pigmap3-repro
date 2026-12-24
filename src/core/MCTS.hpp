@@ -7,9 +7,20 @@
 #include <assert.h>
 #include <vector>
 #include <random>
+#include <climits>
 #include <cmath>
 
 namespace MCTS{
+
+/* The released code stores the reward in an int, and get_R() divides by `baseline`, which
+   is never set (a local variable shadows the member). NaN/inf -> int is undefined; on the
+   authors' x86 machines it gives INT_MIN. Spelled out here so every platform agrees.
+   Kept for `--flow released` only; the paper's reward is in MapUCT.hpp. */
+inline double x86_int_cast(double x)
+{
+  if (!std::isfinite(x) || x >= 2147483648.0 || x < -2147483648.0) return (double)INT_MIN;
+  return (double)(int)x;
+}
 
 class SimpleAction
 {
@@ -50,7 +61,7 @@ struct State
   // exploration set to encourage exploration
   double P {1};
   // reward
-  int R {0};
+  double R {0};
   // blocked if the node is being visited in parallel
   int B {0};
   // reward obtained from the implement
@@ -197,7 +208,7 @@ private:
     // std::cout<<"iteration : "<<iteration<<"\n";
     int i = 0;
     State* res = &node;
-    State* r;
+    State* r = &node;  // was read before being set
     while (!r->terminal() && i < search_length_limit)
     {
       r = res;
@@ -283,7 +294,7 @@ private:
 
     /* set explored child with parameters */
     picked_child.reward = reward;
-    picked_child.R = get_R(picked_child);  
+    picked_child.R = x86_int_cast(get_R(picked_child));  
     picked_child.visited++;
 
     return &picked_child;

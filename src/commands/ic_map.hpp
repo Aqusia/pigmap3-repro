@@ -64,7 +64,7 @@ class imap_command : public command {
   std::string best_mulResult_file = "";
   std::string baseline_def_file = "";
   std::string baseline_v = "";
-  std::string result_dir = "";
+  std::string result_dir = ".";
 
   template <typename TT>
   std::string to_hex(const TT& tt) {
@@ -125,7 +125,7 @@ class imap_command : public command {
       ps.baseline_def = baseline_def_file;
       ps.baseline_v = baseline_v;
     }
-    if (is_set("result_dir")) ps.result_dir = result_dir;
+    ps.result_dir = result_dir;  // always used: the mapper writes temp.v there for STA
     mockturtle::map_stats st;
     ps.cut_enumeration_ps.cut_limit = cut_limit;
     if (is_set("verbose")) ps.verbose = true;

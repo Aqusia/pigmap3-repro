@@ -40,9 +40,11 @@ BibTeX 在 [references.bib](references.bib)。數字都是各論文對自己的�
 |---|---|
 | [CRISTAL](https://github.com/chestercc1997/Cristal) | 能跑，但要改：4 個檔案的 import、多開一個編譯選項、裝 gawk。沒有授權條款 |
 | [LevelSyn](https://github.com/zhoujy22/PhysicalAwareSynthesis) | ABC 部分（`pfmap`、`pwmap`）能編能跑。GNN 沒附訓練好的模型。沒有授權條款 |
+| [E-morphic](https://github.com/Gy-Hu/E-Syn2) | 有公開，重現論文要用 `SA-golden-model-delaytuning` 分支。這個 repo 沒有測。沒有標明授權條款 |
+| [CPA-Remap](https://github.com/hemingxiao-3/CPA-remap) | 有公開，MIT，附一個小範例（`gcd`）。需要 ABC 和 OpenSTA。這個 repo 沒有測 |
 | PCR `github.com/jzj3021/PCR` | 論文寫的連結打開是 404 |
 
-兩個能跑的都沒有授權條款，所以我們沒有把它們的程式碼放進來，只放執行步驟和結果（見[報告 5](../experiments/docs/5_paper_flow_and_public_code.md) 第 4 節）。
+CRISTAL 和 LevelSyn 都沒有授權條款，所以我們沒有把它們的程式碼放進來，只放執行步驟和結果（見[報告 5](../experiments/docs/5_paper_flow_and_public_code.md) 第 4 節）。
 
 ## 看論文時要注意
 

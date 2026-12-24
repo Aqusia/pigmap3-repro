@@ -69,6 +69,9 @@ Sklansky 在三個電路都比 Kogge-Stone 快一點，但只有 0.5～1.9%，�
 
 見 [6_other_representations.md](6_other_representations.md) 第 4 節：14 個電路平均快約 4%，中位數 1～3%。
 
+報告 6 的表是 −4.5%，這裡的 [route 表](../results_s26/routed.md)是 −4.2%，兩個都對：netlist 完全相同，但這裡把其中 9 個小電路的時脈改了並重新 route
+（例如 `max` 從 343 ps 調緊到 190 ps），另外 5 個電路的時脈不變。差 0.3% 在雜訊內。
+
 ## 3. 調大小的參數
 
 前面全部用 `buffer -p; upsize; dnsize` 的預設值。[s25_sizing.py](../scripts/s25_sizing.py) 在 10 個小電路、20 份 netlist 上試 60 組隨機參數。14 組會失敗（都用到 `buffer -b`），剩 46 組。不含線的估計：

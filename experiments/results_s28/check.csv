@@ -1,0 +1,59 @@
+circuit,netlist,result
+adder,rtl_seed0,proved
+adder,rtl_seed2,proved
+adder,rtl_seed3,proved
+adder,swap_seed0,proved
+adder,swap_seed2,proved
+adder,swap_seed3,proved
+adder,y_brentkung,proved
+adder,y_hancarlson,proved
+adder,y_koggestone,proved
+adder,y_sklansky,proved
+adder,ys,proved
+max,rtl_1h_seed0,proved
+max,rtl_1h_seed2,proved
+max,rtl_1h_seed3,proved
+max,rtl_seed0,proved
+max,rtl_seed2,proved
+max,rtl_seed3,proved
+max,swap_1h_seed0,proved
+max,swap_1h_seed2,proved
+max,swap_1h_seed3,proved
+max,swap_seed0,proved
+max,swap_seed2,proved
+max,ys,proved
+max,ys_1h,proved
+multiplier,booth_seed0,no difference in 262144 vectors
+multiplier,booth_seed2,no difference in 262144 vectors
+multiplier,booth_seed3,no difference in 262144 vectors
+multiplier,rtl_seed0,no difference in 262144 vectors
+multiplier,rtl_seed2,no difference in 262144 vectors
+multiplier,rtl_seed3,no difference in 262144 vectors
+multiplier,swap_seed0,no difference in 262144 vectors
+multiplier,swap_seed2,no difference in 262144 vectors
+multiplier,swap_seed3,no difference in 262144 vectors
+multiplier,ys,no difference in 262144 vectors
+priority,rtl_seed0,proved
+priority,rtl_seed2,proved
+priority,rtl_seed3,proved
+priority,swap_seed0,proved
+priority,swap_seed2,proved
+priority,swap_seed3,proved
+priority,ys,proved
+square,booth_seed0,no difference in 262144 vectors
+square,booth_seed2,no difference in 262144 vectors
+square,booth_seed3,no difference in 262144 vectors
+square,rtl_seed0,no difference in 262144 vectors
+square,rtl_seed2,no difference in 262144 vectors
+square,rtl_seed3,no difference in 262144 vectors
+square,swap_seed0,no difference in 262144 vectors
+square,swap_seed2,no difference in 262144 vectors
+square,swap_seed3,no difference in 262144 vectors
+square,ys,no difference in 262144 vectors
+voter,rtl_seed0,no difference in 262144 vectors
+voter,rtl_seed2,no difference in 262144 vectors
+voter,rtl_seed3,no difference in 262144 vectors
+voter,swap_seed0,no difference in 262144 vectors
+voter,swap_seed2,no difference in 262144 vectors
+voter,swap_seed3,no difference in 262144 vectors
+voter,ys,no difference in 262144 vectors

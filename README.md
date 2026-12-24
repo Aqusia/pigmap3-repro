@@ -7,6 +7,7 @@ Path Tracking*，ASP-DAC 2026）公開的程式修到能跑，並且改成照論
   （見 [LICENSE](LICENSE)，原 README 在 [README.phyLS.md](README.phyLS.md)）。git 歷史從原作者的 commit 接下來。
 - 不是作者的官方版本。論文沒寫清楚的地方是我們推測的，都列在文件裡。
 - **改了什麼、為什麼、哪些是推測**：[docs/PIGMAP3_REPAIR.md](docs/PIGMAP3_REPAIR.md)
+- 相關論文整理：[docs/RELATED_WORK.md](docs/RELATED_WORK.md)
 - 我們做過的實驗在各個 PR。
 
 結果總表在下面的[實驗結果](#實驗結果)。

@@ -13,9 +13,10 @@ Path Tracking*，ASP-DAC 2026），並測試還有什麼方法能讓電路更快
 1. **PigMap3 的 MCTS 搜尋，繞線後跟不搜尋一樣**（−0.1%）。剛選完 cell 時看起來快 8.3%，調完 cell 大小就幾乎不見了。
 2. **先換電路結構有用得多。** 固定 8 步 ABC 指令、不搜尋，比 ABC 的 `dch; map` 快 37.3%（去掉 `adder` 是 25.9%）。
 3. **算術電路直接用教科書架構更快。** 比四種 ABC 改寫做法裡挑最好的再快 25.5%，面積 +23%（6 個電路平均）。
-4. **但第 3 點有一部分是因為 EPFL 的原始電路慢。** 改跟 Yosys + OpenROAD-flow-scripts 從 RTL 合成最好的設定比，平均快 14.8%，面積多 51%；差最多的是 `multiplier`，從快 51% 變成快 6%。
+4. **但第 3 點有一部分是因為 EPFL 的原始電路慢。** 改跟 Yosys + OpenROAD-flow-scripts（ORFS）從 RTL 合成最好的設定比，平均只快 9.0%，面積還多 38%。
+5. **教科書架構要配上全加器 cell 才會又快又小。** `square`、`voter`、`multiplier` 平均比 ORFS 最好的設定快 18.0%、面積小 19.7%。我們的 mapping 和 PigMap3 都用不到這種兩個輸出的 cell。
 
-這四點的電路和對照組不同，百分比不能互相加減。
+這五點的電路和對照組不同，百分比不能互相加減。
 
 ## 從哪裡看起
 
@@ -66,13 +67,13 @@ EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch
 | [5](experiments/docs/5_paper_flow_and_public_code.md) | 照論文做的 PigMap3，跟公開程式比呢？ | 見上表。MCTS 對不搜尋是 −0.1% |
 | [6](experiments/docs/6_other_representations.md) | 換別的邏輯表示法（XAG、MIG 等）有用嗎？ | 單獨改用 SOP、ESOP、XAG、MIG 或 XMG，都比固定 8 步慢 11～65%（只有估計，沒有繞線）。用 ABC 指令搜尋結構，14 個電路繞線後比四種已知做法挑最好的快 4.5%，去掉 `priority` 只剩 1.7% |
 | [7](experiments/docs/7_textbook_and_sizing.md) | 算術電路直接換成教科書架構呢？ | 跟改寫 EPFL 原始電路的四種做法挑最好的比：6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
-| [8](experiments/docs/8_vs_yosys.md) | 跟 Yosys + OpenROAD-flow-scripts 直接從 RTL 合成比呢？ | 同樣 6 個電路，每個都讓對手挑最好的設定和 RTL 寫法：教科書架構平均快 14.8%，但面積 +51%；`multiplier` 只快 6%，面積 2.4 倍。只換架構、後段流程相同時，比 Yosys 的架構快 9.0%、面積 −9.9% |
+| [8](experiments/docs/8_vs_yosys.md) | 跟 Yosys + OpenROAD-flow-scripts（ORFS）直接從 RTL 合成比呢？ | 同樣 6 個電路，每個都讓 ORFS 挑最好的設定和 RTL 寫法：教科書架構平均快 9.0%，但面積 +38%。`square`、`voter`、`multiplier` 改用全加器 cell、兩邊都走 ORFS 後，分別快 23%、19%、11%，面積也都比較小 |
 
 ### 看數字時要注意
 
 - 電路的功能都來自 EPFL benchmark，都是純組合邏輯，沒有測有暫存器的完整設計。
 - 同一份 netlist 只換擺放種子，延遲的標準差中位數就有 0.8～1.5%，所以 1～2% 的差距不要當真。
-- 報告 7、8 有 37 份 netlist 沒能證明等價（10 份教科書版、27 份從 RTL 合成的，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
+- 報告 7、8 有 118 份 netlist 沒能證明等價（報告 7 有 10 份、報告 8 有 108 份，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
 
 ## 編譯
 

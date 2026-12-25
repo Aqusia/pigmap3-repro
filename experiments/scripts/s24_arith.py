@@ -27,6 +27,7 @@ class Aig:
     def XOR(s, a, b): return s.OR(s.AND(a, b ^ 1), s.AND(a ^ 1, b))
     def MUX(s, c, t, e): return s.OR(s.AND(c, t), s.AND(c ^ 1, e))
     def MAJ(s, a, b, c): return s.OR(s.AND(a, b), s.AND(c, s.OR(a, b)))
+    def FA(s, a, b, c): return s.XOR(s.XOR(a, b), c), s.MAJ(a, b, c)
     def tree(s, op, v, zero):
         q = [(s.lev[x >> 1], i, x) for i, x in enumerate(v)]; heapq.heapify(q); k = len(q)     # earliest operands first
         if not q: return zero
@@ -147,7 +148,7 @@ def columns(A, col, width, kind):
             v = sorted(q[i], key=lambda x: A.lev[x >> 1])
             while len(v) + len(new[i]) > t:
                 if len(v) + len(new[i]) == t + 1: x, y = v.pop(0), v.pop(0); s, c = A.XOR(x, y), A.AND(x, y)
-                else: x, y, z = v.pop(0), v.pop(0), v.pop(0); s, c = A.XOR(A.XOR(x, y), z), A.MAJ(x, y, z)
+                else: s, c = A.FA(v.pop(0), v.pop(0), v.pop(0))
                 new[i].append(s); new[i + 1].append(c)
             q[i] = v + new[i]
     r = [c + [0, 0] for c in q]; assert max(map(len, q)) <= 2

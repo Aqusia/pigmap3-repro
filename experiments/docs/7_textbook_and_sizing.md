@@ -7,7 +7,7 @@
 
 ## 結論
 
-- **以下比的是 EPFL 給的 netlist，不是合成工具。** 跟 Yosys 從 RTL 合成比，`multiplier` 只快約 6%，見 [8_vs_yosys.md](8_vs_yosys.md)。
+- **以下比的是 EPFL 給的 netlist，不是合成工具。** 跟 Yosys 從 RTL 合成比，這裡的 `multiplier` 只快約 2%，面積 2.4 倍；改用全加器 cell 才會又快又小，見 [8_vs_yosys.md](8_vs_yosys.md)。
 - **算術電路換架構，比任何改寫或搜尋都有效。** Route 後 `multiplier` 快 51%（面積 2.1 倍）、`max` 快 44%（面積 1.5 倍）。`priority`、`adder`、`square`、`voter` 也快 6～30%。
 - **不含線的估計會挑錯架構。** `adder` 照估計挑到 `koggestone`，route 後比原本慢 2%。改成 route 一次再挑，得到 `sklansky`，快 11%，面積差不多。
 - **調大小的參數一直沒調好。** 換一組固定參數，15 個電路 route 後平均快 2.7%（12 快、2 持平、1 慢），面積 +1.4%。估計說的是 7.4%。[3_structure_sizing.md](3_structure_sizing.md) 試過另一組參數（`abc_wide`），換一批 netlist 就沒有效果；這一組是分三輪調，在 15 個電路上方向一致。
@@ -102,7 +102,7 @@ topo; buffer -p -G 200; topo; upsize -W 5 -R 2 -J 200 -B 5; dnsize -I 5; upsize 
 
 - 教科書架構只適用於知道功能的算術電路。`ctrl`、`cavlc` 這種控制邏輯用不上。
 - 這其實是把 EPFL benchmark 裡慢的架構換掉。如果 RTL 寫 `a*b`，合成工具本來就會選架構，好處小很多，見 [8_vs_yosys.md](8_vs_yosys.md)。
-- 延遲換面積的程度不同：`multiplier` 面積是 2.1 倍，沒有測面積相同時差多少。
+- 延遲換面積的程度不同，`multiplier` 面積是 2.1 倍。這裡的 mapping 用不到全加器 cell，面積相同的比較見 [8_vs_yosys.md](8_vs_yosys.md)。
 - 所有電路都沒有達到設定的時脈，比的是最長路徑的延遲。
 - `multiplier` 沒有跑搜尋。
 

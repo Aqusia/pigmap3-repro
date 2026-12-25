@@ -1,0 +1,163 @@
+circuit,netlist,result
+multiplier,d_sk_area_seed0,no difference in 262144 vectors
+multiplier,d_sk_area_seed2,no difference in 262144 vectors
+multiplier,d_sk_area_seed3,no difference in 262144 vectors
+multiplier,d_sk_spd_seed0,no difference in 262144 vectors
+multiplier,d_sk_spd_seed2,no difference in 262144 vectors
+multiplier,d_sk_spd_seed3,no difference in 262144 vectors
+multiplier,m_bk_area_seed0,no difference in 262144 vectors
+multiplier,m_bk_area_seed2,no difference in 262144 vectors
+multiplier,m_bk_area_seed3,no difference in 262144 vectors
+multiplier,m_bk_spd_seed0,no difference in 262144 vectors
+multiplier,m_bk_spd_seed2,no difference in 262144 vectors
+multiplier,m_bk_spd_seed3,no difference in 262144 vectors
+multiplier,m_sk_area_seed0,no difference in 262144 vectors
+multiplier,m_sk_area_seed2,no difference in 262144 vectors
+multiplier,m_sk_area_seed3,no difference in 262144 vectors
+multiplier,m_sk_spd_seed0,no difference in 262144 vectors
+multiplier,m_sk_spd_seed2,no difference in 262144 vectors
+multiplier,m_sk_spd_seed3,no difference in 262144 vectors
+multiplier,n_sk_area_seed0,no difference in 262144 vectors
+multiplier,n_sk_area_seed2,no difference in 262144 vectors
+multiplier,n_sk_area_seed3,no difference in 262144 vectors
+multiplier,n_sk_spd_seed0,no difference in 262144 vectors
+multiplier,n_sk_spd_seed2,no difference in 262144 vectors
+multiplier,n_sk_spd_seed3,no difference in 262144 vectors
+multiplier,p_cap1_area_seed0,no difference in 262144 vectors
+multiplier,p_cap1_area_seed2,no difference in 262144 vectors
+multiplier,p_cap1_area_seed3,no difference in 262144 vectors
+multiplier,p_cap1_spd_seed0,no difference in 262144 vectors
+multiplier,p_cap1_spd_seed2,no difference in 262144 vectors
+multiplier,p_cap1_spd_seed3,no difference in 262144 vectors
+multiplier,p_cap2_area_seed0,no difference in 262144 vectors
+multiplier,p_cap2_area_seed2,no difference in 262144 vectors
+multiplier,p_cap2_area_seed3,no difference in 262144 vectors
+multiplier,p_cap2_spd_seed0,no difference in 262144 vectors
+multiplier,p_cap2_spd_seed2,no difference in 262144 vectors
+multiplier,p_cap2_spd_seed3,no difference in 262144 vectors
+multiplier,p_fit_area_seed0,no difference in 262144 vectors
+multiplier,p_fit_area_seed2,no difference in 262144 vectors
+multiplier,p_fit_area_seed3,no difference in 262144 vectors
+multiplier,p_fit_spd_seed0,no difference in 262144 vectors
+multiplier,p_fit_spd_seed2,no difference in 262144 vectors
+multiplier,p_fit_spd_seed3,no difference in 262144 vectors
+multiplier,t_bk_area_seed0,no difference in 262144 vectors
+multiplier,t_bk_area_seed2,no difference in 262144 vectors
+multiplier,t_bk_area_seed3,no difference in 262144 vectors
+multiplier,t_bk_spd_seed0,no difference in 262144 vectors
+multiplier,t_bk_spd_seed2,no difference in 262144 vectors
+multiplier,t_bk_spd_seed3,no difference in 262144 vectors
+multiplier,t_sk_area_seed0,no difference in 262144 vectors
+multiplier,t_sk_area_seed2,no difference in 262144 vectors
+multiplier,t_sk_area_seed3,no difference in 262144 vectors
+multiplier,t_sk_spd_seed0,no difference in 262144 vectors
+multiplier,t_sk_spd_seed2,no difference in 262144 vectors
+multiplier,t_sk_spd_seed3,no difference in 262144 vectors
+multiplier,x0_area_seed0,proved
+multiplier,x0_area_seed2,proved
+multiplier,x0_area_seed3,proved
+multiplier,x_area_seed0,proved
+multiplier,x_area_seed2,proved
+multiplier,x_area_seed3,proved
+square,d_sk_area_seed0,no difference in 262144 vectors
+square,d_sk_area_seed2,no difference in 262144 vectors
+square,d_sk_area_seed3,no difference in 262144 vectors
+square,d_sk_spd_seed0,no difference in 262144 vectors
+square,d_sk_spd_seed2,no difference in 262144 vectors
+square,d_sk_spd_seed3,no difference in 262144 vectors
+square,m_bk_area_seed0,no difference in 262144 vectors
+square,m_bk_area_seed2,no difference in 262144 vectors
+square,m_bk_area_seed3,no difference in 262144 vectors
+square,m_bk_spd_seed0,no difference in 262144 vectors
+square,m_bk_spd_seed2,no difference in 262144 vectors
+square,m_bk_spd_seed3,no difference in 262144 vectors
+square,m_sk_area_seed0,no difference in 262144 vectors
+square,m_sk_area_seed2,no difference in 262144 vectors
+square,m_sk_area_seed3,no difference in 262144 vectors
+square,m_sk_spd_seed0,no difference in 262144 vectors
+square,m_sk_spd_seed2,no difference in 262144 vectors
+square,m_sk_spd_seed3,no difference in 262144 vectors
+square,n_sk_area_seed0,no difference in 262144 vectors
+square,n_sk_area_seed2,no difference in 262144 vectors
+square,n_sk_area_seed3,no difference in 262144 vectors
+square,n_sk_spd_seed0,no difference in 262144 vectors
+square,n_sk_spd_seed2,no difference in 262144 vectors
+square,n_sk_spd_seed3,no difference in 262144 vectors
+square,p_cap1_area_seed0,no difference in 262144 vectors
+square,p_cap1_area_seed2,no difference in 262144 vectors
+square,p_cap1_area_seed3,no difference in 262144 vectors
+square,p_cap1_spd_seed0,no difference in 262144 vectors
+square,p_cap1_spd_seed2,no difference in 262144 vectors
+square,p_cap1_spd_seed3,no difference in 262144 vectors
+square,p_fit_area_seed0,no difference in 262144 vectors
+square,p_fit_area_seed2,no difference in 262144 vectors
+square,p_fit_area_seed3,no difference in 262144 vectors
+square,p_fit_spd_seed0,no difference in 262144 vectors
+square,p_fit_spd_seed2,no difference in 262144 vectors
+square,p_fit_spd_seed3,no difference in 262144 vectors
+square,t_bk_area_seed0,no difference in 262144 vectors
+square,t_bk_area_seed2,no difference in 262144 vectors
+square,t_bk_area_seed3,no difference in 262144 vectors
+square,t_bk_spd_seed0,no difference in 262144 vectors
+square,t_bk_spd_seed2,no difference in 262144 vectors
+square,t_bk_spd_seed3,no difference in 262144 vectors
+square,t_sk_area_seed0,no difference in 262144 vectors
+square,t_sk_area_seed2,no difference in 262144 vectors
+square,t_sk_area_seed3,no difference in 262144 vectors
+square,t_sk_spd_seed0,no difference in 262144 vectors
+square,t_sk_spd_seed2,no difference in 262144 vectors
+square,t_sk_spd_seed3,no difference in 262144 vectors
+square,x0_area_seed0,proved
+square,x0_area_seed2,proved
+square,x0_area_seed3,proved
+square,x_area_seed0,proved
+square,x_area_seed2,proved
+square,x_area_seed3,proved
+voter,d_sk_area_seed0,no difference in 262144 vectors
+voter,d_sk_area_seed2,no difference in 262144 vectors
+voter,d_sk_area_seed3,no difference in 262144 vectors
+voter,d_sk_spd_seed0,no difference in 262144 vectors
+voter,d_sk_spd_seed2,no difference in 262144 vectors
+voter,d_sk_spd_seed3,no difference in 262144 vectors
+voter,m_bk_area_seed0,no difference in 262144 vectors
+voter,m_bk_area_seed2,no difference in 262144 vectors
+voter,m_bk_area_seed3,no difference in 262144 vectors
+voter,m_bk_spd_seed0,no difference in 262144 vectors
+voter,m_bk_spd_seed2,no difference in 262144 vectors
+voter,m_bk_spd_seed3,no difference in 262144 vectors
+voter,m_sk_area_seed0,no difference in 262144 vectors
+voter,m_sk_area_seed2,no difference in 262144 vectors
+voter,m_sk_area_seed3,no difference in 262144 vectors
+voter,m_sk_spd_seed0,no difference in 262144 vectors
+voter,m_sk_spd_seed2,no difference in 262144 vectors
+voter,m_sk_spd_seed3,no difference in 262144 vectors
+voter,p_cap1_area_seed0,no difference in 262144 vectors
+voter,p_cap1_area_seed2,no difference in 262144 vectors
+voter,p_cap1_area_seed3,no difference in 262144 vectors
+voter,p_cap1_spd_seed0,no difference in 262144 vectors
+voter,p_cap1_spd_seed2,no difference in 262144 vectors
+voter,p_cap1_spd_seed3,no difference in 262144 vectors
+voter,p_fit_area_seed0,no difference in 262144 vectors
+voter,p_fit_area_seed2,no difference in 262144 vectors
+voter,p_fit_area_seed3,no difference in 262144 vectors
+voter,p_fit_spd_seed0,no difference in 262144 vectors
+voter,p_fit_spd_seed2,no difference in 262144 vectors
+voter,p_fit_spd_seed3,no difference in 262144 vectors
+voter,t_bk_area_seed0,no difference in 262144 vectors
+voter,t_bk_area_seed2,no difference in 262144 vectors
+voter,t_bk_area_seed3,no difference in 262144 vectors
+voter,t_bk_spd_seed0,no difference in 262144 vectors
+voter,t_bk_spd_seed2,no difference in 262144 vectors
+voter,t_bk_spd_seed3,no difference in 262144 vectors
+voter,t_sk_area_seed0,no difference in 262144 vectors
+voter,t_sk_area_seed2,no difference in 262144 vectors
+voter,t_sk_area_seed3,no difference in 262144 vectors
+voter,t_sk_spd_seed0,no difference in 262144 vectors
+voter,t_sk_spd_seed2,no difference in 262144 vectors
+voter,t_sk_spd_seed3,no difference in 262144 vectors
+voter,x0_area_seed0,proved
+voter,x0_area_seed2,proved
+voter,x0_area_seed3,proved
+voter,x_area_seed0,proved
+voter,x_area_seed2,proved
+voter,x_area_seed3,proved

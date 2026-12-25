@@ -193,7 +193,7 @@ def timed(slack):
 def build(b, kind, tree):
     """tree: 's28' (no polarity), 'd' (Dadda + polarity) or the slack of timed()"""
     old = a.Aig, a.columns, a.add, a.prefix; a.prefix = lambda A, G, P, k: fit(A, G, P, 0, int(k[3:]) if k[3:] else None) if k[:3] in ("fit", "cap") else old[3](A, G, P, k); a.Aig = Real if tree in ("m", "n") else lambda n: Net(n, tree != "s28")
-    def add(A, p, q, kind, cin=None): A.rows = p + q; A.tat = max(A.t(l) if tree in ('m', 'n') else min(A.at[l >> 1]) for l in p + q); return old[2](A, p, q, kind, cin)
+    def add(A, p, q, kind, cin=None): A.rows = p + q; A.cut = len(A.ands); A.tat = max(A.t(l) if tree in ('m', 'n') else min(A.at[l >> 1]) for l in p + q); return old[2](A, p, q, kind, cin)
     a.add = add
     if tree not in ("s28", "d"): a.columns = timed(6 if tree in ("m", "n") else tree)
     try: A = getattr(a, b)(kind); return save(A) if tree == "n" else A

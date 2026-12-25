@@ -68,13 +68,13 @@ EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch
 | [6](experiments/docs/6_other_representations.md) | 換別的邏輯表示法（XAG、MIG 等）有用嗎？ | 單獨改用 SOP、ESOP、XAG、MIG 或 XMG，都比固定 8 步慢 11～65%（只有估計，沒有繞線）。用 ABC 指令搜尋結構，14 個電路繞線後比四種已知做法挑最好的快 4.5%，去掉 `priority` 只剩 1.7% |
 | [7](experiments/docs/7_textbook_and_sizing.md) | 算術電路直接換成教科書架構呢？ | 跟改寫 EPFL 原始電路的四種做法挑最好的比：6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
 | [8](experiments/docs/8_vs_yosys.md) | 跟 Yosys + OpenROAD-flow-scripts（ORFS）直接從 RTL 合成比呢？ | 同樣 6 個電路，每個都讓 ORFS 挑最好的設定和 RTL 寫法：教科書架構平均快 9.0%，但面積 +38%。`square`、`voter`、`multiplier` 改用全加器 cell、兩邊都走 ORFS 後，分別快 23%、19%、11%，面積也都比較小 |
-| [9](experiments/docs/9_full_adder_trees.md) | 全加器的加法樹還能再快嗎？ | 照訊號到達時間來接，`voter` 比報告 8 再快 6.6%，`square` 和 `multiplier` 沒有變快。省掉反相器只會變小，不會變快 |
+| [9](experiments/docs/9_full_adder_trees.md) | 全加器的加法樹還能再快嗎？ | 照訊號到達時間來接，`voter` 比報告 8 再快 6.6%，`square` 和 `multiplier` 沒有變快。省掉反相器只會變小，不會變快；告訴合成工具哪些位元早到也沒用 |
 
 ### 看數字時要注意
 
 - 電路的功能都來自 EPFL benchmark，都是純組合邏輯，沒有測有暫存器的完整設計。
 - 同一份 netlist 只換擺放種子，延遲的標準差中位數就有 0.8～1.5%，所以 1～2% 的差距不要當真。
-- 報告 7～9 有 262 份 netlist 沒能證明等價（報告 7 有 10 份、報告 8 有 108 份、報告 9 有 144 份，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
+- 報告 7～9 有 316 份 netlist 沒能證明等價（報告 7 有 10 份、報告 8 有 108 份、報告 9 有 198 份，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
 
 ## 編譯
 

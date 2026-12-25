@@ -24,7 +24,7 @@ Path Tracking*，ASP-DAC 2026），並測試還有什麼方法能讓電路更快
 | 數字和比較 | 下面的[實驗結果](#實驗結果) |
 | 每個實驗怎麼做、程式和數據在哪 | [experiments/README.md](experiments/README.md) |
 | 公開的 PigMap3 程式壞在哪、我們怎麼修、哪些是推測 | [docs/PIGMAP3_REPAIR.md](docs/PIGMAP3_REPAIR.md) |
-| 相關論文 | [docs/RELATED_WORK.md](docs/RELATED_WORK.md)、[references.bib](docs/references.bib) |
+| 相關論文 | 每篇的問題、想法、結果：[docs/PAPERS.md](docs/PAPERS.md)；簡表：[docs/RELATED_WORK.md](docs/RELATED_WORK.md)、[references.bib](docs/references.bib) |
 | 自己跑跑看 | 下面的[編譯](#編譯)和[跑](#跑) |
 
 ## 實驗結果

@@ -81,7 +81,7 @@ submodule 是別人的 repo，所以改動放在 `patches/`，由 `scripts/setup
 ## 確認過的事
 
 EPFL 9 個小電路，種子 1，ASAP7 RVT FF。18 次輸出都通過 ABC `cec`。
-延遲是「Poracle 座標 + 線電容」的估計（ps），**還沒有 place & route**。
+延遲是「Poracle 座標 + 線電容」的估計（ps），**不是 route 後的結果**。Route 後的比較在[報告 5](../experiments/docs/5_paper_flow_and_public_code.md)：有搜尋和不搜尋一樣快。
 
 | 電路 | 不搜尋（`-n 0`） | `--flow paper` | 差 | 面積差 |
 |---|---:|---:|---:|---:|

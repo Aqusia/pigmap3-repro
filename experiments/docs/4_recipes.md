@@ -36,14 +36,16 @@
 
 **結論**：
 
-- 結構是最大的影響因素。固定 8 步（`if -g; if -x; refactor; rewrite` 兩輪）不用搜尋就跟貪婪搜尋一樣快。這 8 步是看同樣 8 個電路的 STA 從 10 條裡挑的，還沒在別的電路上驗證。
+- 結構是最大的影響因素。固定 8 步（`if -g; if -x; refactor; rewrite` 兩輪）不用搜尋就跟貪婪搜尋一樣快。這 8 步是看同樣 8 個電路的 STA 從 10 條裡挑的。沒看過的電路見下一節（估計）和[報告 5](5_paper_flow_and_public_code.md)（route 後）。
 - MCTS 平均比隨機好約 3%，但 route 後是 4 勝 3 負；簡單的貪婪法一樣好。
 - 在好的結構上，PigMap 選堆的搜尋（隨機或 MCTS）沒有幫助。PigMap 還是比 ABC 慢約 2～3%。
 - square 的延遲從 1644 降到約 690，但面積大約 70%。voter 用固定 8 步反而慢 1.7%。
 
 做法：`scripts/s8_gen.py`、`scripts/s9_search.py`、`scripts/s9_report.py`、`scripts/s9_fixed.py`、`scripts/s10_gen.py`，以及對應的 `*_drive.sh`。
 
-## 固定 8 步在沒看過的電路上還有效嗎？（2026-12-24，只有估計延遲，還沒 route）
+## 固定 8 步在沒看過的電路上還有效嗎？（2026-12-24，只有估計延遲）
+
+後來有 9 個小電路做了 route：比 ABC `dch; map` 快 37.3%，去掉 `adder` 是 25.9%，見[報告 5](5_paper_flow_and_public_code.md)。下面是當時的估計。
 
 固定 8 步是看 8 個電路挑出來的，所以拿另外 11 個 EPFL 電路驗證（hyp 太大，沒跑）。估計延遲 = ABC 調大小後的 STA，不含線。也補上比原始 AIG 公平的對照：`yosys` 是照 Yosys 預設 ABC 腳本寫的（不含 retiming），`resyn2` 是 ABC 標準優化。完整表見 [results_s11/summary.md](../results_s11/summary.md)。
 

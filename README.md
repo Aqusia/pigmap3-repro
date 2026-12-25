@@ -114,6 +114,23 @@ scripts/run_imap.sh examples/ctrl.aig examples/ctrl.def runs/ctrl
 scripts/place.sh my.aig runs/my
 ```
 
+### 原版和我們的版本
+
+| 想跑 | 怎麼跑 |
+|---|---|
+| 照論文的版本 | 上面的指令，不加選項 |
+| **原版的搜尋流程** | 同一個指令，最後加 `--flow released` |
+| 原版的程式碼 | 切到 [`original`](https://github.com/Aqusia/pigmap3-repro/tree/original) 分支，只有讓它跑得起來的修改 |
+
+```bash
+scripts/run_imap.sh examples/ctrl.aig examples/ctrl.def runs/ctrl_released --flow released
+```
+
+`original` 分支和 `--flow released` 用同一組亂數時，9 個小電路各跑 3 次，27 次輸出的 netlist 完全相同。
+差別只在 `original` 照原作者的寫法，每次用不同的亂數；`--flow released` 固定亂數，要換就設環境變數 `PIGMAP_SEED`。
+
+### 選項
+
 | `imap` 選項 | 意思 | 預設 |
 |---|---|---|
 | `--flow paper` / `released` | 照論文 / 公開版原本的流程 | `paper` |

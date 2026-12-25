@@ -9,6 +9,8 @@ commit `fc47bf1` 的 `imap` 指令。
 2. 不改就跑不起來，或結果沒有意義。
 3. 跑得起來，但跟論文寫的不一樣。照論文改，原本的流程保留成 `--flow released`。
 
+只做前兩類的程式在 [`original`](https://github.com/Aqusia/pigmap3-repro/tree/original) 分支，那就是「能跑的原版」。
+
 ## 1. 編譯
 
 | 檔案 | 問題 | 改法 |

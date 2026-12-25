@@ -1,0 +1,1010 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN top ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 9497 9497 ) ;
+ROW ROW_0 asap7sc7p5t 1026 1080 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_1 asap7sc7p5t 1026 1350 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_2 asap7sc7p5t 1026 1620 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_3 asap7sc7p5t 1026 1890 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_4 asap7sc7p5t 1026 2160 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_5 asap7sc7p5t 1026 2430 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_6 asap7sc7p5t 1026 2700 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_7 asap7sc7p5t 1026 2970 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_8 asap7sc7p5t 1026 3240 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_9 asap7sc7p5t 1026 3510 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_10 asap7sc7p5t 1026 3780 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_11 asap7sc7p5t 1026 4050 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_12 asap7sc7p5t 1026 4320 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_13 asap7sc7p5t 1026 4590 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_14 asap7sc7p5t 1026 4860 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_15 asap7sc7p5t 1026 5130 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_16 asap7sc7p5t 1026 5400 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_17 asap7sc7p5t 1026 5670 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_18 asap7sc7p5t 1026 5940 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_19 asap7sc7p5t 1026 6210 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_20 asap7sc7p5t 1026 6480 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_21 asap7sc7p5t 1026 6750 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_22 asap7sc7p5t 1026 7020 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_23 asap7sc7p5t 1026 7290 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_24 asap7sc7p5t 1026 7560 N DO 138 BY 1 STEP 54 0 ;
+ROW ROW_25 asap7sc7p5t 1026 7830 FS DO 138 BY 1 STEP 54 0 ;
+ROW ROW_26 asap7sc7p5t 1026 8100 N DO 138 BY 1 STEP 54 0 ;
+TRACKS X 116 DO 118 STEP 80 LAYER Pad ;
+TRACKS Y 116 DO 118 STEP 80 LAYER Pad ;
+TRACKS X 116 DO 118 STEP 80 LAYER M9 ;
+TRACKS Y 116 DO 118 STEP 80 LAYER M9 ;
+TRACKS X 116 DO 118 STEP 80 LAYER M8 ;
+TRACKS Y 116 DO 118 STEP 80 LAYER M8 ;
+TRACKS X 16 DO 148 STEP 64 LAYER M7 ;
+TRACKS Y 16 DO 148 STEP 64 LAYER M7 ;
+TRACKS X 60 DO 197 STEP 48 LAYER M6 ;
+TRACKS Y 16 DO 148 STEP 64 LAYER M6 ;
+TRACKS X 12 DO 198 STEP 48 LAYER M5 ;
+TRACKS Y 12 DO 198 STEP 48 LAYER M5 ;
+TRACKS X 45 DO 263 STEP 36 LAYER M4 ;
+TRACKS Y 12 DO 198 STEP 48 LAYER M4 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M3 ;
+TRACKS Y 9 DO 264 STEP 36 LAYER M3 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M2 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M2 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M2 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M2 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M2 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M2 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M2 ;
+TRACKS Y 45 DO 35 STEP 270 LAYER M2 ;
+TRACKS Y 81 DO 35 STEP 270 LAYER M2 ;
+TRACKS Y 117 DO 35 STEP 270 LAYER M2 ;
+TRACKS Y 153 DO 35 STEP 270 LAYER M2 ;
+TRACKS Y 189 DO 35 STEP 270 LAYER M2 ;
+TRACKS Y 225 DO 35 STEP 270 LAYER M2 ;
+TRACKS Y 270 DO 35 STEP 270 LAYER M2 ;
+TRACKS X 9 DO 264 STEP 36 LAYER M1 ;
+TRACKS Y 9 DO 264 STEP 36 LAYER M1 ;
+COMPONENTS 257 ;
+    - g0 AND2x2_ASAP7_75t_R + PLACED ( 6098 1686 ) N ;
+    - g1 AND2x2_ASAP7_75t_R + PLACED ( 6083 1623 ) N ;
+    - g2 AND2x2_ASAP7_75t_R + PLACED ( 7249 1522 ) N ;
+    - g3 AND2x2_ASAP7_75t_R + PLACED ( 7039 1708 ) N ;
+    - g4 AND2x2_ASAP7_75t_R + PLACED ( 7136 1662 ) N ;
+    - g5 AND2x2_ASAP7_75t_R + PLACED ( 7440 1760 ) N ;
+    - g6 AND2x2_ASAP7_75t_R + PLACED ( 7086 2195 ) N ;
+    - g7 AND2x2_ASAP7_75t_R + PLACED ( 7190 2205 ) N ;
+    - g8 AND2x2_ASAP7_75t_R + PLACED ( 7430 2303 ) N ;
+    - g9 AND2x2_ASAP7_75t_R + PLACED ( 6456 2343 ) N ;
+    - g10 AND2x2_ASAP7_75t_R + PLACED ( 6506 2325 ) N ;
+    - g11 AND2x2_ASAP7_75t_R + PLACED ( 6745 2461 ) N ;
+    - g12 AND2x2_ASAP7_75t_R + PLACED ( 6504 2677 ) N ;
+    - g13 AND2x2_ASAP7_75t_R + PLACED ( 6619 2663 ) N ;
+    - g14 AND2x2_ASAP7_75t_R + PLACED ( 7112 2875 ) N ;
+    - g15 AND2x2_ASAP7_75t_R + PLACED ( 7082 3148 ) N ;
+    - g16 AND2x2_ASAP7_75t_R + PLACED ( 7108 3148 ) N ;
+    - g17 AND2x2_ASAP7_75t_R + PLACED ( 7403 3228 ) N ;
+    - g18 AND2x2_ASAP7_75t_R + PLACED ( 6454 3175 ) N ;
+    - g19 AND2x2_ASAP7_75t_R + PLACED ( 6466 3353 ) N ;
+    - g20 AND2x2_ASAP7_75t_R + PLACED ( 6515 3341 ) N ;
+    - g21 AND2x2_ASAP7_75t_R + PLACED ( 6831 3539 ) N ;
+    - g22 AND2x2_ASAP7_75t_R + PLACED ( 6603 3853 ) N ;
+    - g23 AND2x2_ASAP7_75t_R + PLACED ( 6675 3835 ) N ;
+    - g24 AND2x2_ASAP7_75t_R + PLACED ( 7038 3970 ) N ;
+    - g25 AND2x2_ASAP7_75t_R + PLACED ( 6771 4160 ) N ;
+    - g26 AND2x2_ASAP7_75t_R + PLACED ( 6865 4130 ) N ;
+    - g27 AND2x2_ASAP7_75t_R + PLACED ( 7177 4246 ) N ;
+    - g28 AND2x2_ASAP7_75t_R + PLACED ( 6816 4602 ) N ;
+    - g29 AND2x2_ASAP7_75t_R + PLACED ( 6901 4578 ) N ;
+    - g30 AND2x2_ASAP7_75t_R + PLACED ( 7211 4731 ) N ;
+    - g31 AND2x2_ASAP7_75t_R + PLACED ( 6940 5021 ) N ;
+    - g32 AND2x2_ASAP7_75t_R + PLACED ( 6967 5020 ) N ;
+    - g33 AND2x2_ASAP7_75t_R + PLACED ( 7286 5037 ) N ;
+    - g34 AND2x2_ASAP7_75t_R + PLACED ( 6889 5150 ) N ;
+    - g35 AND2x2_ASAP7_75t_R + PLACED ( 7065 5606 ) N ;
+    - g36 AND2x2_ASAP7_75t_R + PLACED ( 7114 5575 ) N ;
+    - g37 AND2x2_ASAP7_75t_R + PLACED ( 7436 5665 ) N ;
+    - g38 AND2x2_ASAP7_75t_R + PLACED ( 7216 5985 ) N ;
+    - g39 AND2x2_ASAP7_75t_R + PLACED ( 7285 5992 ) N ;
+    - g40 AND2x2_ASAP7_75t_R + PLACED ( 7446 6026 ) N ;
+    - g41 AND2x2_ASAP7_75t_R + PLACED ( 5390 6007 ) N ;
+    - g42 AND2x2_ASAP7_75t_R + PLACED ( 5469 6034 ) N ;
+    - g43 AND2x2_ASAP7_75t_R + PLACED ( 5763 6039 ) N ;
+    - g44 AND2x2_ASAP7_75t_R + PLACED ( 5526 5992 ) N ;
+    - g45 AND2x2_ASAP7_75t_R + PLACED ( 5560 5994 ) N ;
+    - g46 AND2x2_ASAP7_75t_R + PLACED ( 5865 6007 ) N ;
+    - g47 AND2x2_ASAP7_75t_R + PLACED ( 5393 5757 ) N ;
+    - g48 AND2x2_ASAP7_75t_R + PLACED ( 5527 5236 ) N ;
+    - g49 AND2x2_ASAP7_75t_R + PLACED ( 5576 5232 ) N ;
+    - g50 AND2x2_ASAP7_75t_R + PLACED ( 5826 5225 ) N ;
+    - g51 AND2x2_ASAP7_75t_R + PLACED ( 5306 5131 ) N ;
+    - g52 AND2x2_ASAP7_75t_R + PLACED ( 5040 4872 ) N ;
+    - g53 AND2x2_ASAP7_75t_R + PLACED ( 5080 4903 ) N ;
+    - g54 AND2x2_ASAP7_75t_R + PLACED ( 5307 4840 ) N ;
+    - g55 AND2x2_ASAP7_75t_R + PLACED ( 5119 4269 ) N ;
+    - g56 AND2x2_ASAP7_75t_R + PLACED ( 5179 4310 ) N ;
+    - g57 AND2x2_ASAP7_75t_R + PLACED ( 5398 4289 ) N ;
+    - g58 AND2x2_ASAP7_75t_R + PLACED ( 5103 3872 ) N ;
+    - g59 AND2x2_ASAP7_75t_R + PLACED ( 5129 3872 ) N ;
+    - g60 AND2x2_ASAP7_75t_R + PLACED ( 5404 3919 ) N ;
+    - g61 AND2x2_ASAP7_75t_R + PLACED ( 5039 3537 ) N ;
+    - g62 AND2x2_ASAP7_75t_R + PLACED ( 5123 3242 ) N ;
+    - g63 AND2x2_ASAP7_75t_R + PLACED ( 5151 3242 ) N ;
+    - g64 AND2x2_ASAP7_75t_R + PLACED ( 5408 3282 ) N ;
+    - g65 AND2x2_ASAP7_75t_R + PLACED ( 5779 3363 ) N ;
+    - g66 AND2x2_ASAP7_75t_R + PLACED ( 5807 3990 ) N ;
+    - g67 AND2x2_ASAP7_75t_R + PLACED ( 6055 4341 ) N ;
+    - g68 AND2x2_ASAP7_75t_R + PLACED ( 5986 4814 ) N ;
+    - g69 AND2x2_ASAP7_75t_R + PLACED ( 6301 5206 ) N ;
+    - g70 AND2x2_ASAP7_75t_R + PLACED ( 6312 5889 ) N ;
+    - g71 AND2x2_ASAP7_75t_R + PLACED ( 6567 5954 ) N ;
+    - g72 AND2x2_ASAP7_75t_R + PLACED ( 7748 5891 ) N ;
+    - g73 AND2x2_ASAP7_75t_R + PLACED ( 7906 5617 ) N ;
+    - g74 AND2x2_ASAP7_75t_R + PLACED ( 7885 5078 ) N ;
+    - g75 AND2x2_ASAP7_75t_R + PLACED ( 7905 4796 ) N ;
+    - g76 AND2x2_ASAP7_75t_R + PLACED ( 7851 4320 ) N ;
+    - g77 AND2x2_ASAP7_75t_R + PLACED ( 7849 4044 ) N ;
+    - g78 AND2x2_ASAP7_75t_R + PLACED ( 7829 3697 ) N ;
+    - g79 AND2x2_ASAP7_75t_R + PLACED ( 7858 3344 ) N ;
+    - g80 AND2x2_ASAP7_75t_R + PLACED ( 7854 3011 ) N ;
+    - g81 AND2x2_ASAP7_75t_R + PLACED ( 7885 2575 ) N ;
+    - g82 AND2x2_ASAP7_75t_R + PLACED ( 7915 2320 ) N ;
+    - g83 AND2x2_ASAP7_75t_R + PLACED ( 7954 1747 ) N ;
+    - g84 AND2x2_ASAP7_75t_R + PLACED ( 7914 1406 ) N ;
+    - g85 AND2x2_ASAP7_75t_R + PLACED ( 7807 1267 ) N ;
+    - g86 AND2x2_ASAP7_75t_R + PLACED ( 6821 1267 ) N ;
+    - g87 AND2x2_ASAP7_75t_R + PLACED ( 6432 1300 ) N ;
+    - g88 AND2x2_ASAP7_75t_R + PLACED ( 6389 1315 ) N ;
+    - g89 AND2x2_ASAP7_75t_R + PLACED ( 5532 1309 ) N ;
+    - g90 AND2x2_ASAP7_75t_R + PLACED ( 5492 1307 ) N ;
+    - g91 AND2x2_ASAP7_75t_R + PLACED ( 4922 1315 ) N ;
+    - g92 AND2x2_ASAP7_75t_R + PLACED ( 4858 1398 ) N ;
+    - g93 AND2x2_ASAP7_75t_R + PLACED ( 5022 1706 ) N ;
+    - g94 AND2x2_ASAP7_75t_R + PLACED ( 5168 3120 ) N ;
+    - g95 AND2x2_ASAP7_75t_R + PLACED ( 5383 2376 ) N ;
+    - g96 AND2x2_ASAP7_75t_R + PLACED ( 4877 1267 ) N ;
+    - g97 AND2x2_ASAP7_75t_R + PLACED ( 5418 1288 ) N ;
+    - g98 AND2x2_ASAP7_75t_R + PLACED ( 5618 1298 ) N ;
+    - g99 AND2x2_ASAP7_75t_R + PLACED ( 6260 1307 ) N ;
+    - g100 AND2x2_ASAP7_75t_R + PLACED ( 6474 1298 ) N ;
+    - g101 AND2x2_ASAP7_75t_R + PLACED ( 6866 1267 ) N ;
+    - g102 AND2x2_ASAP7_75t_R + PLACED ( 7628 1267 ) N ;
+    - g103 AND2x2_ASAP7_75t_R + PLACED ( 7838 1407 ) N ;
+    - g104 AND2x2_ASAP7_75t_R + PLACED ( 7917 1748 ) N ;
+    - g105 AND2x2_ASAP7_75t_R + PLACED ( 7914 2321 ) N ;
+    - g106 AND2x2_ASAP7_75t_R + PLACED ( 7873 2575 ) N ;
+    - g107 AND2x2_ASAP7_75t_R + PLACED ( 7861 3012 ) N ;
+    - g108 AND2x2_ASAP7_75t_R + PLACED ( 7847 3344 ) N ;
+    - g109 AND2x2_ASAP7_75t_R + PLACED ( 7843 3697 ) N ;
+    - g110 AND2x2_ASAP7_75t_R + PLACED ( 7829 4045 ) N ;
+    - g111 AND2x2_ASAP7_75t_R + PLACED ( 7883 4320 ) N ;
+    - g112 AND2x2_ASAP7_75t_R + PLACED ( 7871 4797 ) N ;
+    - g113 AND2x2_ASAP7_75t_R + PLACED ( 7937 5077 ) N ;
+    - g114 AND2x2_ASAP7_75t_R + PLACED ( 7927 5618 ) N ;
+    - g115 AND2x2_ASAP7_75t_R + PLACED ( 7883 5886 ) N ;
+    - g116 AND2x2_ASAP7_75t_R + PLACED ( 6441 5953 ) N ;
+    - g117 AND2x2_ASAP7_75t_R + PLACED ( 6343 5887 ) N ;
+    - g118 AND2x2_ASAP7_75t_R + PLACED ( 6198 5209 ) N ;
+    - g119 AND2x2_ASAP7_75t_R + PLACED ( 6076 4811 ) N ;
+    - g120 AND2x2_ASAP7_75t_R + PLACED ( 5941 4341 ) N ;
+    - g121 AND2x2_ASAP7_75t_R + PLACED ( 5966 3994 ) N ;
+    - g122 AND2x2_ASAP7_75t_R + PLACED ( 5899 3266 ) N ;
+    - g123 AND2x2_ASAP7_75t_R + PLACED ( 5789 3009 ) N ;
+    - g124 AND2x2_ASAP7_75t_R + PLACED ( 5708 2304 ) N ;
+    - g125 AND2x2_ASAP7_75t_R + PLACED ( 1850 1267 ) N ;
+    - g126 AND2x2_ASAP7_75t_R + PLACED ( 1217 1267 ) N ;
+    - g127 AND2x2_ASAP7_75t_R + PLACED ( 1193 1830 ) N ;
+    - g128 AND2x2_ASAP7_75t_R + PLACED ( 1193 2645 ) N ;
+    - g129 AND2x2_ASAP7_75t_R + PLACED ( 1193 3273 ) N ;
+    - g130 AND2x2_ASAP7_75t_R + PLACED ( 1756 3105 ) N ;
+    - g131 AND2x2_ASAP7_75t_R + PLACED ( 2401 2827 ) N ;
+    - g132 AND2x2_ASAP7_75t_R + PLACED ( 2671 2445 ) N ;
+    - g133 AND2x2_ASAP7_75t_R + PLACED ( 3231 2372 ) N ;
+    - g134 AND2x2_ASAP7_75t_R + PLACED ( 3403 2542 ) N ;
+    - g135 AND2x2_ASAP7_75t_R + PLACED ( 2925 4151 ) N ;
+    - g136 AND2x2_ASAP7_75t_R + PLACED ( 2224 4355 ) N ;
+    - g137 AND2x2_ASAP7_75t_R + PLACED ( 2254 4709 ) N ;
+    - g138 AND2x2_ASAP7_75t_R + PLACED ( 2104 5187 ) N ;
+    - g139 AND2x2_ASAP7_75t_R + PLACED ( 2409 5756 ) N ;
+    - g140 AND2x2_ASAP7_75t_R + PLACED ( 3772 5719 ) N ;
+    - g141 AND2x2_ASAP7_75t_R + PLACED ( 3978 5287 ) N ;
+    - g142 AND2x2_ASAP7_75t_R + PLACED ( 3931 4705 ) N ;
+    - g143 AND2x2_ASAP7_75t_R + PLACED ( 4154 3476 ) N ;
+    - g144 AND2x2_ASAP7_75t_R + PLACED ( 4390 3184 ) N ;
+    - g145 AND2x2_ASAP7_75t_R + PLACED ( 5031 2385 ) N ;
+    - g146 AND2x2_ASAP7_75t_R + PLACED ( 4918 2385 ) N ;
+    - g147 AND2x2_ASAP7_75t_R + PLACED ( 5008 2403 ) N ;
+    - g148 AND2x2_ASAP7_75t_R + PLACED ( 1901 1267 ) N ;
+    - g149 AND2x2_ASAP7_75t_R + PLACED ( 1942 1320 ) N ;
+    - g150 AND2x2_ASAP7_75t_R + PLACED ( 1245 1267 ) N ;
+    - g151 AND2x2_ASAP7_75t_R + PLACED ( 1347 1482 ) N ;
+    - g152 AND2x2_ASAP7_75t_R + PLACED ( 1193 1826 ) N ;
+    - g153 AND2x2_ASAP7_75t_R + PLACED ( 1304 2085 ) N ;
+    - g154 AND2x2_ASAP7_75t_R + PLACED ( 1193 2626 ) N ;
+    - g155 AND2x2_ASAP7_75t_R + PLACED ( 1333 2753 ) N ;
+    - g156 AND2x2_ASAP7_75t_R + PLACED ( 1193 3346 ) N ;
+    - g157 AND2x2_ASAP7_75t_R + PLACED ( 1384 3539 ) N ;
+    - g158 AND2x2_ASAP7_75t_R + PLACED ( 1435 3829 ) N ;
+    - g159 AND2x2_ASAP7_75t_R + PLACED ( 1477 3831 ) N ;
+    - g160 AND2x2_ASAP7_75t_R + PLACED ( 1689 3859 ) N ;
+    - g161 AND2x2_ASAP7_75t_R + PLACED ( 2391 2890 ) N ;
+    - g162 AND2x2_ASAP7_75t_R + PLACED ( 2529 2970 ) N ;
+    - g163 AND2x2_ASAP7_75t_R + PLACED ( 2646 2482 ) N ;
+    - g164 AND2x2_ASAP7_75t_R + PLACED ( 2777 2544 ) N ;
+    - g165 AND2x2_ASAP7_75t_R + PLACED ( 3238 2372 ) N ;
+    - g166 AND2x2_ASAP7_75t_R + PLACED ( 3396 2496 ) N ;
+    - g167 AND2x2_ASAP7_75t_R + PLACED ( 3451 2544 ) N ;
+    - g168 AND2x2_ASAP7_75t_R + PLACED ( 3481 2849 ) N ;
+    - g169 AND2x2_ASAP7_75t_R + PLACED ( 3057 4097 ) N ;
+    - g170 AND2x2_ASAP7_75t_R + PLACED ( 3115 4095 ) N ;
+    - g171 AND2x2_ASAP7_75t_R + PLACED ( 3256 4161 ) N ;
+    - g172 AND2x2_ASAP7_75t_R + PLACED ( 2275 4341 ) N ;
+    - g173 AND2x2_ASAP7_75t_R + PLACED ( 2492 4532 ) N ;
+    - g174 AND2x2_ASAP7_75t_R + PLACED ( 2322 4698 ) N ;
+    - g175 AND2x2_ASAP7_75t_R + PLACED ( 2481 4926 ) N ;
+    - g176 AND2x2_ASAP7_75t_R + PLACED ( 2126 5170 ) N ;
+    - g177 AND2x2_ASAP7_75t_R + PLACED ( 2386 5348 ) N ;
+    - g178 AND2x2_ASAP7_75t_R + PLACED ( 2335 5732 ) N ;
+    - g179 AND2x2_ASAP7_75t_R + PLACED ( 2363 5736 ) N ;
+    - g180 AND2x2_ASAP7_75t_R + PLACED ( 2612 5779 ) N ;
+    - g181 AND2x2_ASAP7_75t_R + PLACED ( 3769 5909 ) N ;
+    - g182 AND2x2_ASAP7_75t_R + PLACED ( 3805 5909 ) N ;
+    - g183 AND2x2_ASAP7_75t_R + PLACED ( 4054 5918 ) N ;
+    - g184 AND2x2_ASAP7_75t_R + PLACED ( 4046 5337 ) N ;
+    - g185 AND2x2_ASAP7_75t_R + PLACED ( 4230 5351 ) N ;
+    - g186 AND2x2_ASAP7_75t_R + PLACED ( 3953 4738 ) N ;
+    - g187 AND2x2_ASAP7_75t_R + PLACED ( 4172 4712 ) N ;
+    - g188 AND2x2_ASAP7_75t_R + PLACED ( 4051 3894 ) N ;
+    - g189 AND2x2_ASAP7_75t_R + PLACED ( 4092 3893 ) N ;
+    - g190 AND2x2_ASAP7_75t_R + PLACED ( 4227 3977 ) N ;
+    - g191 AND2x2_ASAP7_75t_R + PLACED ( 4212 2777 ) N ;
+    - g192 AND2x2_ASAP7_75t_R + PLACED ( 4345 3186 ) N ;
+    - g193 AND2x2_ASAP7_75t_R + PLACED ( 4476 4146 ) N ;
+    - g194 AND2x2_ASAP7_75t_R + PLACED ( 4446 4757 ) N ;
+    - g195 AND2x2_ASAP7_75t_R + PLACED ( 4583 5508 ) N ;
+    - g196 AND2x2_ASAP7_75t_R + PLACED ( 4512 5731 ) N ;
+    - g197 AND2x2_ASAP7_75t_R + PLACED ( 3128 5719 ) N ;
+    - g198 AND2x2_ASAP7_75t_R + PLACED ( 3090 5446 ) N ;
+    - g199 AND2x2_ASAP7_75t_R + PLACED ( 3129 5069 ) N ;
+    - g200 AND2x2_ASAP7_75t_R + PLACED ( 3247 4792 ) N ;
+    - g201 AND2x2_ASAP7_75t_R + PLACED ( 3454 4282 ) N ;
+    - g202 AND2x2_ASAP7_75t_R + PLACED ( 3568 3416 ) N ;
+    - g203 AND2x2_ASAP7_75t_R + PLACED ( 3519 3340 ) N ;
+    - g204 AND2x2_ASAP7_75t_R + PLACED ( 2877 3370 ) N ;
+    - g205 AND2x2_ASAP7_75t_R + PLACED ( 2625 3505 ) N ;
+    - g206 AND2x2_ASAP7_75t_R + PLACED ( 2119 3671 ) N ;
+    - g207 AND2x2_ASAP7_75t_R + PLACED ( 1779 3580 ) N ;
+    - g208 AND2x2_ASAP7_75t_R + PLACED ( 1724 2769 ) N ;
+    - g209 AND2x2_ASAP7_75t_R + PLACED ( 1736 2305 ) N ;
+    - g210 AND2x2_ASAP7_75t_R + PLACED ( 1850 1951 ) N ;
+    - g211 AND2x2_ASAP7_75t_R + PLACED ( 2185 1776 ) N ;
+    - g212 AND2x2_ASAP7_75t_R + PLACED ( 2511 1643 ) N ;
+    - g213 AND2x2_ASAP7_75t_R + PLACED ( 2692 1558 ) N ;
+    - g214 AND2x2_ASAP7_75t_R + PLACED ( 3032 1550 ) N ;
+    - g215 AND2x2_ASAP7_75t_R + PLACED ( 3207 1551 ) N ;
+    - g216 AND2x2_ASAP7_75t_R + PLACED ( 3631 1551 ) N ;
+    - g217 AND2x2_ASAP7_75t_R + PLACED ( 3820 1534 ) N ;
+    - g218 AND2x2_ASAP7_75t_R + PLACED ( 4100 1505 ) N ;
+    - g219 AND2x2_ASAP7_75t_R + PLACED ( 4185 1586 ) N ;
+    - g220 AND2x2_ASAP7_75t_R + PLACED ( 3969 1345 ) N ;
+    - g221 AND2x2_ASAP7_75t_R + PLACED ( 3806 1344 ) N ;
+    - g222 AND2x2_ASAP7_75t_R + PLACED ( 3767 1314 ) N ;
+    - g223 AND2x2_ASAP7_75t_R + PLACED ( 3082 1272 ) N ;
+    - g224 AND2x2_ASAP7_75t_R + PLACED ( 3039 1267 ) N ;
+    - g225 AND2x2_ASAP7_75t_R + PLACED ( 2579 1309 ) N ;
+    - g226 AND2x2_ASAP7_75t_R + PLACED ( 2517 1504 ) N ;
+    - g227 AND2x2_ASAP7_75t_R + PLACED ( 2181 1718 ) N ;
+    - g228 AND2x2_ASAP7_75t_R + PLACED ( 1719 1907 ) N ;
+    - g229 AND2x2_ASAP7_75t_R + PLACED ( 1701 2299 ) N ;
+    - g230 AND2x2_ASAP7_75t_R + PLACED ( 1743 2767 ) N ;
+    - g231 AND2x2_ASAP7_75t_R + PLACED ( 1872 3581 ) N ;
+    - g232 AND2x2_ASAP7_75t_R + PLACED ( 2164 3672 ) N ;
+    - g233 AND2x2_ASAP7_75t_R + PLACED ( 2596 3506 ) N ;
+    - g234 AND2x2_ASAP7_75t_R + PLACED ( 2929 3367 ) N ;
+    - g235 AND2x2_ASAP7_75t_R + PLACED ( 3395 3338 ) N ;
+    - g236 AND2x2_ASAP7_75t_R + PLACED ( 3544 3414 ) N ;
+    - g237 AND2x2_ASAP7_75t_R + PLACED ( 3496 4284 ) N ;
+    - g238 AND2x2_ASAP7_75t_R + PLACED ( 3183 4782 ) N ;
+    - g239 AND2x2_ASAP7_75t_R + PLACED ( 3111 5067 ) N ;
+    - g240 AND2x2_ASAP7_75t_R + PLACED ( 3123 5441 ) N ;
+    - g241 AND2x2_ASAP7_75t_R + PLACED ( 3249 5714 ) N ;
+    - g242 AND2x2_ASAP7_75t_R + PLACED ( 4407 5730 ) N ;
+    - g243 AND2x2_ASAP7_75t_R + PLACED ( 4511 5506 ) N ;
+    - g244 AND2x2_ASAP7_75t_R + PLACED ( 4476 4756 ) N ;
+    - g245 AND2x2_ASAP7_75t_R + PLACED ( 4404 4151 ) N ;
+    - g246 AND2x2_ASAP7_75t_R + PLACED ( 4250 2816 ) N ;
+    - g247 AND2x2_ASAP7_75t_R + PLACED ( 4335 2626 ) N ;
+    - g248 AND2x2_ASAP7_75t_R + PLACED ( 4433 2177 ) N ;
+    - g249 AND2x2_ASAP7_75t_R + PLACED ( 5197 2320 ) N ;
+    - g250 AND2x2_ASAP7_75t_R + PLACED ( 5585 2354 ) N ;
+    - g251 AND2x2_ASAP7_75t_R + PLACED ( 5730 2368 ) N ;
+    - g252 AND2x2_ASAP7_75t_R + PLACED ( 5952 2317 ) N ;
+    - g253 AND2x2_ASAP7_75t_R + PLACED ( 4351 2313 ) N ;
+    - g254 AND2x2_ASAP7_75t_R + PLACED ( 4299 2237 ) N ;
+    - g255 AND2x2_ASAP7_75t_R + PLACED ( 4382 2149 ) N ;
+    - g256 AND2x2_ASAP7_75t_R + PLACED ( 4469 1332 ) N ;
+END COMPONENTS
+PINS 90 ;
+    - x0 + NET x0 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4812 42 ) N ;
+    - x1 + NET x1 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4524 42 ) N ;
+    - x10 + NET x10 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4428 42 ) N ;
+    - x11 + NET x11 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7116 42 ) N ;
+    - x12 + NET x12 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4908 42 ) N ;
+    - x13 + NET x13 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5484 42 ) N ;
+    - x14 + NET x14 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4140 42 ) N ;
+    - x15 + NET x15 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4044 42 ) N ;
+    - x16 + NET x16 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6444 42 ) N ;
+    - x17 + NET x17 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3948 42 ) N ;
+    - x18 + NET x18 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3852 42 ) N ;
+    - x19 + NET x19 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5196 42 ) N ;
+    - x2 + NET x2 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5100 42 ) N ;
+    - x20 + NET x20 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6540 42 ) N ;
+    - x21 + NET x21 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7212 42 ) N ;
+    - x22 + NET x22 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7500 42 ) N ;
+    - x23 + NET x23 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5388 42 ) N ;
+    - x24 + NET x24 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5580 42 ) N ;
+    - x25 + NET x25 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6636 42 ) N ;
+    - x26 + NET x26 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3180 42 ) N ;
+    - x27 + NET x27 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5292 42 ) N ;
+    - x28 + NET x28 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5004 42 ) N ;
+    - x29 + NET x29 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3564 42 ) N ;
+    - x3 + NET x3 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6732 42 ) N ;
+    - x30 + NET x30 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5868 42 ) N ;
+    - x31 + NET x31 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2796 42 ) N ;
+    - x32 + NET x32 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7692 42 ) N ;
+    - x33 + NET x33 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2892 42 ) N ;
+    - x34 + NET x34 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7308 42 ) N ;
+    - x35 + NET x35 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2604 42 ) N ;
+    - x36 + NET x36 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3276 42 ) N ;
+    - x37 + NET x37 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2508 42 ) N ;
+    - x38 + NET x38 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6828 42 ) N ;
+    - x39 + NET x39 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3660 42 ) N ;
+    - x4 + NET x4 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3084 42 ) N ;
+    - x40 + NET x40 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2316 42 ) N ;
+    - x41 + NET x41 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5676 42 ) N ;
+    - x42 + NET x42 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4332 42 ) N ;
+    - x43 + NET x43 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2220 42 ) N ;
+    - x44 + NET x44 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4716 42 ) N ;
+    - x45 + NET x45 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5772 42 ) N ;
+    - x46 + NET x46 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2700 42 ) N ;
+    - x47 + NET x47 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3756 42 ) N ;
+    - x48 + NET x48 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3372 42 ) N ;
+    - x49 + NET x49 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7596 42 ) N ;
+    - x5 + NET x5 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6924 42 ) N ;
+    - x50 + NET x50 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4236 42 ) N ;
+    - x51 + NET x51 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2124 42 ) N ;
+    - x52 + NET x52 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 5964 42 ) N ;
+    - x53 + NET x53 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1932 42 ) N ;
+    - x54 + NET x54 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2412 42 ) N ;
+    - x55 + NET x55 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7404 42 ) N ;
+    - x56 + NET x56 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6060 42 ) N ;
+    - x57 + NET x57 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2988 42 ) N ;
+    - x58 + NET x58 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 2028 42 ) N ;
+    - x59 + NET x59 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7020 42 ) N ;
+    - x6 + NET x6 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6156 42 ) N ;
+    - x7 + NET x7 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6348 42 ) N ;
+    - x8 + NET x8 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1836 42 ) N ;
+    - x9 + NET x9 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 3468 42 ) N ;
+    - y0 + NET n124 + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1740 42 ) N ;
+    - y1 + NET n252 + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 6252 42 ) N ;
+    - y10 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1548 42 ) N ;
+    - y11 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7980 42 ) N ;
+    - y12 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1356 42 ) N ;
+    - y13 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1644 42 ) N ;
+    - y14 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7788 42 ) N ;
+    - y15 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 8556 42 ) N ;
+    - y16 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 8364 42 ) N ;
+    - y17 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 8172 42 ) N ;
+    - y18 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1164 42 ) N ;
+    - y19 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 8268 42 ) N ;
+    - y2 + NET n256 + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 4620 42 ) N ;
+    - y20 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 8652 42 ) N ;
+    - y21 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 8076 42 ) N ;
+    - y22 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1068 42 ) N ;
+    - y23 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 972 42 ) N ;
+    - y24 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1452 42 ) N ;
+    - y25 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 1260 42 ) N ;
+    - y26 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 780 42 ) N ;
+    - y27 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 876 42 ) N ;
+    - y28 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 8460 42 ) N ;
+    - y29 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M5 ( -12 -42 ) ( 12 42 )
+        + PLACED ( 7884 42 ) N ;
+    - y3 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M4 ( -42 -12 ) ( 42 12 )
+        + PLACED ( 9455 780 ) N ;
+    - y4 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M4 ( -42 -12 ) ( 42 12 )
+        + PLACED ( 9455 876 ) N ;
+    - y5 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M4 ( -42 -12 ) ( 42 12 )
+        + PLACED ( 9455 972 ) N ;
+    - y6 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M4 ( -42 -12 ) ( 42 12 )
+        + PLACED ( 9455 1068 ) N ;
+    - y7 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M4 ( -42 -12 ) ( 42 12 )
+        + PLACED ( 9455 1164 ) N ;
+    - y8 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M4 ( -42 -12 ) ( 42 12 )
+        + PLACED ( 9455 1260 ) N ;
+    - y9 + NET zero_ + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER M4 ( -42 -12 ) ( 42 12 )
+        + PLACED ( 9455 1356 ) N ;
+END PINS
+NETS 318 ;
+    - n0 ( g4 A ) ( g3 A ) ( g2 B ) ( g0 Y ) + USE SIGNAL ;
+    - n1 ( g2 A ) ( g1 Y ) + USE SIGNAL ;
+    - n10 ( g11 A ) ( g10 Y ) + USE SIGNAL ;
+    - n100 ( g101 A ) ( g100 Y ) + USE SIGNAL ;
+    - n101 ( g102 A ) ( g101 Y ) + USE SIGNAL ;
+    - n102 ( g103 A ) ( g102 Y ) + USE SIGNAL ;
+    - n103 ( g104 A ) ( g103 Y ) + USE SIGNAL ;
+    - n104 ( g105 A ) ( g104 Y ) + USE SIGNAL ;
+    - n105 ( g106 A ) ( g105 Y ) + USE SIGNAL ;
+    - n106 ( g107 A ) ( g106 Y ) + USE SIGNAL ;
+    - n107 ( g108 A ) ( g107 Y ) + USE SIGNAL ;
+    - n108 ( g109 A ) ( g108 Y ) + USE SIGNAL ;
+    - n109 ( g110 A ) ( g109 Y ) + USE SIGNAL ;
+    - n11 ( g81 B ) ( g11 Y ) ( g106 B ) + USE SIGNAL ;
+    - n110 ( g111 A ) ( g110 Y ) + USE SIGNAL ;
+    - n111 ( g112 A ) ( g111 Y ) + USE SIGNAL ;
+    - n112 ( g113 A ) ( g112 Y ) + USE SIGNAL ;
+    - n113 ( g114 A ) ( g113 Y ) + USE SIGNAL ;
+    - n114 ( g115 A ) ( g114 Y ) + USE SIGNAL ;
+    - n115 ( g116 A ) ( g115 Y ) + USE SIGNAL ;
+    - n116 ( g117 A ) ( g116 Y ) + USE SIGNAL ;
+    - n117 ( g118 A ) ( g117 Y ) + USE SIGNAL ;
+    - n118 ( g119 A ) ( g118 Y ) + USE SIGNAL ;
+    - n119 ( g120 A ) ( g119 Y ) + USE SIGNAL ;
+    - n12 ( g18 A ) ( g16 A ) ( g15 A ) ( g14 B ) ( g12 Y ) + USE SIGNAL ;
+    - n120 ( g121 A ) ( g120 Y ) + USE SIGNAL ;
+    - n121 ( g122 A ) ( g121 Y ) + USE SIGNAL ;
+    - n122 ( g123 A ) ( g122 Y ) + USE SIGNAL ;
+    - n123 ( g252 B ) ( g124 A ) ( g123 Y ) + USE SIGNAL ;
+    - n124 ( PIN y0 ) ( g256 B ) ( g124 Y ) + USE SIGNAL ;
+    - n125 ( g150 A ) ( g149 B ) ( g126 A ) ( g125 Y ) + USE SIGNAL ;
+    - n126 ( g152 A ) ( g151 B ) ( g127 A ) ( g126 Y ) + USE SIGNAL ;
+    - n127 ( g154 A ) ( g153 B ) ( g128 A ) ( g127 Y ) + USE SIGNAL ;
+    - n128 ( g156 A ) ( g155 B ) ( g129 A ) ( g128 Y ) + USE SIGNAL ;
+    - n129 ( g159 A ) ( g158 A ) ( g157 B ) ( g130 A ) ( g129 Y ) + USE SIGNAL ;
+    - n13 ( g14 A ) ( g13 Y ) + USE SIGNAL ;
+    - n130 ( g161 A ) ( g131 A ) ( g130 Y ) + USE SIGNAL ;
+    - n131 ( g163 A ) ( g162 B ) ( g132 A ) ( g131 Y ) + USE SIGNAL ;
+    - n132 ( g165 A ) ( g164 B ) ( g133 A ) ( g132 Y ) + USE SIGNAL ;
+    - n133 ( g167 A ) ( g166 B ) ( g134 A ) ( g133 Y ) + USE SIGNAL ;
+    - n134 ( g170 A ) ( g169 A ) ( g168 B ) ( g135 A ) ( g134 Y ) + USE SIGNAL ;
+    - n135 ( g172 A ) ( g136 A ) ( g135 Y ) + USE SIGNAL ;
+    - n136 ( g174 A ) ( g173 B ) ( g137 A ) ( g136 Y ) + USE SIGNAL ;
+    - n137 ( g176 A ) ( g175 B ) ( g138 A ) ( g137 Y ) + USE SIGNAL ;
+    - n138 ( g179 A ) ( g178 A ) ( g177 B ) ( g139 A ) ( g138 Y ) + USE SIGNAL ;
+    - n139 ( g182 A ) ( g181 A ) ( g140 A ) ( g139 Y ) + USE SIGNAL ;
+    - n14 ( g80 B ) ( g14 Y ) ( g107 B ) + USE SIGNAL ;
+    - n140 ( g184 A ) ( g141 A ) ( g140 Y ) + USE SIGNAL ;
+    - n141 ( g186 A ) ( g185 B ) ( g142 A ) ( g141 Y ) + USE SIGNAL ;
+    - n142 ( g189 A ) ( g188 A ) ( g187 B ) ( g143 A ) ( g142 Y ) + USE SIGNAL ;
+    - n143 ( g144 A ) ( g143 Y ) + USE SIGNAL ;
+    - n144 ( g253 A ) ( g247 B ) ( g147 B ) ( g145 A ) ( g144 Y ) + USE SIGNAL ;
+    - n145 ( g251 B ) ( g145 Y ) + USE SIGNAL ;
+    - n146 ( g147 A ) ( g146 Y ) + USE SIGNAL ;
+    - n147 ( g249 B ) ( g147 Y ) + USE SIGNAL ;
+    - n148 ( g149 A ) ( g148 Y ) + USE SIGNAL ;
+    - n149 ( g227 B ) ( g211 B ) ( g149 Y ) + USE SIGNAL ;
+    - n15 ( g17 B ) ( g15 Y ) + USE SIGNAL ;
+    - n150 ( g151 A ) ( g150 Y ) + USE SIGNAL ;
+    - n151 ( g228 B ) ( g210 B ) ( g151 Y ) + USE SIGNAL ;
+    - n152 ( g153 A ) ( g152 Y ) + USE SIGNAL ;
+    - n153 ( g229 B ) ( g209 B ) ( g153 Y ) + USE SIGNAL ;
+    - n154 ( g155 A ) ( g154 Y ) + USE SIGNAL ;
+    - n155 ( g230 B ) ( g208 B ) ( g155 Y ) + USE SIGNAL ;
+    - n156 ( g157 A ) ( g156 Y ) + USE SIGNAL ;
+    - n157 ( g231 B ) ( g207 B ) ( g157 Y ) + USE SIGNAL ;
+    - n158 ( g160 B ) ( g158 Y ) + USE SIGNAL ;
+    - n159 ( g160 A ) ( g159 Y ) + USE SIGNAL ;
+    - n16 ( g17 A ) ( g16 Y ) + USE SIGNAL ;
+    - n160 ( g232 B ) ( g206 B ) ( g160 Y ) + USE SIGNAL ;
+    - n161 ( g162 A ) ( g161 Y ) + USE SIGNAL ;
+    - n162 ( g233 B ) ( g205 B ) ( g162 Y ) + USE SIGNAL ;
+    - n163 ( g164 A ) ( g163 Y ) + USE SIGNAL ;
+    - n164 ( g234 B ) ( g204 B ) ( g164 Y ) + USE SIGNAL ;
+    - n165 ( g166 A ) ( g165 Y ) + USE SIGNAL ;
+    - n166 ( g235 B ) ( g203 B ) ( g166 Y ) + USE SIGNAL ;
+    - n167 ( g168 A ) ( g167 Y ) + USE SIGNAL ;
+    - n168 ( g236 B ) ( g202 B ) ( g168 Y ) + USE SIGNAL ;
+    - n169 ( g171 B ) ( g169 Y ) + USE SIGNAL ;
+    - n17 ( g79 B ) ( g17 Y ) ( g108 B ) + USE SIGNAL ;
+    - n170 ( g171 A ) ( g170 Y ) + USE SIGNAL ;
+    - n171 ( g237 B ) ( g201 B ) ( g171 Y ) + USE SIGNAL ;
+    - n172 ( g173 A ) ( g172 Y ) + USE SIGNAL ;
+    - n173 ( g238 B ) ( g200 B ) ( g173 Y ) + USE SIGNAL ;
+    - n174 ( g175 A ) ( g174 Y ) + USE SIGNAL ;
+    - n175 ( g239 B ) ( g199 B ) ( g175 Y ) + USE SIGNAL ;
+    - n176 ( g177 A ) ( g176 Y ) + USE SIGNAL ;
+    - n177 ( g240 B ) ( g198 B ) ( g177 Y ) + USE SIGNAL ;
+    - n178 ( g180 B ) ( g178 Y ) + USE SIGNAL ;
+    - n179 ( g180 A ) ( g179 Y ) + USE SIGNAL ;
+    - n18 ( g20 A ) ( g19 A ) ( g18 Y ) + USE SIGNAL ;
+    - n180 ( g241 B ) ( g197 B ) ( g180 Y ) + USE SIGNAL ;
+    - n181 ( g183 B ) ( g181 Y ) + USE SIGNAL ;
+    - n182 ( g183 A ) ( g182 Y ) + USE SIGNAL ;
+    - n183 ( g242 B ) ( g196 B ) ( g183 Y ) + USE SIGNAL ;
+    - n184 ( g185 A ) ( g184 Y ) + USE SIGNAL ;
+    - n185 ( g243 B ) ( g195 B ) ( g185 Y ) + USE SIGNAL ;
+    - n186 ( g187 A ) ( g186 Y ) + USE SIGNAL ;
+    - n187 ( g244 B ) ( g194 B ) ( g187 Y ) + USE SIGNAL ;
+    - n188 ( g190 B ) ( g188 Y ) + USE SIGNAL ;
+    - n189 ( g190 A ) ( g189 Y ) + USE SIGNAL ;
+    - n19 ( g23 A ) ( g22 A ) ( g21 B ) ( g19 Y ) + USE SIGNAL ;
+    - n190 ( g245 B ) ( g193 B ) ( g190 Y ) + USE SIGNAL ;
+    - n191 ( g192 A ) ( g191 Y ) + USE SIGNAL ;
+    - n192 ( g193 A ) ( g192 Y ) + USE SIGNAL ;
+    - n193 ( g194 A ) ( g193 Y ) + USE SIGNAL ;
+    - n194 ( g195 A ) ( g194 Y ) + USE SIGNAL ;
+    - n195 ( g196 A ) ( g195 Y ) + USE SIGNAL ;
+    - n196 ( g197 A ) ( g196 Y ) + USE SIGNAL ;
+    - n197 ( g198 A ) ( g197 Y ) + USE SIGNAL ;
+    - n198 ( g199 A ) ( g198 Y ) + USE SIGNAL ;
+    - n199 ( g200 A ) ( g199 Y ) + USE SIGNAL ;
+    - n2 ( g84 B ) ( g2 Y ) ( g103 B ) + USE SIGNAL ;
+    - n20 ( g21 A ) ( g20 Y ) + USE SIGNAL ;
+    - n200 ( g201 A ) ( g200 Y ) + USE SIGNAL ;
+    - n201 ( g202 A ) ( g201 Y ) + USE SIGNAL ;
+    - n202 ( g203 A ) ( g202 Y ) + USE SIGNAL ;
+    - n203 ( g204 A ) ( g203 Y ) + USE SIGNAL ;
+    - n204 ( g205 A ) ( g204 Y ) + USE SIGNAL ;
+    - n205 ( g206 A ) ( g205 Y ) + USE SIGNAL ;
+    - n206 ( g207 A ) ( g206 Y ) + USE SIGNAL ;
+    - n207 ( g208 A ) ( g207 Y ) + USE SIGNAL ;
+    - n208 ( g209 A ) ( g208 Y ) + USE SIGNAL ;
+    - n209 ( g210 A ) ( g209 Y ) + USE SIGNAL ;
+    - n21 ( g78 B ) ( g21 Y ) ( g109 B ) + USE SIGNAL ;
+    - n210 ( g211 A ) ( g210 Y ) + USE SIGNAL ;
+    - n211 ( g212 A ) ( g211 Y ) + USE SIGNAL ;
+    - n212 ( g213 A ) ( g212 Y ) + USE SIGNAL ;
+    - n213 ( g214 A ) ( g213 Y ) + USE SIGNAL ;
+    - n214 ( g215 A ) ( g214 Y ) + USE SIGNAL ;
+    - n215 ( g216 A ) ( g215 Y ) + USE SIGNAL ;
+    - n216 ( g217 A ) ( g216 Y ) + USE SIGNAL ;
+    - n217 ( g218 A ) ( g217 Y ) + USE SIGNAL ;
+    - n218 ( g219 A ) ( g218 Y ) + USE SIGNAL ;
+    - n219 ( g248 B ) ( g219 Y ) + USE SIGNAL ;
+    - n22 ( g26 A ) ( g25 A ) ( g24 B ) ( g22 Y ) + USE SIGNAL ;
+    - n220 ( g221 A ) ( g220 Y ) + USE SIGNAL ;
+    - n221 ( g222 A ) ( g221 Y ) + USE SIGNAL ;
+    - n222 ( g223 A ) ( g222 Y ) + USE SIGNAL ;
+    - n223 ( g224 A ) ( g223 Y ) + USE SIGNAL ;
+    - n224 ( g225 A ) ( g224 Y ) + USE SIGNAL ;
+    - n225 ( g226 A ) ( g225 Y ) + USE SIGNAL ;
+    - n226 ( g227 A ) ( g226 Y ) + USE SIGNAL ;
+    - n227 ( g228 A ) ( g227 Y ) + USE SIGNAL ;
+    - n228 ( g229 A ) ( g228 Y ) + USE SIGNAL ;
+    - n229 ( g230 A ) ( g229 Y ) + USE SIGNAL ;
+    - n23 ( g24 A ) ( g23 Y ) + USE SIGNAL ;
+    - n230 ( g231 A ) ( g230 Y ) + USE SIGNAL ;
+    - n231 ( g232 A ) ( g231 Y ) + USE SIGNAL ;
+    - n232 ( g233 A ) ( g232 Y ) + USE SIGNAL ;
+    - n233 ( g234 A ) ( g233 Y ) + USE SIGNAL ;
+    - n234 ( g235 A ) ( g234 Y ) + USE SIGNAL ;
+    - n235 ( g236 A ) ( g235 Y ) + USE SIGNAL ;
+    - n236 ( g237 A ) ( g236 Y ) + USE SIGNAL ;
+    - n237 ( g238 A ) ( g237 Y ) + USE SIGNAL ;
+    - n238 ( g239 A ) ( g238 Y ) + USE SIGNAL ;
+    - n239 ( g240 A ) ( g239 Y ) + USE SIGNAL ;
+    - n24 ( g77 B ) ( g24 Y ) ( g110 B ) + USE SIGNAL ;
+    - n240 ( g241 A ) ( g240 Y ) + USE SIGNAL ;
+    - n241 ( g242 A ) ( g241 Y ) + USE SIGNAL ;
+    - n242 ( g243 A ) ( g242 Y ) + USE SIGNAL ;
+    - n243 ( g244 A ) ( g243 Y ) + USE SIGNAL ;
+    - n244 ( g245 A ) ( g244 Y ) + USE SIGNAL ;
+    - n245 ( g246 A ) ( g245 Y ) + USE SIGNAL ;
+    - n246 ( g247 A ) ( g246 Y ) + USE SIGNAL ;
+    - n247 ( g255 B ) ( g248 A ) ( g247 Y ) + USE SIGNAL ;
+    - n248 ( g249 A ) ( g248 Y ) + USE SIGNAL ;
+    - n249 ( g250 A ) ( g249 Y ) + USE SIGNAL ;
+    - n25 ( g29 A ) ( g28 A ) ( g27 B ) ( g25 Y ) + USE SIGNAL ;
+    - n250 ( g251 A ) ( g250 Y ) + USE SIGNAL ;
+    - n251 ( g252 A ) ( g251 Y ) + USE SIGNAL ;
+    - n252 ( PIN y1 ) ( g252 Y ) + USE SIGNAL ;
+    - n253 ( g254 A ) ( g253 Y ) + USE SIGNAL ;
+    - n254 ( g255 A ) ( g254 Y ) + USE SIGNAL ;
+    - n255 ( g256 A ) ( g255 Y ) + USE SIGNAL ;
+    - n256 ( PIN y2 ) ( g256 Y ) + USE SIGNAL ;
+    - n26 ( g27 A ) ( g26 Y ) + USE SIGNAL ;
+    - n27 ( g76 B ) ( g27 Y ) ( g111 B ) + USE SIGNAL ;
+    - n28 ( g34 A ) ( g32 A ) ( g31 A ) ( g30 B ) ( g28 Y ) + USE SIGNAL ;
+    - n29 ( g30 A ) ( g29 Y ) + USE SIGNAL ;
+    - n3 ( g7 A ) ( g6 A ) ( g5 B ) ( g3 Y ) + USE SIGNAL ;
+    - n30 ( g75 B ) ( g30 Y ) ( g112 B ) + USE SIGNAL ;
+    - n31 ( g33 B ) ( g31 Y ) + USE SIGNAL ;
+    - n32 ( g33 A ) ( g32 Y ) + USE SIGNAL ;
+    - n33 ( g74 B ) ( g33 Y ) ( g113 B ) + USE SIGNAL ;
+    - n34 ( g36 A ) ( g35 A ) ( g34 Y ) + USE SIGNAL ;
+    - n35 ( g39 A ) ( g38 A ) ( g37 B ) ( g35 Y ) + USE SIGNAL ;
+    - n36 ( g37 A ) ( g36 Y ) + USE SIGNAL ;
+    - n37 ( g73 B ) ( g37 Y ) ( g114 B ) + USE SIGNAL ;
+    - n38 ( g42 A ) ( g41 A ) ( g40 B ) ( g38 Y ) + USE SIGNAL ;
+    - n39 ( g40 A ) ( g39 Y ) + USE SIGNAL ;
+    - n4 ( g5 A ) ( g4 Y ) + USE SIGNAL ;
+    - n40 ( g72 B ) ( g40 Y ) ( g115 B ) + USE SIGNAL ;
+    - n41 ( g47 A ) ( g45 A ) ( g44 A ) ( g43 B ) ( g41 Y ) + USE SIGNAL ;
+    - n42 ( g43 A ) ( g42 Y ) + USE SIGNAL ;
+    - n43 ( g71 B ) ( g43 Y ) ( g116 B ) + USE SIGNAL ;
+    - n44 ( g46 B ) ( g44 Y ) + USE SIGNAL ;
+    - n45 ( g46 A ) ( g45 Y ) + USE SIGNAL ;
+    - n46 ( g70 B ) ( g46 Y ) ( g117 B ) + USE SIGNAL ;
+    - n47 ( g51 A ) ( g49 A ) ( g48 A ) ( g47 Y ) + USE SIGNAL ;
+    - n48 ( g50 B ) ( g48 Y ) + USE SIGNAL ;
+    - n49 ( g50 A ) ( g49 Y ) + USE SIGNAL ;
+    - n5 ( g83 B ) ( g5 Y ) ( g104 B ) + USE SIGNAL ;
+    - n50 ( g69 B ) ( g50 Y ) ( g118 B ) + USE SIGNAL ;
+    - n51 ( g53 A ) ( g52 A ) ( g51 Y ) + USE SIGNAL ;
+    - n52 ( g56 A ) ( g55 A ) ( g54 B ) ( g52 Y ) + USE SIGNAL ;
+    - n53 ( g54 A ) ( g53 Y ) + USE SIGNAL ;
+    - n54 ( g68 B ) ( g54 Y ) ( g119 B ) + USE SIGNAL ;
+    - n55 ( g61 A ) ( g59 A ) ( g58 A ) ( g57 B ) ( g55 Y ) + USE SIGNAL ;
+    - n56 ( g57 A ) ( g56 Y ) + USE SIGNAL ;
+    - n57 ( g67 B ) ( g57 Y ) ( g120 B ) + USE SIGNAL ;
+    - n58 ( g60 B ) ( g58 Y ) + USE SIGNAL ;
+    - n59 ( g60 A ) ( g59 Y ) + USE SIGNAL ;
+    - n6 ( g9 A ) ( g8 B ) ( g6 Y ) ( g10 A ) + USE SIGNAL ;
+    - n60 ( g66 B ) ( g60 Y ) ( g121 B ) + USE SIGNAL ;
+    - n61 ( g94 A ) ( g63 A ) ( g62 A ) ( g61 Y ) + USE SIGNAL ;
+    - n62 ( g64 B ) ( g62 Y ) + USE SIGNAL ;
+    - n63 ( g64 A ) ( g63 Y ) + USE SIGNAL ;
+    - n64 ( g65 A ) ( g64 Y ) + USE SIGNAL ;
+    - n65 ( g66 A ) ( g65 Y ) + USE SIGNAL ;
+    - n66 ( g67 A ) ( g66 Y ) + USE SIGNAL ;
+    - n67 ( g68 A ) ( g67 Y ) + USE SIGNAL ;
+    - n68 ( g69 A ) ( g68 Y ) + USE SIGNAL ;
+    - n69 ( g70 A ) ( g69 Y ) + USE SIGNAL ;
+    - n7 ( g8 A ) ( g7 Y ) + USE SIGNAL ;
+    - n70 ( g71 A ) ( g70 Y ) + USE SIGNAL ;
+    - n71 ( g72 A ) ( g71 Y ) + USE SIGNAL ;
+    - n72 ( g73 A ) ( g72 Y ) + USE SIGNAL ;
+    - n73 ( g74 A ) ( g73 Y ) + USE SIGNAL ;
+    - n74 ( g75 A ) ( g74 Y ) + USE SIGNAL ;
+    - n75 ( g76 A ) ( g75 Y ) + USE SIGNAL ;
+    - n76 ( g77 A ) ( g76 Y ) + USE SIGNAL ;
+    - n77 ( g78 A ) ( g77 Y ) + USE SIGNAL ;
+    - n78 ( g79 A ) ( g78 Y ) + USE SIGNAL ;
+    - n79 ( g80 A ) ( g79 Y ) + USE SIGNAL ;
+    - n8 ( g82 B ) ( g8 Y ) ( g105 B ) + USE SIGNAL ;
+    - n80 ( g81 A ) ( g80 Y ) + USE SIGNAL ;
+    - n81 ( g82 A ) ( g81 Y ) + USE SIGNAL ;
+    - n82 ( g83 A ) ( g82 Y ) + USE SIGNAL ;
+    - n83 ( g84 A ) ( g83 Y ) + USE SIGNAL ;
+    - n84 ( g85 A ) ( g84 Y ) + USE SIGNAL ;
+    - n85 ( g86 A ) ( g85 Y ) + USE SIGNAL ;
+    - n86 ( g87 A ) ( g86 Y ) + USE SIGNAL ;
+    - n87 ( g88 A ) ( g87 Y ) + USE SIGNAL ;
+    - n88 ( g89 A ) ( g88 Y ) + USE SIGNAL ;
+    - n89 ( g90 A ) ( g89 Y ) + USE SIGNAL ;
+    - n9 ( g9 Y ) ( g13 A ) ( g12 A ) ( g11 B ) + USE SIGNAL ;
+    - n90 ( g91 A ) ( g90 Y ) + USE SIGNAL ;
+    - n91 ( g92 A ) ( g91 Y ) + USE SIGNAL ;
+    - n92 ( g93 A ) ( g92 Y ) + USE SIGNAL ;
+    - n93 ( g95 B ) ( g93 Y ) + USE SIGNAL ;
+    - n94 ( g95 A ) ( g94 Y ) ( g123 B ) + USE SIGNAL ;
+    - n95 ( g95 Y ) ( g250 B ) ( g124 B ) + USE SIGNAL ;
+    - n96 ( g97 A ) ( g96 Y ) + USE SIGNAL ;
+    - n97 ( g98 A ) ( g97 Y ) + USE SIGNAL ;
+    - n98 ( g99 A ) ( g98 Y ) + USE SIGNAL ;
+    - n99 ( g99 Y ) ( g100 A ) + USE SIGNAL ;
+    - x0 ( PIN x0 ) ( g93 B ) ( g253 B ) ( g146 B ) ( g145 B ) + USE SIGNAL ;
+    - x1 ( PIN x1 ) ( g96 B ) ( g92 B ) + USE SIGNAL ;
+    - x10 ( PIN x10 ) ( g1 A ) ( g0 A ) + USE SIGNAL ;
+    - x11 ( PIN x11 ) ( g4 B ) ( g3 B ) + USE SIGNAL ;
+    - x12 ( PIN x12 ) ( g7 B ) ( g6 B ) + USE SIGNAL ;
+    - x13 ( PIN x13 ) ( g9 B ) ( g10 B ) + USE SIGNAL ;
+    - x14 ( PIN x14 ) ( g13 B ) ( g12 B ) + USE SIGNAL ;
+    - x15 ( PIN x15 ) ( g18 B ) ( g16 B ) ( g15 B ) + USE SIGNAL ;
+    - x16 ( PIN x16 ) ( g20 B ) ( g19 B ) + USE SIGNAL ;
+    - x17 ( PIN x17 ) ( g23 B ) ( g22 B ) + USE SIGNAL ;
+    - x18 ( PIN x18 ) ( g26 B ) ( g25 B ) + USE SIGNAL ;
+    - x19 ( PIN x19 ) ( g29 B ) ( g28 B ) + USE SIGNAL ;
+    - x2 ( PIN x2 ) ( g96 A ) ( g91 B ) + USE SIGNAL ;
+    - x20 ( PIN x20 ) ( g34 B ) ( g32 B ) ( g31 B ) + USE SIGNAL ;
+    - x21 ( PIN x21 ) ( g36 B ) ( g35 B ) + USE SIGNAL ;
+    - x22 ( PIN x22 ) ( g39 B ) ( g38 B ) + USE SIGNAL ;
+    - x23 ( PIN x23 ) ( g42 B ) ( g41 B ) + USE SIGNAL ;
+    - x24 ( PIN x24 ) ( g47 B ) ( g45 B ) ( g44 B ) + USE SIGNAL ;
+    - x25 ( PIN x25 ) ( g51 B ) ( g49 B ) ( g48 B ) + USE SIGNAL ;
+    - x26 ( PIN x26 ) ( g53 B ) ( g52 B ) + USE SIGNAL ;
+    - x27 ( PIN x27 ) ( g56 B ) ( g55 B ) + USE SIGNAL ;
+    - x28 ( PIN x28 ) ( g61 B ) ( g59 B ) ( g58 B ) + USE SIGNAL ;
+    - x29 ( PIN x29 ) ( g94 B ) ( g63 B ) ( g62 B ) + USE SIGNAL ;
+    - x3 ( PIN x3 ) ( g97 B ) ( g90 B ) + USE SIGNAL ;
+    - x30 ( PIN x30 ) ( g254 B ) ( g191 B ) ( g146 A ) + USE SIGNAL ;
+    - x31 ( PIN x31 ) ( g220 B ) ( g219 B ) + USE SIGNAL ;
+    - x32 ( PIN x32 ) ( g220 A ) ( g218 B ) + USE SIGNAL ;
+    - x33 ( PIN x33 ) ( g221 B ) ( g217 B ) + USE SIGNAL ;
+    - x34 ( PIN x34 ) ( g222 B ) ( g216 B ) + USE SIGNAL ;
+    - x35 ( PIN x35 ) ( g223 B ) ( g215 B ) + USE SIGNAL ;
+    - x36 ( PIN x36 ) ( g224 B ) ( g214 B ) + USE SIGNAL ;
+    - x37 ( PIN x37 ) ( g225 B ) ( g213 B ) + USE SIGNAL ;
+    - x38 ( PIN x38 ) ( g226 B ) ( g212 B ) + USE SIGNAL ;
+    - x39 ( PIN x39 ) ( g246 B ) ( g191 A ) ( g148 B ) ( g125 B ) + USE SIGNAL ;
+    - x4 ( PIN x4 ) ( g98 B ) ( g89 B ) + USE SIGNAL ;
+    - x40 ( PIN x40 ) ( g148 A ) ( g125 A ) + USE SIGNAL ;
+    - x41 ( PIN x41 ) ( g150 B ) ( g126 B ) + USE SIGNAL ;
+    - x42 ( PIN x42 ) ( g152 B ) ( g127 B ) + USE SIGNAL ;
+    - x43 ( PIN x43 ) ( g154 B ) ( g128 B ) + USE SIGNAL ;
+    - x44 ( PIN x44 ) ( g156 B ) ( g129 B ) + USE SIGNAL ;
+    - x45 ( PIN x45 ) ( g159 B ) ( g158 B ) ( g130 B ) + USE SIGNAL ;
+    - x46 ( PIN x46 ) ( g161 B ) ( g131 B ) + USE SIGNAL ;
+    - x47 ( PIN x47 ) ( g163 B ) ( g132 B ) + USE SIGNAL ;
+    - x48 ( PIN x48 ) ( g165 B ) ( g133 B ) + USE SIGNAL ;
+    - x49 ( PIN x49 ) ( g167 B ) ( g134 B ) + USE SIGNAL ;
+    - x5 ( PIN x5 ) ( g99 B ) ( g88 B ) + USE SIGNAL ;
+    - x50 ( PIN x50 ) ( g170 B ) ( g169 B ) ( g135 B ) + USE SIGNAL ;
+    - x51 ( PIN x51 ) ( g172 B ) ( g136 B ) + USE SIGNAL ;
+    - x52 ( PIN x52 ) ( g174 B ) ( g137 B ) + USE SIGNAL ;
+    - x53 ( PIN x53 ) ( g176 B ) ( g138 B ) + USE SIGNAL ;
+    - x54 ( PIN x54 ) ( g179 B ) ( g178 B ) ( g139 B ) + USE SIGNAL ;
+    - x55 ( PIN x55 ) ( g182 B ) ( g181 B ) ( g140 B ) + USE SIGNAL ;
+    - x56 ( PIN x56 ) ( g184 B ) ( g141 B ) + USE SIGNAL ;
+    - x57 ( PIN x57 ) ( g186 B ) ( g142 B ) + USE SIGNAL ;
+    - x58 ( PIN x58 ) ( g189 B ) ( g188 B ) ( g143 B ) + USE SIGNAL ;
+    - x59 ( PIN x59 ) ( g192 B ) ( g144 B ) + USE SIGNAL ;
+    - x6 ( PIN x6 ) ( g87 B ) ( g100 B ) + USE SIGNAL ;
+    - x7 ( PIN x7 ) ( g86 B ) ( g101 B ) + USE SIGNAL ;
+    - x8 ( PIN x8 ) ( g85 B ) ( g102 B ) + USE SIGNAL ;
+    - x9 ( PIN x9 ) ( g65 B ) ( g122 B ) ( g1 B ) ( g0 B ) + USE SIGNAL ;
+    - zero_ ( PIN y9 ) ( PIN y8 ) ( PIN y7 ) ( PIN y6 ) ( PIN y5 ) ( PIN y4 ) ( PIN y3 )
+      ( PIN y29 ) ( PIN y28 ) ( PIN y27 ) ( PIN y26 ) ( PIN y25 ) ( PIN y24 ) ( PIN y23 ) ( PIN y22 )
+      ( PIN y21 ) ( PIN y20 ) ( PIN y19 ) ( PIN y18 ) ( PIN y17 ) ( PIN y16 ) ( PIN y15 ) ( PIN y14 )
+      ( PIN y13 ) ( PIN y12 ) ( PIN y11 ) ( PIN y10 ) + USE GROUND ;
+END NETS
+END DESIGN

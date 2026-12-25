@@ -7,15 +7,45 @@
 #include <assert.h>
 #include <vector>
 #include <random>
-#include <climits>
 #include <cmath>
+#include <climits>
+#include <cstdlib>
+#include <string>
 
 namespace MCTS{
 
-/* The released code stores the reward in an int, and get_R() divides by `baseline`, which
-   is never set (a local variable shadows the member). NaN/inf -> int is undefined; on the
-   authors' x86 machines it gives INT_MIN. Spelled out here so every platform agrees.
-   Kept for `--flow released` only; the paper's reward is in MapUCT.hpp. */
+/* ---- experiment switches (released flow only) ----
+   PIGMAP_MODE   : mcts (default) | random | fixed
+   PIGMAP_ACTION : action used by mode=fixed (0=delay,1=area,2=maxwire,3=totalwire)
+   PIGMAP_REWARD : orig (default, released behaviour) | fixed (baseline set, signed double R)
+   PIGMAP_ITERS  : number of MCTS iterations (rounds), default 10
+   PIGMAP_PUCT   : exploration constant, default 50
+   PIGMAP_SEED   : RNG seed for the prior noise / random mode, default 1
+   With PIGMAP_REWARD=orig the int conversion of the reward is emulated the
+   way x86 does it (any NaN/inf/out-of-range value becomes INT_MIN), since the
+   released code divides by a baseline that is never set. */
+struct ExpCfg
+{
+  std::string mode {"mcts"};
+  int fixed_action {0};
+  bool fix_reward {false};
+  int iters {-1};
+  double puct {-1};
+  unsigned seed {1};
+};
+
+inline ExpCfg read_exp_cfg()
+{
+  ExpCfg c;
+  if (auto v = std::getenv("PIGMAP_MODE")) c.mode = v;
+  if (auto v = std::getenv("PIGMAP_ACTION")) c.fixed_action = std::atoi(v);
+  if (auto v = std::getenv("PIGMAP_REWARD")) c.fix_reward = std::string(v) == "fixed";
+  if (auto v = std::getenv("PIGMAP_ITERS")) c.iters = std::atoi(v);
+  if (auto v = std::getenv("PIGMAP_PUCT")) c.puct = std::atof(v);
+  if (auto v = std::getenv("PIGMAP_SEED")) c.seed = (unsigned)std::strtoul(v, nullptr, 10);
+  return c;
+}
+
 inline double x86_int_cast(double x)
 {
   if (!std::isfinite(x) || x >= 2147483648.0 || x < -2147483648.0) return (double)INT_MIN;
@@ -60,7 +90,7 @@ struct State
   double Q {0};
   // exploration set to encourage exploration
   double P {1};
-  // reward
+  // reward (released code: int; kept as double here, the int cast is emulated in orig mode)
   double R {0};
   // blocked if the node is being visited in parallel
   int B {0};
@@ -112,6 +142,14 @@ public:
   explicit MCTS_impl(Implement& MCTS_imple, MCTS_params const& ps): imple(MCTS_imple), param(ps), \
                                                 action_size(ps.action_size), search_length_limit(param.sequence_length)
   {
+    cfg = read_exp_cfg();
+    if (cfg.iters > 0) param.search_iteration = cfg.iters;
+    if (cfg.puct >= 0) param.PUCT = cfg.puct;
+    rng.seed(cfg.seed);
+    std::cout << "EXPCFG mode=" << cfg.mode << " action=" << cfg.fixed_action
+              << " reward=" << (cfg.fix_reward ? "fixed" : "orig")
+              << " iters=" << param.search_iteration << " puct=" << param.PUCT
+              << " seed=" << cfg.seed << "\n";
     initialize_MCTS();
   };
 
@@ -119,6 +157,18 @@ public:
   {
     // std::cout<<"run\n";
     State* node_ptr = &root;
+
+    if (cfg.mode == "dp" || cfg.mode == "dp_repair")
+    {
+      // no search: nothing committed, every node mapped by the mapper's delay DP
+      // (dp_repair: followed by the same exact-area pass forward() applies)
+      double d = imple.evaluate_initial(cfg.mode == "dp_repair");
+      best_seen = d;
+      n_evals = 1;
+      std::cout << "EVAL it=0 depth=0 action=-1 delay=" << d << " R=0 best_so_far=" << d << "\n";
+      std::cout << "BEST delay=" << d << " evals=1\n";
+      return;
+    }
 
     for ( uint32_t i = 0; i < param.search_iteration; i++ )
     {
@@ -128,6 +178,7 @@ public:
 
       // std::cout << "Current state: " << imple.get_state() << ", Reward: " << imple.get_reward() << std::endl;
     }
+    std::cout << "BEST delay=" << best_reward << " evals=" << n_evals << "\n";
   }
 
   Implement* get()
@@ -147,17 +198,25 @@ private:
     root.visited++;
     auto baseline = imple.initialize();
     root.reward = baseline;
+    if (cfg.fix_reward)
+    {
+      // delay of the starting state (every node on a temporary cell), measured
+      // with the same STA as every other state; used as M0's delay and as the
+      // normalisation baseline (the released code leaves the member at 0)
+      double d0 = imple.evaluate_initial();
+      imple.reinit();
+      this->baseline = d0;
+      root.reward = d0;
+      std::cout << "INITIAL delay=" << d0 << "\n";
+    }
   }
 
   // produce a gaussian noise distributed by normal distribution
+  // (released code re-seeds from std::random_device on every call; seeded here for repeatability)
   double gaussian_rand(double m = 0.0, double v = 1)
   {
-    std::random_device rd;
-    std::mt19937 gen(rd());
-
     std::normal_distribution<double> gaussian(m, v);
-
-    return gaussian(gen);
+    return gaussian(rng);
   }
 
   void init_node(State& node)
@@ -179,6 +238,13 @@ private:
 
   int bestAction(State const& node)
   {
+    if (cfg.mode == "random")
+    {
+      std::uniform_int_distribution<int> pick(0, action_size - 1);
+      return pick(rng);
+    }
+    if (cfg.mode == "fixed") return cfg.fixed_action;
+
     double best_value = std::numeric_limits<double>::lowest();
     int best_action = -1;
     int crt = -1;
@@ -208,7 +274,7 @@ private:
     // std::cout<<"iteration : "<<iteration<<"\n";
     int i = 0;
     State* res = &node;
-    State* r = &node;  // was read before being set
+    State* r = &node;  // released code reads this pointer uninitialised (clang traps on it)
     while (!r->terminal() && i < search_length_limit)
     {
       r = res;
@@ -294,8 +360,13 @@ private:
 
     /* set explored child with parameters */
     picked_child.reward = reward;
-    picked_child.R = x86_int_cast(get_R(picked_child));  
+    picked_child.R = cfg.fix_reward ? get_R(picked_child) : x86_int_cast(get_R(picked_child));
     picked_child.visited++;
+    ++n_evals;
+    if (imple.get_reward() < best_seen) best_seen = imple.get_reward();
+    std::cout << "EVAL it=" << iteration << " depth=" << depth << " action=" << action
+              << " delay=" << imple.get_reward() << " R=" << picked_child.R
+              << " best_so_far=" << best_seen << "\n";
 
     return &picked_child;
   }
@@ -339,7 +410,11 @@ private:
 
 private:
   Implement& imple;
-  MCTS_params const& param;
+  MCTS_params param;   // released code keeps a const& to the caller's defaults
+  ExpCfg cfg;
+  std::mt19937 rng;
+  int n_evals {0};
+  double best_seen = std::numeric_limits<double>::max();
   DictState state_ntk;
   VecSequence sequence;
   State root;

@@ -1,0 +1,16 @@
+bench,reward,variant,seed,best,evals,ok,n_wire_sta,mismatch
+log2,w,dp,0,19984.7,1,True,1,0
+log2,w,dp_repair,0,8723.07,1,True,1,0
+log2,w,fixed_a0,0,8544.27,2,True,2,0
+log2,w,fixed_a1,0,7821.45,10,True,10,0
+log2,w,fixed_a2,0,8036.51,10,True,10,0
+log2,w,fixed_a3,0,8379.52,10,True,10,0
+log2,w,random,1,7715.74,33,True,33,0
+log2,w,mcts_orig,1,7607.73,64,True,64,0
+log2,w,mcts_fixed_c1,1,7821.45,61,True,62,0
+log2,w,random,2,7565.94,41,True,41,0
+log2,w,mcts_orig,2,7691.88,47,True,47,0
+log2,w,mcts_fixed_c1,2,7650.71,57,True,58,0
+log2,w,random,3,7689.52,34,True,34,0
+log2,w,mcts_orig,3,7607.67,43,True,43,0
+log2,w,mcts_fixed_c1,3,7607.67,57,True,58,0

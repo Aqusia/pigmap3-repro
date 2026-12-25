@@ -1,0 +1,1 @@
+for b in bar sin arbiter voter square multiplier log2 mem_ctrl; do (env NAME=${b}_dm WORK=/work /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init /work/scripts/place_and2.tcl > /work/bench/${b}_dm.place.log 2>&1; echo $b $?) & done; wait

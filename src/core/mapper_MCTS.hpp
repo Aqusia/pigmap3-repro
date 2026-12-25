@@ -32,6 +32,8 @@
 
 #pragma once
 
+#include <random>
+#include <set>
 #include <mockturtle/algorithms/mapper.hpp>
 #include "MCTS.hpp"
 #include "MapUCT.hpp"
@@ -855,6 +857,24 @@ public:
     init_nodes();
   }
 
+  /* Added for the experiment: delay of the starting state M0 (no supergate
+     committed yet, every node on a temporary cell), measured exactly like
+     forward() measures every other state. Call reinit() afterwards. */
+  double evaluate_initial(bool with_repair = false)
+  {
+    if (!compute_mapping<false>()) std::cerr << "delay mapping flow failed\n";
+    terminated();
+    compute_rest_mapping<false>();
+    // same whole-network exact-area pass that forward() runs once >60% is committed
+    if (with_repair && repair()) std::cout << "netlist repaired\n";
+    auto [res, old2new] = initialize_map_network();
+    insert_buffers();
+    finalize_cover<map_ntk_t>(res, old2new);
+    auto [d, a] = compute_reward(res);
+    _terminal = false;
+    return d;
+  }
+
   double take_action(int choice, int const& depth = 0)
   {
     if ( choice < 0 ) 
@@ -1255,6 +1275,34 @@ public:
     // double reward_delay, reward_area;
     // phyLS::stime_of_res(lib_file, filename, get_written_netlist_position(res), reward_delay, reward_area);
     auto [reward_delay, reward_area] = phyLS::stime(lib_file, filename);
+    // experiment switch: PIGMAP_WIRE_LIB = liberty with a wire_load model -> use the
+    // (released but commented-out) placement-aware STA: per net, cap += wire_cap * max HPWL
+    // between driver and fanout at Poracle coordinates. Prints both; the wire delay drives search.
+    if (const char* wl = std::getenv("PIGMAP_WIRE_LIB"); wl && *wl) {
+      double wd = 0, wa = 0;
+      phyLS::stime_of_res(wl, filename, get_written_netlist_position(res), wd, wa);
+      std::cout << "WIRE_STA nowire=" << reward_delay << " wire=" << wd << "\n";
+      if (wd < 1e100) reward_delay = wd;
+      else std::cerr << "WIRE_STA size mismatch, falling back to no-wire delay\n";
+    }
+    // experiment switch: PIGMAP_REWARD_CMD = external scorer, called as `<cmd> <netlist>`; its last stdout
+    // line is the delay used as reward (e.g. Poracle positions + OpenROAD repair_design/repair_timing STA).
+    if (const char* rc = std::getenv("PIGMAP_REWARD_CMD"); rc && *rc) {
+      std::string cmd = std::string(rc) + " " + filename;
+      double ext = -1;
+      if (FILE* pp = popen(cmd.c_str(), "r")) {
+        char buf[512];
+        while (fgets(buf, sizeof buf, pp)) {
+          char* end = nullptr;
+          double v = std::strtod(buf, &end);
+          if (end != buf) ext = v;
+        }
+        pclose(pp);
+      }
+      std::cout << "EXT_STA nowire=" << reward_delay << " ext=" << ext << "\n";
+      if (ext > 0) reward_delay = ext;
+      else std::cerr << "EXT_STA failed, falling back to no-wire delay\n";
+    }
     std::stringstream state;
     state << fmt::format("Delay reward = {:>12.2f}  Area reward = {:>12.2f}\n", reward_delay, reward_area);
     std::cout<<state.str();
@@ -1285,16 +1333,26 @@ public:
 
   bool is_fixed(uint32_t index) const { return !fixed.empty() && fixed[index].gate != nullptr; }
 
-  /* AIG nodes covered by a cut (root included). search_pins() only records nodes that touch a leaf. */
+  /* AIG nodes covered by a cut (root included). search_pins() only records nodes that touch a leaf.
+     Empty if the leaves do not separate the root from the inputs: cut enumeration drops leaves the function
+     does not depend on, and what such a cell covers is undefined (a walk would run down to the inputs). */
   std::vector<uint32_t> cut_cone(uint32_t root, cut_t const& cut) const {
-    std::vector<uint32_t> cone{root};
-    for (size_t i = 0; i < cone.size(); ++i) {
-      ntk.foreach_fanin(ntk.index_to_node(cone[i]), [&](auto const& f) {
-        uint32_t const c = ntk.node_to_index(ntk.get_node(f));
-        if (ntk.is_constant(ntk.get_node(f)) || std::find(cut.begin(), cut.end(), c) != cut.end()) return;
-        if (std::find(cone.begin(), cone.end(), c) == cone.end()) cone.push_back(c);
+    std::vector<uint32_t> cone{root}, stack{root};
+    bool closed = true;
+    while (closed && !stack.empty()) {
+      uint32_t const top = stack.back();
+      stack.pop_back();
+      ntk.foreach_fanin(ntk.index_to_node(top), [&](auto const& f) {
+        auto const child = ntk.get_node(f);
+        uint32_t const c = ntk.node_to_index(child);
+        if (ntk.is_constant(child) || std::find(cut.begin(), cut.end(), c) != cut.end()) return;
+        if (ntk.is_ci(child)) closed = false;
+        if (std::find(cone.begin(), cone.end(), c) != cone.end()) return;
+        cone.push_back(c);
+        stack.push_back(c);
       });
     }
+    if (!closed) cone.clear();
     return cone;
   }
 
@@ -1344,7 +1402,7 @@ public:
       if (!critical[index]) return;
       uint32_t cut_index = 0;
       for (auto& cut : cuts.cuts(index)) {
-        if (!(*cut)->data.ignore) {
+        if (!(*cut)->data.ignore && !open_cuts.count(cut)) {
           auto const& match = matches[index][(*cut)->data.match_index];
           for (uint8_t phase = 0; phase < 2; ++phase) {
             if (match.supergates[phase] == nullptr) continue;
@@ -1474,6 +1532,27 @@ public:
     return d;
   }
 
+  /* cp of Algorithm 1: AIG nodes on the slowest paths of the netlist evaluated last */
+  void track_critical_nodes(double critical_ratio) {
+    critical.assign(ntk.size(), 0);
+    std::vector<uint32_t> aig_node;
+    auto const pos = get_written_netlist_position(eventual_res, &aig_node);
+    for (int i : phyLS::critical_path_objects(lib_file, ps.result_dir + "/temp.v", pos, critical_ratio))
+      if (aig_node[i] && !ntk.is_ci(ntk.index_to_node(aig_node[i]))) critical[aig_node[i]] = 1;
+  }
+
+  uint32_t cone_overlap(paper_candidate const& c, std::vector<uint32_t>& roots) const {
+    roots.clear();
+    auto const& cone = cuts.cuts(c.index)[c.cut_index].pins;
+    for (uint32_t i = 0; i < fixed.size(); ++i) {
+      if (fixed[i].gate == nullptr) continue;
+      auto const& other = cuts.cuts(i)[fixed[i].cut_index].pins;
+      if (std::any_of(cone.begin(), cone.end(), [&](auto p) { return std::find(other.begin(), other.end(), p) != other.end(); }))
+        roots.push_back(i);
+    }
+    return roots.size();
+  }
+
  public:
   /* Algorithm 1, lines 2-11. Returns D_0, the delay of the all-temporary mapping M_0. */
   double paper_initialize(double critical_ratio) {
@@ -1482,7 +1561,13 @@ public:
     compute_matches();
     ntk.foreach_gate([&](auto const& n) {
       for (auto& cut : cuts.cuts(ntk.node_to_index(n)))
-        if (!(*cut)->data.ignore) cut->pins = cut_cone(ntk.node_to_index(n), *cut);
+        if (!(*cut)->data.ignore) {
+          cut->pins = cut_cone(ntk.node_to_index(n), *cut);
+          if (cut->pins.empty()) {
+            open_cuts.insert(cut);
+            cut->pins = {static_cast<uint32_t>(ntk.node_to_index(n))};
+          }
+        }
     });
     fanouts.assign(ntk.size(), {});
     ntk.foreach_gate([&](auto const& n) {
@@ -1502,16 +1587,13 @@ public:
     if (!phyLS::has_wire_load(lib_file))
       std::cerr << "[w] " << lib_file << " has no wire_load group: wires are ignored. "
                 << "Use scripts/add_wire_load.py.\n";
-    std::vector<uint32_t> aig_node;
-    auto const pos = get_written_netlist_position(eventual_res, &aig_node);
-    for (int i : phyLS::critical_path_objects(lib_file, ps.result_dir + "/temp.v", pos, critical_ratio))
-      if (aig_node[i] && !ntk.is_ci(ntk.index_to_node(aig_node[i]))) critical[aig_node[i]] = 1;
+    track_critical_nodes(critical_ratio);
 
     collect_candidates();
     paper_reset();
     std::cout << "PAPER nodes=" << ntk.num_gates()
               << " critical=" << std::count(critical.begin(), critical.end(), 1)
-              << " candidates=" << initial_candidates.size() << " initial_delay=" << d0 << "\n";
+              << " candidates=" << initial_candidates.size() << " open_cuts=" << open_cuts.size() << " initial_delay=" << d0 << "\n";
     return d0;
   }
 
@@ -1574,10 +1656,46 @@ public:
     return placed_delay(build_netlist());
   }
 
-  /* replay the best recipe and write the netlist */
-  double paper_finish(std::vector<int> const& recipe) {
+  /* Experiment, not in the paper: hill climbing on single supergates, starting from `recipe`. A move
+     fixes one candidate of a currently critical node (cells it overlaps are released) and is kept if the
+     completed netlist gets faster, or stays as fast without growing. Critical nodes follow the netlist. */
+  void paper_refine(std::vector<int> const& recipe, uint32_t evaluations, double critical_ratio, uint32_t seed) {
     paper_reset();
     for (int a : recipe) paper_commit(a);
+    double best = paper_complete(), best_area = mapped_area;
+    std::mt19937 rng(seed);
+    std::vector<uint32_t> roots;
+    bool moved = true;
+    for (uint32_t e = 1; e <= evaluations; ++e) {
+      if (moved) {
+        track_critical_nodes(critical_ratio);
+        collect_candidates();
+      }
+      if (initial_candidates.empty()) break;
+      auto const& c = initial_candidates[std::uniform_int_distribution<size_t>(0, initial_candidates.size() - 1)(rng)];
+      auto const saved = fixed;
+      cone_overlap(c, roots);
+      for (auto r : roots) fixed[r] = paper_fixed{};
+      fixed[c.index] = paper_fixed{c.gate, c.cut_index, c.phase, c.pin_phase};
+      double const d = paper_complete();
+      moved = d < best - 1e-6 || (d < best + 1e-6 && mapped_area <= best_area + 1e-6);
+      if (moved) {
+        if (d < best - 1e-6) std::cout << "REFINE " << e << " delay=" << d << " area=" << mapped_area << "\n";
+        best = d;
+        best_area = mapped_area;
+      } else {
+        fixed = saved;
+      }
+    }
+    refined = true;
+  }
+
+  /* replay the best recipe and write the netlist */
+  double paper_finish(std::vector<int> const& recipe) {
+    if (!refined) {
+      paper_reset();
+      for (int a : recipe) paper_commit(a);
+    }
     double const d = paper_complete();
     if (!ps.best_result_file.empty()) write_verilog_with_binding(eventual_res, ps.best_result_file);
     uint32_t cells = 0;
@@ -1590,6 +1708,7 @@ public:
 
  private:
   std::vector<uint8_t> critical;                     // cp of Algorithm 1
+  std::set<cut_t const*> open_cuts;                  // cuts without a well-defined cone, not used by the search
   std::vector<uint8_t> covered;                      // AIG nodes inside a mapped supergate
   std::vector<paper_fixed> fixed;                    // M: supergates chosen by the search, by root node
   std::vector<std::vector<uint32_t>> fanouts;        // indices into np (POs follow the nodes)
@@ -1597,6 +1716,7 @@ public:
   std::vector<paper_candidate> initial_candidates;   // S_d, S_a, S_w, S_t hold the same supergates in
   std::vector<paper_candidate> candidates;           // four orders; one list, sorted when an action picks
   double mapped_area{0};
+  bool refined{false};                               // paper_refine() has set `fixed`
 
  public:
 #pragma endregion
@@ -3695,8 +3815,11 @@ void map_mcts(
     uct.evaluations = opt.evaluations;
     uct.length = opt.length;
     uct.seed = opt.seed;
+    uct.random = opt.policy == "random";
+    uct.completed_reward = opt.reward == "completed";
     MCTS::MapUCT search(p, uct);
     auto const recipe = search.run(d0);
+    if (opt.refine > 0) p.paper_refine(recipe, opt.refine, opt.critical_ratio, opt.seed);
     p.paper_finish(recipe);
     st.time_total = st.time_mapping + st.cut_enumeration_st.time_total;
     if (pst) *pst = st;

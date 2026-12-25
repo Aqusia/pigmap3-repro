@@ -1,0 +1,1482 @@
+{
+ "bar": {
+  "pool": 104,
+  "cands": {
+   "c00": {
+    "file": "runs6/bar_dm/nw/random_s3/R213.v",
+    "pos": "R213",
+    "mapper": 1775.85,
+    "sized_sta": 136.68
+   },
+   "c01": {
+    "file": "runs6/bar_dm/nw/random_s6/R3231.v",
+    "pos": "R3231",
+    "mapper": 1585.43,
+    "sized_sta": 138.5
+   },
+   "c02": {
+    "file": "runs6/bar_dm/nw/random_s3/R230.v",
+    "pos": "R230",
+    "mapper": 1444.76,
+    "sized_sta": 162.74
+   },
+   "c03": {
+    "file": "runs6/bar_dm/nw/random_s1/R1102.v",
+    "pos": "R1102",
+    "mapper": 1771.88,
+    "sized_sta": 138.51
+   },
+   "c04": {
+    "file": "runs6/bar_dm/nw/random_s2/R13.v",
+    "pos": "R13",
+    "mapper": 2631.74,
+    "sized_sta": 161.73
+   },
+   "c05": {
+    "file": "runs6/bar_dm/nw/random_s4/R31.v",
+    "pos": "R31",
+    "mapper": 2300.77,
+    "sized_sta": 140.43
+   },
+   "c06": {
+    "file": "runs6/bar_dm/nw/random_s3/R3332101.v",
+    "pos": "R3332101",
+    "mapper": 1757.82,
+    "sized_sta": 138.17
+   },
+   "c07": {
+    "file": "runs6/bar_dm/nw/random_s3/R21320.v",
+    "pos": "R21320",
+    "mapper": 1247.89,
+    "sized_sta": 146.73
+   },
+   "c08": {
+    "file": "runs6/bar_dm/nw/random_s2/R201.v",
+    "pos": "R201",
+    "mapper": 1776.18,
+    "sized_sta": 139.86
+   },
+   "c09": {
+    "file": "runs6/bar_dm/nw/random_s3/R333210.v",
+    "pos": "R333210",
+    "mapper": 1294.21,
+    "sized_sta": 147.54
+   },
+   "c10": {
+    "file": "runs6/bar_dm/nw/random_s2/R332.v",
+    "pos": "R332",
+    "mapper": 1775.85,
+    "sized_sta": 141.17
+   },
+   "c11": {
+    "file": "runs6/bar_dm/nw/random_s4/R32202.v",
+    "pos": "R32202",
+    "mapper": 1761.97,
+    "sized_sta": 137.1
+   },
+   "c12": {
+    "file": "runs6/bar_dm/nw/random_s2/R1112.v",
+    "pos": "R1112",
+    "mapper": 1966.06,
+    "sized_sta": 140.82
+   },
+   "c13": {
+    "file": "runs6/bar_dm/nw/random_s4/R1302.v",
+    "pos": "R1302",
+    "mapper": 1776.37,
+    "sized_sta": 139.65
+   },
+   "c14": {
+    "file": "runs6/bar_dm/nw/random_s1/R322.v",
+    "pos": "R322",
+    "mapper": 2807.12,
+    "sized_sta": 171.53
+   },
+   "c15": {
+    "file": "runs6/bar_dm/nw/random_s2/R13301.v",
+    "pos": "R13301",
+    "mapper": 1757.81,
+    "sized_sta": 140.2
+   },
+   "c16": {
+    "file": "runs6/bar_dm/nw/random_s6/R1220.v",
+    "pos": "R1220",
+    "mapper": 1247.9,
+    "sized_sta": 148.1
+   },
+   "c17": {
+    "file": "runs6/bar_dm/nw/random_s1/R21201.v",
+    "pos": "R21201",
+    "mapper": 1757.8,
+    "sized_sta": 141.26
+   },
+   "c18": {
+    "file": "runs6/bar_dm/nw/random_s5/R3110.v",
+    "pos": "R3110",
+    "mapper": 1292.26,
+    "sized_sta": 144.64
+   },
+   "c19": {
+    "file": "runs6/bar_dm/nw/random_s2/R111221301.v",
+    "pos": "R111221301",
+    "mapper": 1771.81,
+    "sized_sta": 137.29
+   },
+   "c20": {
+    "file": "runs6/bar_dm/nw/random_s4/R31203.v",
+    "pos": "R31203",
+    "mapper": 1757.81,
+    "sized_sta": 137.57
+   },
+   "c21": {
+    "file": "runs6/bar_dm/nw/random_s5/R31.v",
+    "pos": "R31",
+    "mapper": 2306.54,
+    "sized_sta": 146.51
+   },
+   "c22": {
+    "file": "runs6/bar_dm/nw/random_s1/R3223.v",
+    "pos": "R3223",
+    "mapper": 2213.06,
+    "sized_sta": 139.51
+   },
+   "c23": {
+    "file": "runs6/bar_dm/nw/random_s2/R22.v",
+    "pos": "R22",
+    "mapper": 2837.8,
+    "sized_sta": 158.92
+   },
+   "c24": {
+    "file": "runs6/bar_dm/nw/random_s5/R3223331102.v",
+    "pos": "R3223331102",
+    "mapper": 1757.8,
+    "sized_sta": 139.91
+   },
+   "c25": {
+    "file": "runs6/bar_dm/nw/random_s1/R21.v",
+    "pos": "R21",
+    "mapper": 2284.54,
+    "sized_sta": 147.68
+   },
+   "c26": {
+    "file": "runs6/bar_dm/nw/random_s2/R22311.v",
+    "pos": "R22311",
+    "mapper": 1771.88,
+    "sized_sta": 140.35
+   },
+   "c27": {
+    "file": "runs6/bar_dm/nw/random_s3/R33321.v",
+    "pos": "R33321",
+    "mapper": 1496.5,
+    "sized_sta": 139.81
+   },
+   "c28": {
+    "file": "runs6/bar_dm/nw/random_s4/R32110.v",
+    "pos": "R32110",
+    "mapper": 1223.43,
+    "sized_sta": 145.79
+   },
+   "c29": {
+    "file": "runs6/bar_dm/nw/random_s5/R322333110.v",
+    "pos": "R322333110",
+    "mapper": 1317.47,
+    "sized_sta": 146.56
+   }
+  }
+ },
+ "sin": {
+  "pool": 328,
+  "cands": {
+   "c00": {
+    "file": "runs6/sin_dm/nw/random_s4/R13222321.v",
+    "pos": "R13222321",
+    "mapper": 3149.36,
+    "sized_sta": 1978.84
+   },
+   "c01": {
+    "file": "runs6/sin_dm/nw/random_s4/R31203003.v",
+    "pos": "R31203003",
+    "mapper": 3546.56,
+    "sized_sta": 1899.77
+   },
+   "c02": {
+    "file": "runs6/sin_dm/nw/random_s1/R032120130.v",
+    "pos": "R032120130",
+    "mapper": 3567.24,
+    "sized_sta": 1929.69
+   },
+   "c03": {
+    "file": "runs6/sin_dm/nw/random_s2/R331110122.v",
+    "pos": "R331110122",
+    "mapper": 3551.55,
+    "sized_sta": 1917.84
+   },
+   "c04": {
+    "file": "runs6/sin_dm/nw/random_s5/R320.v",
+    "pos": "R320",
+    "mapper": 2820.33,
+    "sized_sta": 1828.52
+   },
+   "c05": {
+    "file": "runs6/sin_dm/nw/random_s5/R201.v",
+    "pos": "R201",
+    "mapper": 3882.06,
+    "sized_sta": 1925.09
+   },
+   "c06": {
+    "file": "runs6/sin_dm/nw/random_s4/R31102.v",
+    "pos": "R31102",
+    "mapper": 3739.88,
+    "sized_sta": 1916.89
+   },
+   "c07": {
+    "file": "runs6/sin_dm/nw/random_s3/R222.v",
+    "pos": "R222",
+    "mapper": 2732.09,
+    "sized_sta": 1953.57
+   },
+   "c08": {
+    "file": "runs6/sin_dm/nw/random_s5/R1120103.v",
+    "pos": "R1120103",
+    "mapper": 3558.4,
+    "sized_sta": 1919.93
+   },
+   "c09": {
+    "file": "runs6/sin_dm/nw/random_s3/R312312210.v",
+    "pos": "R312312210",
+    "mapper": 3578.98,
+    "sized_sta": 1931.16
+   },
+   "c10": {
+    "file": "runs6/sin_dm/nw/random_s6/R22012.v",
+    "pos": "R22012",
+    "mapper": 3674.05,
+    "sized_sta": 1899.28
+   },
+   "c11": {
+    "file": "runs6/sin_dm/nw/random_s2/R213102133.v",
+    "pos": "R213102133",
+    "mapper": 3574.36,
+    "sized_sta": 1877.0
+   },
+   "c12": {
+    "file": "runs6/sin_dm/nw/random_s5/R313213201.v",
+    "pos": "R313213201",
+    "mapper": 3601.16,
+    "sized_sta": 1909.12
+   },
+   "c13": {
+    "file": "runs6/sin_dm/nw/random_s2/R11120.v",
+    "pos": "R11120",
+    "mapper": 2938.16,
+    "sized_sta": 1894.25
+   },
+   "c14": {
+    "file": "runs6/sin_dm/nw/random_s3/R2132030.v",
+    "pos": "R2132030",
+    "mapper": 3684.92,
+    "sized_sta": 1919.26
+   },
+   "c15": {
+    "file": "runs6/sin_dm/nw/random_s1/R303101.v",
+    "pos": "R303101",
+    "mapper": 3552.04,
+    "sized_sta": 1905.06
+   },
+   "c16": {
+    "file": "runs6/sin_dm/nw/random_s6/R3112220.v",
+    "pos": "R3112220",
+    "mapper": 3542.91,
+    "sized_sta": 1959.7
+   },
+   "c17": {
+    "file": "runs6/sin_dm/nw/random_s2/R33111.v",
+    "pos": "R33111",
+    "mapper": 3832.43,
+    "sized_sta": 2074.1
+   },
+   "c18": {
+    "file": "runs6/sin_dm/nw/random_s5/R32331111.v",
+    "pos": "R32331111",
+    "mapper": 3213.59,
+    "sized_sta": 1945.17
+   },
+   "c19": {
+    "file": "runs6/sin_dm/nw/random_s6/R2323100.v",
+    "pos": "R2323100",
+    "mapper": 3567.59,
+    "sized_sta": 1919.37
+   },
+   "c20": {
+    "file": "runs6/sin_dm/nw/random_s2/R111202123.v",
+    "pos": "R111202123",
+    "mapper": 3556.66,
+    "sized_sta": 1900.28
+   },
+   "c21": {
+    "file": "runs6/sin_dm/nw/random_s3/R222310.v",
+    "pos": "R222310",
+    "mapper": 3364.52,
+    "sized_sta": 1929.34
+   },
+   "c22": {
+    "file": "runs6/sin_dm/nw/random_s1/R3031011310.v",
+    "pos": "R3031011310",
+    "mapper": 3551.91,
+    "sized_sta": 1894.2
+   },
+   "c23": {
+    "file": "runs6/sin_dm/nw/random_s1/R2.v",
+    "pos": "R2",
+    "mapper": 3432.17,
+    "sized_sta": 1883.98
+   },
+   "c24": {
+    "file": "runs6/sin_dm/nw/random_s3/R2231111113.v",
+    "pos": "R2231111113",
+    "mapper": 3242.3,
+    "sized_sta": 1974.91
+   },
+   "c25": {
+    "file": "runs6/sin_dm/nw/random_s5/R1120.v",
+    "pos": "R1120",
+    "mapper": 3335.68,
+    "sized_sta": 1879.07
+   },
+   "c26": {
+    "file": "runs6/sin_dm/nw/random_s6/R212101.v",
+    "pos": "R212101",
+    "mapper": 3538.15,
+    "sized_sta": 1915.48
+   },
+   "c27": {
+    "file": "runs6/sin_dm/nw/random_s1/R31.v",
+    "pos": "R31",
+    "mapper": 2964.21,
+    "sized_sta": 1925.92
+   },
+   "c28": {
+    "file": "runs6/sin_dm/nw/random_s3/R3123122.v",
+    "pos": "R3123122",
+    "mapper": 3539.21,
+    "sized_sta": 1994.23
+   },
+   "c29": {
+    "file": "runs6/sin_dm/nw/random_s4/R3133330.v",
+    "pos": "R3133330",
+    "mapper": 3332.15,
+    "sized_sta": 1876.59
+   }
+  }
+ },
+ "arbiter": {
+  "pool": 97,
+  "cands": {
+   "c00": {
+    "file": "runs6/arbiter_dm/nw/random_s3/R2302.v",
+    "pos": "R2302",
+    "mapper": 742.689,
+    "sized_sta": 458.65
+   },
+   "c01": {
+    "file": "runs6/arbiter_dm/nw/random_s3/R333.v",
+    "pos": "R333",
+    "mapper": 879.502,
+    "sized_sta": 518.2
+   },
+   "c02": {
+    "file": "runs6/arbiter_dm/nw/random_s1/R1102.v",
+    "pos": "R1102",
+    "mapper": 741.435,
+    "sized_sta": 453.36
+   },
+   "c03": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R20.v",
+    "pos": "R20",
+    "mapper": 982.327,
+    "sized_sta": 574.05
+   },
+   "c04": {
+    "file": "runs6/arbiter_dm/nw/random_s4/R3211.v",
+    "pos": "R3211",
+    "mapper": 835.463,
+    "sized_sta": 476.68
+   },
+   "c05": {
+    "file": "runs6/arbiter_dm/nw/random_s4/R3120.v",
+    "pos": "R3120",
+    "mapper": 873.965,
+    "sized_sta": 535.91
+   },
+   "c06": {
+    "file": "runs6/arbiter_dm/nw/random_s3/R2310.v",
+    "pos": "R2310",
+    "mapper": 871.465,
+    "sized_sta": 529.07
+   },
+   "c07": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R223110.v",
+    "pos": "R223110",
+    "mapper": 783.544,
+    "sized_sta": 457.19
+   },
+   "c08": {
+    "file": "runs6/arbiter_dm/nw/random_s4/R312.v",
+    "pos": "R312",
+    "mapper": 829.496,
+    "sized_sta": 477.29
+   },
+   "c09": {
+    "file": "runs6/arbiter_dm/nw/random_s3/R2132.v",
+    "pos": "R2132",
+    "mapper": 840.057,
+    "sized_sta": 489.3
+   },
+   "c10": {
+    "file": "runs6/arbiter_dm/nw/random_s5/R322333.v",
+    "pos": "R322333",
+    "mapper": 839.881,
+    "sized_sta": 489.93
+   },
+   "c11": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R1112213.v",
+    "pos": "R1112213",
+    "mapper": 741.435,
+    "sized_sta": 453.36
+   },
+   "c12": {
+    "file": "runs6/arbiter_dm/nw/random_s4/R321.v",
+    "pos": "R321",
+    "mapper": 1026.39,
+    "sized_sta": 585.29
+   },
+   "c13": {
+    "file": "runs6/arbiter_dm/nw/random_s1/R322.v",
+    "pos": "R322",
+    "mapper": 920.564,
+    "sized_sta": 554.97
+   },
+   "c14": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R2231.v",
+    "pos": "R2231",
+    "mapper": 989.65,
+    "sized_sta": 593.6
+   },
+   "c15": {
+    "file": "runs6/arbiter_dm/nw/random_s6/R210.v",
+    "pos": "R210",
+    "mapper": 863.804,
+    "sized_sta": 526.89
+   },
+   "c16": {
+    "file": "runs6/arbiter_dm/nw/random_s1/R21201.v",
+    "pos": "R21201",
+    "mapper": 741.435,
+    "sized_sta": 453.36
+   },
+   "c17": {
+    "file": "runs6/arbiter_dm/nw/random_s6/R12.v",
+    "pos": "R12",
+    "mapper": 856.596,
+    "sized_sta": 514.35
+   },
+   "c18": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R13301.v",
+    "pos": "R13301",
+    "mapper": 741.435,
+    "sized_sta": 453.36
+   },
+   "c19": {
+    "file": "runs6/arbiter_dm/nw/random_s4/R3220.v",
+    "pos": "R3220",
+    "mapper": 984.399,
+    "sized_sta": 598.63
+   },
+   "c20": {
+    "file": "runs6/arbiter_dm/nw/random_s1/R3223.v",
+    "pos": "R3223",
+    "mapper": 783.187,
+    "sized_sta": 463.39
+   },
+   "c21": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R2231100.v",
+    "pos": "R2231100",
+    "mapper": 741.435,
+    "sized_sta": 453.36
+   },
+   "c22": {
+    "file": "runs6/arbiter_dm/nw/random_s6/R122.v",
+    "pos": "R122",
+    "mapper": 823.76,
+    "sized_sta": 483.11
+   },
+   "c23": {
+    "file": "runs6/arbiter_dm/nw/random_s1/R21.v",
+    "pos": "R21",
+    "mapper": 1032.45,
+    "sized_sta": 587.65
+   },
+   "c24": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R33203.v",
+    "pos": "R33203",
+    "mapper": 741.435,
+    "sized_sta": 453.36
+   },
+   "c25": {
+    "file": "runs6/arbiter_dm/nw/random_s4/R31.v",
+    "pos": "R31",
+    "mapper": 1035.06,
+    "sized_sta": 552.14
+   },
+   "c26": {
+    "file": "runs6/arbiter_dm/nw/random_s6/R21210.v",
+    "pos": "R21210",
+    "mapper": 783.544,
+    "sized_sta": 456.76
+   },
+   "c27": {
+    "file": "runs6/arbiter_dm/nw/random_s6/R220.v",
+    "pos": "R220",
+    "mapper": 983.676,
+    "sized_sta": 599.36
+   },
+   "c28": {
+    "file": "runs6/arbiter_dm/nw/random_s3/R33321.v",
+    "pos": "R33321",
+    "mapper": 1013.24,
+    "sized_sta": 597.36
+   },
+   "c29": {
+    "file": "runs6/arbiter_dm/nw/random_s2/R332.v",
+    "pos": "R332",
+    "mapper": 696.198,
+    "sized_sta": 456.87
+   }
+  }
+ },
+ "voter": {
+  "pool": 120,
+  "cands": {
+   "c00": {
+    "file": "runs6/voter_dm/nw/random_s6/R21210.v",
+    "pos": "R21210",
+    "mapper": 880.187,
+    "sized_sta": 655.45
+   },
+   "c01": {
+    "file": "runs6/voter_dm/nw/random_s2/R3320.v",
+    "pos": "R3320",
+    "mapper": 872.504,
+    "sized_sta": 630.83
+   },
+   "c02": {
+    "file": "runs6/voter_dm/nw/random_s6/R122.v",
+    "pos": "R122",
+    "mapper": 849.332,
+    "sized_sta": 604.67
+   },
+   "c03": {
+    "file": "runs6/voter_dm/nw/random_s6/R3231.v",
+    "pos": "R3231",
+    "mapper": 855.212,
+    "sized_sta": 638.48
+   },
+   "c04": {
+    "file": "runs6/voter_dm/nw/random_s3/R2132.v",
+    "pos": "R2132",
+    "mapper": 905.578,
+    "sized_sta": 621.35
+   },
+   "c05": {
+    "file": "runs6/voter_dm/nw/random_s1/R110.v",
+    "pos": "R110",
+    "mapper": 847.208,
+    "sized_sta": 611.73
+   },
+   "c06": {
+    "file": "runs6/voter_dm/nw/random_s2/R1112213.v",
+    "pos": "R1112213",
+    "mapper": 907.942,
+    "sized_sta": 656.54
+   },
+   "c07": {
+    "file": "runs6/voter_dm/nw/random_s3/R333210.v",
+    "pos": "R333210",
+    "mapper": 876.901,
+    "sized_sta": 617.43
+   },
+   "c08": {
+    "file": "runs6/voter_dm/nw/random_s3/R333.v",
+    "pos": "R333",
+    "mapper": 836.788,
+    "sized_sta": 624.08
+   },
+   "c09": {
+    "file": "runs6/voter_dm/nw/random_s3/R21.v",
+    "pos": "R21",
+    "mapper": 858.995,
+    "sized_sta": 622.28
+   },
+   "c10": {
+    "file": "runs6/voter_dm/nw/random_s6/R13.v",
+    "pos": "R13",
+    "mapper": 848.981,
+    "sized_sta": 617.31
+   },
+   "c11": {
+    "file": "runs6/voter_dm/nw/random_s6/R212.v",
+    "pos": "R212",
+    "mapper": 851.956,
+    "sized_sta": 618.1
+   },
+   "c12": {
+    "file": "runs6/voter_dm/nw/random_s2/R1330.v",
+    "pos": "R1330",
+    "mapper": 877.329,
+    "sized_sta": 615.37
+   },
+   "c13": {
+    "file": "runs6/voter_dm/nw/random_s3/R23102.v",
+    "pos": "R23102",
+    "mapper": 905.299,
+    "sized_sta": 639.15
+   },
+   "c14": {
+    "file": "runs6/voter_dm/nw/random_s2/R22311.v",
+    "pos": "R22311",
+    "mapper": 889.517,
+    "sized_sta": 634.14
+   },
+   "c15": {
+    "file": "runs6/voter_dm/nw/random_s4/R321.v",
+    "pos": "R321",
+    "mapper": 879.334,
+    "sized_sta": 629.48
+   },
+   "c16": {
+    "file": "runs6/voter_dm/nw/random_s2/R103.v",
+    "pos": "R103",
+    "mapper": 914.382,
+    "sized_sta": 639.89
+   },
+   "c17": {
+    "file": "runs6/voter_dm/nw/random_s3/R33321.v",
+    "pos": "R33321",
+    "mapper": 858.514,
+    "sized_sta": 649.91
+   },
+   "c18": {
+    "file": "runs6/voter_dm/nw/random_s1/R32.v",
+    "pos": "R32",
+    "mapper": 1144.92,
+    "sized_sta": 693.13
+   },
+   "c19": {
+    "file": "runs6/voter_dm/nw/random_s2/R13.v",
+    "pos": "R13",
+    "mapper": 842.325,
+    "sized_sta": 622.15
+   },
+   "c20": {
+    "file": "runs6/voter_dm/nw/random_s6/R130.v",
+    "pos": "R130",
+    "mapper": 841.903,
+    "sized_sta": 588.19
+   },
+   "c21": {
+    "file": "runs6/voter_dm/nw/random_s6/R12.v",
+    "pos": "R12",
+    "mapper": 862.305,
+    "sized_sta": 615.15
+   },
+   "c22": {
+    "file": "runs6/voter_dm/nw/random_s1/R2120.v",
+    "pos": "R2120",
+    "mapper": 879.197,
+    "sized_sta": 609.9
+   },
+   "c23": {
+    "file": "runs6/voter_dm/nw/random_s4/R32202.v",
+    "pos": "R32202",
+    "mapper": 898.314,
+    "sized_sta": 638.64
+   },
+   "c24": {
+    "file": "runs6/voter_dm/nw/random_s2/R111221.v",
+    "pos": "R111221",
+    "mapper": 897.638,
+    "sized_sta": 649.68
+   },
+   "c25": {
+    "file": "runs6/voter_dm/nw/random_s4/R1302.v",
+    "pos": "R1302",
+    "mapper": 901.666,
+    "sized_sta": 641.8
+   },
+   "c26": {
+    "file": "runs6/voter_dm/nw/random_s5/R32233.v",
+    "pos": "R32233",
+    "mapper": 883.603,
+    "sized_sta": 658.71
+   },
+   "c27": {
+    "file": "runs6/voter_dm/nw/random_s4/R321102.v",
+    "pos": "R321102",
+    "mapper": 908.055,
+    "sized_sta": 644.85
+   },
+   "c28": {
+    "file": "runs6/voter_dm/nw/random_s1/R322.v",
+    "pos": "R322",
+    "mapper": 868.524,
+    "sized_sta": 628.69
+   },
+   "c29": {
+    "file": "runs6/voter_dm/nw/random_s2/R13301.v",
+    "pos": "R13301",
+    "mapper": 914.041,
+    "sized_sta": 640.79
+   }
+  }
+ },
+ "square": {
+  "pool": 112,
+  "cands": {
+   "c00": {
+    "file": "runs6/square_dm/nw/random_s6/R3231332.v",
+    "pos": "R3231332",
+    "mapper": 1666.52,
+    "sized_sta": 1342.73
+   },
+   "c01": {
+    "file": "runs6/square_dm/nw/random_s2/R33203.v",
+    "pos": "R33203",
+    "mapper": 1664.62,
+    "sized_sta": 1339.82
+   },
+   "c02": {
+    "file": "runs6/square_dm/nw/random_s6/R2101.v",
+    "pos": "R2101",
+    "mapper": 1658.03,
+    "sized_sta": 1342.42
+   },
+   "c03": {
+    "file": "runs6/square_dm/nw/random_s3/R21320.v",
+    "pos": "R21320",
+    "mapper": 1832.31,
+    "sized_sta": 1552.58
+   },
+   "c04": {
+    "file": "runs6/square_dm/nw/random_s1/R1102.v",
+    "pos": "R1102",
+    "mapper": 1664.42,
+    "sized_sta": 1340.52
+   },
+   "c05": {
+    "file": "runs6/square_dm/nw/random_s2/R111221301.v",
+    "pos": "R111221301",
+    "mapper": 1679.1,
+    "sized_sta": 1339.08
+   },
+   "c06": {
+    "file": "runs6/square_dm/nw/random_s3/R3332101.v",
+    "pos": "R3332101",
+    "mapper": 1666.52,
+    "sized_sta": 1340.55
+   },
+   "c07": {
+    "file": "runs6/square_dm/nw/random_s3/R3332.v",
+    "pos": "R3332",
+    "mapper": 1666.51,
+    "sized_sta": 1339.33
+   },
+   "c08": {
+    "file": "runs6/square_dm/nw/random_s3/R213.v",
+    "pos": "R213",
+    "mapper": 1642.87,
+    "sized_sta": 1345.34
+   },
+   "c09": {
+    "file": "runs6/square_dm/nw/random_s6/R21210.v",
+    "pos": "R21210",
+    "mapper": 1664.78,
+    "sized_sta": 1412.98
+   },
+   "c10": {
+    "file": "runs6/square_dm/nw/random_s2/R20.v",
+    "pos": "R20",
+    "mapper": 1935.4,
+    "sized_sta": 1587.1
+   },
+   "c11": {
+    "file": "runs6/square_dm/nw/random_s3/R333.v",
+    "pos": "R333",
+    "mapper": 1830.8,
+    "sized_sta": 1476.32
+   },
+   "c12": {
+    "file": "runs6/square_dm/nw/random_s2/R2231100.v",
+    "pos": "R2231100",
+    "mapper": 1666.51,
+    "sized_sta": 1338.02
+   },
+   "c13": {
+    "file": "runs6/square_dm/nw/random_s4/R32110.v",
+    "pos": "R32110",
+    "mapper": 1732.75,
+    "sized_sta": 1504.53
+   },
+   "c14": {
+    "file": "runs6/square_dm/nw/random_s2/R111.v",
+    "pos": "R111",
+    "mapper": 1908.36,
+    "sized_sta": 1358.03
+   },
+   "c15": {
+    "file": "runs6/square_dm/nw/random_s3/R333210.v",
+    "pos": "R333210",
+    "mapper": 1844.22,
+    "sized_sta": 1554.36
+   },
+   "c16": {
+    "file": "runs6/square_dm/nw/random_s1/R322.v",
+    "pos": "R322",
+    "mapper": 1955.23,
+    "sized_sta": 1592.55
+   },
+   "c17": {
+    "file": "runs6/square_dm/nw/random_s2/R1330.v",
+    "pos": "R1330",
+    "mapper": 1816.35,
+    "sized_sta": 1532.4
+   },
+   "c18": {
+    "file": "runs6/square_dm/nw/random_s6/R12202.v",
+    "pos": "R12202",
+    "mapper": 1664.42,
+    "sized_sta": 1339.82
+   },
+   "c19": {
+    "file": "runs6/square_dm/nw/random_s1/R21201.v",
+    "pos": "R21201",
+    "mapper": 1664.42,
+    "sized_sta": 1340.08
+   },
+   "c20": {
+    "file": "runs6/square_dm/nw/random_s5/R03.v",
+    "pos": "R03",
+    "mapper": 1666.71,
+    "sized_sta": 1338.67
+   },
+   "c21": {
+    "file": "runs6/square_dm/nw/random_s2/R11122130.v",
+    "pos": "R11122130",
+    "mapper": 1582.35,
+    "sized_sta": 1346.6
+   },
+   "c22": {
+    "file": "runs6/square_dm/nw/random_s4/R31.v",
+    "pos": "R31",
+    "mapper": 1607.48,
+    "sized_sta": 1323.9
+   },
+   "c23": {
+    "file": "runs6/square_dm/nw/random_s4/R32202.v",
+    "pos": "R32202",
+    "mapper": 1664.42,
+    "sized_sta": 1341.96
+   },
+   "c24": {
+    "file": "runs6/square_dm/nw/random_s1/R3223.v",
+    "pos": "R3223",
+    "mapper": 1653.4,
+    "sized_sta": 1370.98
+   },
+   "c25": {
+    "file": "runs6/square_dm/nw/random_s2/R201.v",
+    "pos": "R201",
+    "mapper": 1666.72,
+    "sized_sta": 1337.63
+   },
+   "c26": {
+    "file": "runs6/square_dm/nw/random_s6/R12.v",
+    "pos": "R12",
+    "mapper": 1852.67,
+    "sized_sta": 1485.83
+   },
+   "c27": {
+    "file": "runs6/square_dm/nw/random_s1/R21.v",
+    "pos": "R21",
+    "mapper": 1679.53,
+    "sized_sta": 1373.41
+   },
+   "c28": {
+    "file": "runs6/square_dm/nw/random_s2/R2231.v",
+    "pos": "R2231",
+    "mapper": 1868.01,
+    "sized_sta": 1587.2
+   },
+   "c29": {
+    "file": "runs6/square_dm/nw/random_s3/R23102.v",
+    "pos": "R23102",
+    "mapper": 1658.03,
+    "sized_sta": 1342.58
+   }
+  }
+ },
+ "multiplier": {
+  "pool": 128,
+  "cands": {
+   "c00": {
+    "file": "runs6/multiplier_dm/nw/random_s5/R322333.v",
+    "pos": "R322333",
+    "mapper": 3679.62,
+    "sized_sta": 2195.12
+   },
+   "c01": {
+    "file": "runs6/multiplier_dm/nw/random_s5/R32233.v",
+    "pos": "R32233",
+    "mapper": 3898.5,
+    "sized_sta": 2203.44
+   },
+   "c02": {
+    "file": "runs6/multiplier_dm/nw/random_s6/R212.v",
+    "pos": "R212",
+    "mapper": 3990.1,
+    "sized_sta": 2175.5
+   },
+   "c03": {
+    "file": "runs6/multiplier_dm/nw/random_s3/R2132.v",
+    "pos": "R2132",
+    "mapper": 4117.22,
+    "sized_sta": 2189.15
+   },
+   "c04": {
+    "file": "runs6/multiplier_dm/nw/random_s1/R1102.v",
+    "pos": "R1102",
+    "mapper": 4273.29,
+    "sized_sta": 2296.97
+   },
+   "c05": {
+    "file": "runs6/multiplier_dm/nw/random_s2/R111221301.v",
+    "pos": "R111221301",
+    "mapper": 4187.74,
+    "sized_sta": 2312.92
+   },
+   "c06": {
+    "file": "runs6/multiplier_dm/nw/random_s3/R333210.v",
+    "pos": "R333210",
+    "mapper": 3525.09,
+    "sized_sta": 2265.63
+   },
+   "c07": {
+    "file": "runs6/multiplier_dm/nw/random_s3/R333.v",
+    "pos": "R333",
+    "mapper": 3655.86,
+    "sized_sta": 2160.51
+   },
+   "c08": {
+    "file": "runs6/multiplier_dm/nw/random_s3/R21.v",
+    "pos": "R21",
+    "mapper": 3375.69,
+    "sized_sta": 2231.74
+   },
+   "c09": {
+    "file": "runs6/multiplier_dm/nw/random_s6/R22.v",
+    "pos": "R22",
+    "mapper": 3820.52,
+    "sized_sta": 2124.55
+   },
+   "c10": {
+    "file": "runs6/multiplier_dm/nw/random_s5/R32233311.v",
+    "pos": "R32233311",
+    "mapper": 3717.83,
+    "sized_sta": 2309.45
+   },
+   "c11": {
+    "file": "runs6/multiplier_dm/nw/random_s6/R12202.v",
+    "pos": "R12202",
+    "mapper": 4264.09,
+    "sized_sta": 2327.26
+   },
+   "c12": {
+    "file": "runs6/multiplier_dm/nw/random_s2/R20.v",
+    "pos": "R20",
+    "mapper": 3277.45,
+    "sized_sta": 2228.79
+   },
+   "c13": {
+    "file": "runs6/multiplier_dm/nw/random_s3/R23102.v",
+    "pos": "R23102",
+    "mapper": 4260.36,
+    "sized_sta": 2310.5
+   },
+   "c14": {
+    "file": "runs6/multiplier_dm/nw/random_s2/R2231100.v",
+    "pos": "R2231100",
+    "mapper": 4274.72,
+    "sized_sta": 2304.6
+   },
+   "c15": {
+    "file": "runs6/multiplier_dm/nw/random_s4/R3120.v",
+    "pos": "R3120",
+    "mapper": 3438.57,
+    "sized_sta": 2155.19
+   },
+   "c16": {
+    "file": "runs6/multiplier_dm/nw/random_s2/R111.v",
+    "pos": "R111",
+    "mapper": 3971.13,
+    "sized_sta": 2313.81
+   },
+   "c17": {
+    "file": "runs6/multiplier_dm/nw/random_s3/R33321.v",
+    "pos": "R33321",
+    "mapper": 3998.44,
+    "sized_sta": 2245.37
+   },
+   "c18": {
+    "file": "runs6/multiplier_dm/nw/random_s1/R322.v",
+    "pos": "R322",
+    "mapper": 3820.77,
+    "sized_sta": 2130.01
+   },
+   "c19": {
+    "file": "runs6/multiplier_dm/nw/random_s2/R1330.v",
+    "pos": "R1330",
+    "mapper": 3320.62,
+    "sized_sta": 2192.75
+   },
+   "c20": {
+    "file": "runs6/multiplier_dm/nw/random_s6/R1303.v",
+    "pos": "R1303",
+    "mapper": 4338.66,
+    "sized_sta": 2309.23
+   },
+   "c21": {
+    "file": "runs6/multiplier_dm/nw/random_s5/R3223.v",
+    "pos": "R3223",
+    "mapper": 3934.09,
+    "sized_sta": 2340.52
+   },
+   "c22": {
+    "file": "runs6/multiplier_dm/nw/random_s1/R21201.v",
+    "pos": "R21201",
+    "mapper": 4226.01,
+    "sized_sta": 2291.57
+   },
+   "c23": {
+    "file": "runs6/multiplier_dm/nw/random_s4/R32110.v",
+    "pos": "R32110",
+    "mapper": 3596.81,
+    "sized_sta": 2138.98
+   },
+   "c24": {
+    "file": "runs6/multiplier_dm/nw/random_s5/R3223331102.v",
+    "pos": "R3223331102",
+    "mapper": 4294.9,
+    "sized_sta": 2314.06
+   },
+   "c25": {
+    "file": "runs6/multiplier_dm/nw/random_s2/R11122130.v",
+    "pos": "R11122130",
+    "mapper": 3590.41,
+    "sized_sta": 2240.5
+   },
+   "c26": {
+    "file": "runs6/multiplier_dm/nw/random_s4/R130.v",
+    "pos": "R130",
+    "mapper": 3458.58,
+    "sized_sta": 2204.22
+   },
+   "c27": {
+    "file": "runs6/multiplier_dm/nw/random_s5/R301.v",
+    "pos": "R301",
+    "mapper": 4299.93,
+    "sized_sta": 2315.03
+   },
+   "c28": {
+    "file": "runs6/multiplier_dm/nw/random_s4/R321.v",
+    "pos": "R321",
+    "mapper": 3729.29,
+    "sized_sta": 2193.69
+   },
+   "c29": {
+    "file": "runs6/multiplier_dm/nw/random_s1/R3223.v",
+    "pos": "R3223",
+    "mapper": 3933.65,
+    "sized_sta": 2339.16
+   }
+  }
+ },
+ "log2": {
+  "pool": 139,
+  "cands": {
+   "c00": {
+    "file": "runs6/log2_dm/nw/random_s5/R2303.v",
+    "pos": "R2303",
+    "mapper": 10334.0,
+    "sized_sta": 3476.15
+   },
+   "c01": {
+    "file": "runs6/log2_dm/nw/random_s5/R3223331.v",
+    "pos": "R3223331",
+    "mapper": 7937.26,
+    "sized_sta": 3461.18
+   },
+   "c02": {
+    "file": "runs6/log2_dm/nw/random_s1/R212.v",
+    "pos": "R212",
+    "mapper": 7182.12,
+    "sized_sta": 3543.29
+   },
+   "c03": {
+    "file": "runs6/log2_dm/nw/random_s3/R3332.v",
+    "pos": "R3332",
+    "mapper": 10482.3,
+    "sized_sta": 3499.57
+   },
+   "c04": {
+    "file": "runs6/log2_dm/nw/random_s6/R2203.v",
+    "pos": "R2203",
+    "mapper": 10376.3,
+    "sized_sta": 3484.41
+   },
+   "c05": {
+    "file": "runs6/log2_dm/nw/random_s6/R212.v",
+    "pos": "R212",
+    "mapper": 6989.39,
+    "sized_sta": 3524.21
+   },
+   "c06": {
+    "file": "runs6/log2_dm/nw/random_s5/R322.v",
+    "pos": "R322",
+    "mapper": 6929.36,
+    "sized_sta": 3469.75
+   },
+   "c07": {
+    "file": "runs6/log2_dm/nw/random_s4/R31.v",
+    "pos": "R31",
+    "mapper": 7347.8,
+    "sized_sta": 3524.51
+   },
+   "c08": {
+    "file": "runs6/log2_dm/nw/random_s6/R210.v",
+    "pos": "R210",
+    "mapper": 7805.35,
+    "sized_sta": 3424.41
+   },
+   "c09": {
+    "file": "runs6/log2_dm/nw/random_s5/R10.v",
+    "pos": "R10",
+    "mapper": 6989.64,
+    "sized_sta": 3489.42
+   },
+   "c10": {
+    "file": "runs6/log2_dm/nw/random_s3/R213.v",
+    "pos": "R213",
+    "mapper": 9434.88,
+    "sized_sta": 3537.16
+   },
+   "c11": {
+    "file": "runs6/log2_dm/nw/random_s2/R111221301.v",
+    "pos": "R111221301",
+    "mapper": 10310.0,
+    "sized_sta": 3496.91
+   },
+   "c12": {
+    "file": "runs6/log2_dm/nw/random_s2/R13.v",
+    "pos": "R13",
+    "mapper": 6714.79,
+    "sized_sta": 3350.74
+   },
+   "c13": {
+    "file": "runs6/log2_dm/nw/random_s1/R322.v",
+    "pos": "R322",
+    "mapper": 6865.34,
+    "sized_sta": 3509.26
+   },
+   "c14": {
+    "file": "runs6/log2_dm/nw/random_s5/R230.v",
+    "pos": "R230",
+    "mapper": 7120.8,
+    "sized_sta": 3367.31
+   },
+   "c15": {
+    "file": "runs6/log2_dm/nw/random_s1/R21201.v",
+    "pos": "R21201",
+    "mapper": 10199.2,
+    "sized_sta": 3502.2
+   },
+   "c16": {
+    "file": "runs6/log2_dm/nw/random_s4/R3120.v",
+    "pos": "R3120",
+    "mapper": 7560.79,
+    "sized_sta": 3378.2
+   },
+   "c17": {
+    "file": "runs6/log2_dm/nw/random_s5/R31103.v",
+    "pos": "R31103",
+    "mapper": 10262.5,
+    "sized_sta": 3439.7
+   },
+   "c18": {
+    "file": "runs6/log2_dm/nw/random_s2/R111221.v",
+    "pos": "R111221",
+    "mapper": 9898.18,
+    "sized_sta": 3551.22
+   },
+   "c19": {
+    "file": "runs6/log2_dm/nw/random_s6/R122.v",
+    "pos": "R122",
+    "mapper": 7093.38,
+    "sized_sta": 3467.25
+   },
+   "c20": {
+    "file": "runs6/log2_dm/nw/random_s3/R333210.v",
+    "pos": "R333210",
+    "mapper": 8764.59,
+    "sized_sta": 3564.56
+   },
+   "c21": {
+    "file": "runs6/log2_dm/nw/random_s5/R03.v",
+    "pos": "R03",
+    "mapper": 10344.2,
+    "sized_sta": 3469.28
+   },
+   "c22": {
+    "file": "runs6/log2_dm/nw/random_s6/R3231.v",
+    "pos": "R3231",
+    "mapper": 7697.79,
+    "sized_sta": 3419.01
+   },
+   "c23": {
+    "file": "runs6/log2_dm/nw/random_s6/R323.v",
+    "pos": "R323",
+    "mapper": 6889.14,
+    "sized_sta": 3430.09
+   },
+   "c24": {
+    "file": "runs6/log2_dm/nw/random_s1/R3223.v",
+    "pos": "R3223",
+    "mapper": 8731.04,
+    "sized_sta": 3452.21
+   },
+   "c25": {
+    "file": "runs6/log2_dm/nw/random_s2/R13301.v",
+    "pos": "R13301",
+    "mapper": 10353.2,
+    "sized_sta": 3550.41
+   },
+   "c26": {
+    "file": "runs6/log2_dm/nw/random_s6/R2101.v",
+    "pos": "R2101",
+    "mapper": 10253.1,
+    "sized_sta": 3470.31
+   },
+   "c27": {
+    "file": "runs6/log2_dm/nw/random_s5/R20.v",
+    "pos": "R20",
+    "mapper": 7092.2,
+    "sized_sta": 3331.61
+   },
+   "c28": {
+    "file": "runs6/log2_dm/nw/random_s1/R21.v",
+    "pos": "R21",
+    "mapper": 7340.69,
+    "sized_sta": 3545.67
+   },
+   "c29": {
+    "file": "runs6/log2_dm/nw/random_s5/R32233311.v",
+    "pos": "R32233311",
+    "mapper": 10127.1,
+    "sized_sta": 3438.54
+   }
+  }
+ },
+ "mem_ctrl": {
+  "pool": 125,
+  "cands": {
+   "c00": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s6/R210.v",
+    "pos": "R210",
+    "mapper": 3814.0,
+    "sized_sta": 758.52
+   },
+   "c01": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R332.v",
+    "pos": "R332",
+    "mapper": 10475.6,
+    "sized_sta": 891.44
+   },
+   "c02": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s5/R322333.v",
+    "pos": "R322333",
+    "mapper": 3894.32,
+    "sized_sta": 826.0
+   },
+   "c03": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s6/R212101.v",
+    "pos": "R212101",
+    "mapper": 3901.84,
+    "sized_sta": 858.27
+   },
+   "c04": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s3/R213.v",
+    "pos": "R213",
+    "mapper": 3924.83,
+    "sized_sta": 858.63
+   },
+   "c05": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s1/R1102.v",
+    "pos": "R1102",
+    "mapper": 3902.75,
+    "sized_sta": 855.75
+   },
+   "c06": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R11122130.v",
+    "pos": "R11122130",
+    "mapper": 3855.8,
+    "sized_sta": 770.93
+   },
+   "c07": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s3/R3332.v",
+    "pos": "R3332",
+    "mapper": 3651.15,
+    "sized_sta": 807.04
+   },
+   "c08": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s3/R23102.v",
+    "pos": "R23102",
+    "mapper": 3903.43,
+    "sized_sta": 851.33
+   },
+   "c09": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R33203.v",
+    "pos": "R33203",
+    "mapper": 3898.4,
+    "sized_sta": 867.32
+   },
+   "c10": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s5/R322333110.v",
+    "pos": "R322333110",
+    "mapper": 3658.83,
+    "sized_sta": 759.05
+   },
+   "c11": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s6/R1303.v",
+    "pos": "R1303",
+    "mapper": 3903.46,
+    "sized_sta": 863.85
+   },
+   "c12": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R13301.v",
+    "pos": "R13301",
+    "mapper": 3903.48,
+    "sized_sta": 808.21
+   },
+   "c13": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s3/R2310.v",
+    "pos": "R2310",
+    "mapper": 3817.08,
+    "sized_sta": 760.97
+   },
+   "c14": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R223110.v",
+    "pos": "R223110",
+    "mapper": 3733.16,
+    "sized_sta": 781.32
+   },
+   "c15": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s4/R312.v",
+    "pos": "R312",
+    "mapper": 3086.27,
+    "sized_sta": 843.57
+   },
+   "c16": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R11.v",
+    "pos": "R11",
+    "mapper": 10595.0,
+    "sized_sta": 898.65
+   },
+   "c17": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s3/R333.v",
+    "pos": "R333",
+    "mapper": 3108.84,
+    "sized_sta": 871.17
+   },
+   "c18": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s1/R322.v",
+    "pos": "R322",
+    "mapper": 3104.53,
+    "sized_sta": 840.15
+   },
+   "c19": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R133.v",
+    "pos": "R133",
+    "mapper": 3831.57,
+    "sized_sta": 850.09
+   },
+   "c20": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s6/R3231332.v",
+    "pos": "R3231332",
+    "mapper": 3934.26,
+    "sized_sta": 810.34
+   },
+   "c21": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s5/R32233.v",
+    "pos": "R32233",
+    "mapper": 3854.42,
+    "sized_sta": 839.94
+   },
+   "c22": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s1/R21201.v",
+    "pos": "R21201",
+    "mapper": 3907.07,
+    "sized_sta": 851.8
+   },
+   "c23": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s4/R3211.v",
+    "pos": "R3211",
+    "mapper": 3852.47,
+    "sized_sta": 773.57
+   },
+   "c24": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R1112213.v",
+    "pos": "R1112213",
+    "mapper": 3938.43,
+    "sized_sta": 807.64
+   },
+   "c25": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s3/R3332101.v",
+    "pos": "R3332101",
+    "mapper": 3909.26,
+    "sized_sta": 803.77
+   },
+   "c26": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s5/R30.v",
+    "pos": "R30",
+    "mapper": 3874.22,
+    "sized_sta": 741.29
+   },
+   "c27": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s4/R32.v",
+    "pos": "R32",
+    "mapper": 10053.2,
+    "sized_sta": 937.23
+   },
+   "c28": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s1/R3223.v",
+    "pos": "R3223",
+    "mapper": 3916.49,
+    "sized_sta": 765.18
+   },
+   "c29": {
+    "file": "runs6/mem_ctrl_dm/nw/random_s2/R20.v",
+    "pos": "R20",
+    "mapper": 3832.24,
+    "sized_sta": 778.41
+   }
+  }
+ }
+}

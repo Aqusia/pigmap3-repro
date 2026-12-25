@@ -36,3 +36,5 @@ build*/
 runs*/
 abc.history
 *.pdf
+lib_asap7/
+__pycache__/

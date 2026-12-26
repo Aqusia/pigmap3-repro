@@ -345,7 +345,7 @@ route 後延遲（ps，3 個 seed 平均），每格是 ABC / PigMap。「挑」
 - **挑結構很容易。** 不用 route，用 ABC 調大小後的 STA 挑，幾乎都挑到最好的那種結構（跟上限一樣）。這比之前在同一份結構裡挑 netlist 容易得多，因為結構之間差得多，route 雜訊蓋不掉。
 - **同一種結構上，PigMap 的 mapping 比 ABC 差**：77 組裡 63 組比較慢，平均慢 5.5%。ABC 的 `dch; map` 會在每個 node 從很多候選結構裡挑，PigMap 只能照給它的那一個結構 mapping。
 - arbiter 是例外：`&syn4` 做出的淺結構上，PigMap 比 ABC 快 8.5%（344 vs 376）。
-- PigMap 搜尋（隨機或 MCTS）大約能再快 2～3.5%（Stage 1）。如果在挑好的結構上搜尋也有這麼多，就可能追上或稍微超過「ABC＋挑結構」。這還沒測。
+- PigMap 搜尋（隨機或 MCTS）大約能再快 2～3.5%（Stage 1）。如果在挑好的結構上搜尋也有這麼多，就可能追上或稍微超過「ABC＋挑結構」。後來測了，沒有：先改結構再接 PigMap3 時，有搜尋沒有比不搜尋快（9 個小電路，[報告 5](5_paper_flow_and_public_code.md)）。
 
 做法：`scripts/s6_gen.py`（`struct` 產生結構和 AND2 netlist、`map` 跑 PigMap、`jobs`、`report`）、`scripts/s6_drive.sh`；`scripts/s7_gen.py`（ABC 在每種結構上 `dch; map`＋調大小）、`scripts/s7_drive.sh`。
 

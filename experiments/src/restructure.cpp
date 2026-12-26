@@ -1,10 +1,11 @@
 /* Restructure a circuit in another representation (AIG / XAG / MIG / XMG), or map it with emap.
    All algorithms are mockturtle's (lib/mockturtle, MIT); this file only strings them together.
      restructure <method> <in.aig> <out.aig>
-     restructure emap[:relax %] <in.aig> <out.v> <genlib>
+     restructure emap[:relax %] <in.aig> <out.v> <genlib> [arrival times]      (a file with one number per input)
    methods: sop  SOP balancing (AIG)            esop  ESOP balancing (XAG)          xagbal  XOR-aware balancing (XAG)
             xag  graph mapping + algebraic depth rewriting (XAG)     mig  the same with majority gates     xmg  with majority + XOR
    Every method is repeated while the depth of the written AIG goes down (at most 6 rounds). */
+#include <fstream>
 #include <iostream>
 #include <string>
 #include <lorina/aiger.hpp>
@@ -79,6 +80,7 @@ int main(int argc, char** argv) {
     emap_params ps;
     emap_stats st;
     if (method.size() > 5) ps.relax_required = std::stod(method.substr(5));
+    if (argc > 5) { std::ifstream f(argv[5]); double t; while (f >> t) ps.arrival_times.push_back(t); }
     auto const res = emap<6>(aig, lib, ps, &st);
     if (st.mapping_error) { std::cerr << "emap failed\n"; return 1; }
     write_verilog_with_cell(res, argv[3]);

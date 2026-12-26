@@ -14,6 +14,7 @@
 | [7 教科書架構](docs/7_textbook_and_sizing.md) | 算術電路換成教科書架構、換調大小的參數呢？ | `s24_arith.py`、`s25_sizing.py`、`s26_route.py`、`s27_variants.py` | [results_s24](results_s24) ～ [results_s27](results_s27) |
 | [8 Yosys](docs/8_vs_yosys.md) | 跟 Yosys 直接從 RTL 合成比呢？ | `s28_yosys.py` | [results_s28](results_s28) |
 | [9 全加器](docs/9_full_adder_trees.md) | 加法樹和最後的加法器還能再快嗎？ | `s29_fulladder.py`、`s30_adder_arrival.py` | [results_s29](results_s29) |
+| [10 公開程式](docs/10_public_code_routed.md) | E-morphic、CRISTAL、CPA-Remap、PigMap2 和 PigMap3 的網表，在我們的流程裡比較快嗎？ | `s31_public_code.py`（只重算表格） | [results_s31](results_s31) |
 
 其他資料夾：`bench/` 是 9 個小電路和 Poracle 座標，`rtl/` 是報告 8 的 Verilog，`src/` 是報告 6 的改寫工具。
 `phyLS`、`lib` 是連結，指到 repo 最上層和 `lib_asap7/`（要先照[首頁](../README.md#元件庫)產生，不然是斷的）。

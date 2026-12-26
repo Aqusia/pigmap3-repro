@@ -69,10 +69,11 @@ EPFL 9 個小電路，同一份元件庫、同一個時脈，對照 ABC 的 `dch
 | [7](experiments/docs/7_textbook_and_sizing.md) | 算術電路直接換成教科書架構呢？ | 跟改寫 EPFL 原始電路的四種做法挑最好的比：6 個電路平均快 25.5%、面積 +23%。`multiplier` 快 51% 但面積 2.1 倍，`max` 快 44% 但面積 1.5 倍，`adder` 反而慢 2% |
 | [8](experiments/docs/8_vs_yosys.md) | 跟 Yosys + OpenROAD-flow-scripts（ORFS）直接從 RTL 合成比呢？ | 同樣 6 個電路，每個都讓 ORFS 挑最好的設定和 RTL 寫法：教科書架構平均快 9.0%，但面積 +38%。`square`、`voter`、`multiplier` 改用全加器 cell、兩邊都走 ORFS 後，分別快 23%、19%、11%，面積也都比較小 |
 | [9](experiments/docs/9_full_adder_trees.md) | 全加器的加法樹還能再快嗎？ | 照訊號到達時間來接，`voter` 比報告 8 再快 6.6%，`square` 和 `multiplier` 沒有變快。省掉反相器只會變小，不會變快；告訴合成工具哪些位元早到也沒用 |
+| [10](experiments/docs/10_public_code_routed.md) | 論文的公開程式和網表，在我們的流程裡真的比較快嗎？ | 對固定 8 步：E-morphic 慢 8.3%（中位數 2.9%），CRISTAL 慢 12.9%（中位數 7.9%）。CPA-Remap 幾乎沒效果。PigMap3 作者的 7 個電路：比作者的 Yosys 對照組快 13.2%、面積小 10.8%；固定 8 步再快 4.1%，但面積多 13.1%，不算贏 |
 
 ### 看數字時要注意
 
-- 電路的功能都來自 EPFL benchmark，都是純組合邏輯，沒有測有暫存器的完整設計。
+- 報告 1～9 的電路功能都來自 EPFL benchmark，都是純組合邏輯。有暫存器的設計只有報告 10 的 7 個（PigMap3 作者的電路）。
 - 同一份 netlist 只換擺放種子，延遲的標準差中位數就有 0.8～1.5%，所以 1～2% 的差距不要當真。
 - 報告 7～9 有 316 份 netlist 沒能證明等價（報告 7 有 10 份、報告 8 有 108 份、報告 9 有 198 份，都是 `square`、`voter`、`multiplier`），只用隨機輸入比對過，沒有發現差異。
 

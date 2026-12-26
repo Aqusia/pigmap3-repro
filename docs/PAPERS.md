@@ -2,7 +2,9 @@
 
 整理日期 2026-12-25。共 14 篇，加上我們的主角 PigMap3。
 簡表和書目在 [RELATED_WORK.md](RELATED_WORK.md)，這份是給人讀的版本。
-文中「跟我們」的實測數字都是 route 後、擺放種子 0、2、3 的平均（另外註明的除外）。CRISTAL 較早的 7 個小電路和 LevelSyn 的數據在 [experiments](../experiments/README.md)；其他公開程式的逐電路數據還沒放上來。
+文中「跟我們」的實測數字都是 route 後、擺放種子 0、2、3 的平均（另外註明的除外）。公開程式在每個電路、每個種子的數字在[報告 10](../experiments/docs/10_public_code_routed.md)；CRISTAL 較早的 7 個小電路和 LevelSyn 的在[報告 5](../experiments/docs/5_paper_flow_and_public_code.md)。
+我們自己做的簡化版（ExactMap、MCH、CPA-Remap 的想法）和擺放後局部重整，數據還沒放上來。
+平均常被一兩個電路拉大，中位數也在報告 10。
 
 **讀數字前先看這三點**
 
